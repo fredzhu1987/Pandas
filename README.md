@@ -25,14 +25,22 @@
 
 **本仓库不提供任何客户端文件、GRF 资源或客户端汉化补丁。**
 
-客户端的获取、补丁制作与连接配置方式，请直接参考原项目：
-- 原项目地址：[https://github.com/PandasWS/Pandas](https://github.com/PandasWS/Pandas)
+客户端的获取与基础配置方式请直接参考原项目：[https://github.com/PandasWS/Pandas](https://github.com/PandasWS/Pandas)。
+
+### 本次适配参考概览
+- **适配客户端版本**：kRO 复兴后客户端，主程序版本为 **`2021-11-17`（`Ragexe`，对应服务端 `PACKETVER 20211117`）**。
+- **主要改造流程（仅作思路参考）**：
+  1. **主程序补丁**：使用客户端补丁工具（如 WARP / NEMO）对原版主程序做常规解锁（读取本地目录、解除中文显示限制、启用自定义脚本等）。
+  2. **显示兼容处理**：配置 DirectX 渲染兼容层（如 `dgVoodoo2`），适配现代 Windows 系统画面显示。
+  3. **服务器连接配置**：修改客户端连接配置文件，指向自建服务端地址、端口与简体中文语言配置。
+  4. **客户端文本汉化**：整合开源中文汉化资源并补齐缺失的任务日志、推荐任务、城镇指南、成就、提示盒与系统界面文案，统一采用 GBK 编码。
+  5. **自定义道具同步**：将服务端新增或修改的道具名称、说明与图标映射同步到客户端物品信息表中。
+- 以上客户端补丁排查、配置调整与文本批量汉化等工作，**均可直接交给 AI 助手来协助完成**。
 
 ---
 
 ## 部署提示
 
-- 本仓库**不包含任何个人服务器 IP、数据库连接地址或账号密码**。
 - 编译与部署流程完全与原项目一致，部署时请参考原项目 [PandasWS/Pandas](https://github.com/PandasWS/Pandas) 文档：
   1. 复制 `conf/import-tmpl/` 到 `conf/import/`、`db/import-tmpl/` 到 `db/import/`、`conf/msg_conf/import-tmpl/` 到 `conf/msg_conf/import/`；
   2. 在 `conf/inter_athena.conf`（或 `conf/import/inter_conf.txt`）及 `conf/char_athena.conf` / `conf/map_athena.conf` 中填入你自己的数据库地址、账号密码与服务器 IP；
