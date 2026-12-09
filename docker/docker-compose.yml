@@ -1,0 +1,30 @@
+services:
+  pandas-ro:
+    image: ${PANDAS_IMAGE:-ghcr.io/fredzhu1987/pandas-ro:latest}
+    container_name: pandas-ro
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${LOGIN_PORT:-6900}:${LOGIN_PORT:-6900}"
+      - "${CHAR_PORT:-6121}:${CHAR_PORT:-6121}"
+      - "${MAP_PORT:-5121}:${MAP_PORT:-5121}"
+    volumes:
+      # 外部数据映射：首次启动自动生成默认配置、自定义道具与自定义 NPC 目录
+      - ./data:/data
+    stop_grace_period: 30s
+
+  # 可选：若没有外部 MySQL/MariaDB，取消下方注释并在 .env 中将 DB_HOST 改为 mariadb
+  # mariadb:
+  #   image: mariadb:10.11
+  #   container_name: pandas-mariadb
+  #   restart: unless-stopped
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootpass}
+  #     MYSQL_DATABASE: ${DB_NAME:-ragnarok}
+  #     MYSQL_USER: ${DB_USER:-ragnarok}
+  #     MYSQL_PASSWORD: ${DB_PASS:-ragnarok}
+  #   volumes:
+  #     - ./mysql-data:/var/lib/mysql
+  #     - ../sql-files/main.sql:/docker-entrypoint-initdb.d/01-main.sql:ro
+  #     - ../sql-files/logs.sql:/docker-entrypoint-initdb.d/02-logs.sql:ro

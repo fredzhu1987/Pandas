@@ -41,7 +41,55 @@
 
 ## 部署提示
 
-- 编译与部署流程完全与原项目一致，部署时请参考原项目 [PandasWS/Pandas](https://github.com/PandasWS/Pandas) 文档：
+### 方式一：Docker 快速部署（免编译，推荐）
+
+推荐使用本仓库自动构建并发布在 GitHub Container Registry（GHCR）的预编译极简镜像（基于 `debian:bookworm-slim`，无需自行编译，运行内存约 440 MB）：
+
+- **推荐镜像地址**：
+  - `ghcr.io/fredzhu1987/pandas-ro:latest`（最新汉化版）
+  - `ghcr.io/fredzhu1987/pandas-ro:v1.2.5-zh`（固定版本）
+- **镜像主页**：https://github.com/fredzhu1987/Pandas/pkgs/container/pandas-ro
+
+#### 快速启动（`docker compose`）
+
+```bash
+docker pull ghcr.io/fredzhu1987/pandas-ro:latest
+
+cd docker
+cp .env.example .env
+# 编辑 .env，填写你的 PUBLIC_IP（客户端连接地址）与 MySQL 数据库连接信息
+docker compose up -d
+```
+
+#### 或使用单条 `docker run` 启动
+
+```bash
+docker run -d --name pandas-ro --restart unless-stopped \
+  -p 6900:6900 -p 6121:6121 -p 5121:5121 \
+  -e PUBLIC_IP=你的服务器IP \
+  -e DB_HOST=你的数据库地址 \
+  -e DB_PORT=3306 \
+  -e DB_USER=ragnarok \
+  -e DB_PASS=你的数据库密码 \
+  -e DB_NAME=ragnarok \
+  -v $(pwd)/data:/data \
+  ghcr.io/fredzhu1987/pandas-ro:latest
+```
+
+- **外部 `/data` 映射（`./data:/data`）**：首次启动会自动初始化以下可编辑目录，改完配置重启容器即生效，无需重建镜像：
+  - `data/conf/import/`：经验/掉落倍率（`battle_conf.txt`）、GM 权限等配置
+  - `data/db/import/`：道具、奖品、掉落、魔物覆写（含 0 重量翅膀与万能转职书 `item_db.yml`）
+  - `data/npc/custom/` 与 `data/npc/scripts_custom.conf`：自定义 NPC 脚本（含万能转职书、转职大师）
+  - `data/override/`：按相同相对路径放入任意 `npc/`、`db/`、`conf/` 文件，启动时自动覆写生效
+  - `data/log/`：服务端日志持久化
+- 如需自行从源码构建镜像，可在仓库根目录执行：
+  ```bash
+  docker build -f docker/Dockerfile -t ghcr.io/fredzhu1987/pandas-ro:v1.2.5-zh .
+  ```
+
+### 方式二：传统编译部署
+
+- 编译与部署流程完全与原项目一致，请参考原项目 [PandasWS/Pandas](https://github.com/PandasWS/Pandas) 文档：
   1. 复制 `conf/import-tmpl/` 到 `conf/import/`、`db/import-tmpl/` 到 `db/import/`、`conf/msg_conf/import-tmpl/` 到 `conf/msg_conf/import/`；
   2. 在 `conf/inter_athena.conf`（或 `conf/import/inter_conf.txt`）及 `conf/char_athena.conf` / `conf/map_athena.conf` 中填入你自己的数据库地址、账号密码与服务器 IP；
   3. 导入 `sql-files/` 下的数据库表结构后启动 `login-server`、`char-server`、`map-server`。
