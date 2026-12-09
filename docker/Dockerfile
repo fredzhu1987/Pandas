@@ -4,16 +4,16 @@
 #   docker build -f docker/Dockerfile -t ghcr.io/fredzhu1987/pandas-ro:v1.2.5-zh .
 # ==============================================================================
 
-FROM debian:bookworm-slim AS builder
+FROM ubuntu:22.04 AS builder
 
 ARG PACKETVER=20211117
+ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
         cmake \
         git \
-        libmariadb-dev \
-        libmariadb-dev-compat \
+        libmysqlclient-dev \
         libpcre3-dev \
         zlib1g-dev \
         libnsl-dev \
@@ -35,9 +35,11 @@ RUN mkdir -p conf/import db/import conf/msg_conf/import src/custom \
     && strip --strip-unneeded login-server char-server map-server web-server mapcache
 
 # ------------------------------------------------------------------------------
-# Minimal Runtime Stage (~60 MB compressed)
+# Minimal Runtime Stage (~70 MB compressed)
 # ------------------------------------------------------------------------------
-FROM debian:bookworm-slim
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
 
 LABEL org.opencontainers.image.title="Pandas RO Server (Simplified Chinese)" \
       org.opencontainers.image.description="Pre-compiled Pandas RO (rAthena) Renewal server with Simplified Chinese NPC/Mob localization and /data external mapping" \
@@ -45,7 +47,7 @@ LABEL org.opencontainers.image.title="Pandas RO Server (Simplified Chinese)" \
       org.opencontainers.image.licenses="GPL-3.0"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libmariadb3 \
+        libmysqlclient21 \
         libpcre3 \
         zlib1g \
         libnsl2 \

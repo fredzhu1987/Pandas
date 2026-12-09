@@ -43,7 +43,7 @@
 
 ### 方式一：Docker 快速部署（免编译，推荐）
 
-推荐使用本仓库自动构建并发布在 GitHub Container Registry（GHCR）的预编译极简镜像（基于 `debian:bookworm-slim`，无需自行编译，运行内存约 440 MB）：
+推荐使用本仓库自动构建并发布在 GitHub Container Registry（GHCR）的预编译极简镜像（基于 `ubuntu:22.04`，无需自行编译，运行内存约 440 MB）：
 
 - **推荐镜像地址**：
   - `ghcr.io/fredzhu1987/pandas-ro:latest`（最新汉化版）
