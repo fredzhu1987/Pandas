@@ -1,0 +1,90 @@
+name: Build and Publish Docker Image (GHCR)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - 'docker/**'
+      - 'npc/**'
+      - 'db/**'
+      - 'conf/**'
+      - 'src/**'
+      - '.github/workflows/docker-publish.yml'
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository_owner }}/pandas-ro
+  PACKETVER: '20211117'
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libmysqlclient-dev zlib1g-dev libpcre3-dev libnsl-dev
+
+      - name: Build Pandas servers (PACKETVER 20211117 RE)
+        run: |
+          mkdir -p conf/import db/import conf/msg_conf/import src/custom
+          cp -an conf/import-tmpl/. conf/import/
+          cp -an db/import-tmpl/. db/import/
+          cp -an conf/msg_conf/import-tmpl/. conf/msg_conf/import/
+          printf '#ifndef CONFIG_CUSTOM_DEFINES_PRE_HPP\n#define CONFIG_CUSTOM_DEFINES_PRE_HPP\n#define PACKETVER %s\n#define PACKETVER_RE\n#endif\n' "${PACKETVER}" > src/custom/defines_pre.hpp
+          mkdir -p cbuild && cd cbuild
+          cmake -G "Unix Makefiles" .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_PRERE_MODE=OFF
+          make -j2
+          cd ..
+          ls -lh login-server char-server map-server web-server mapcache
+          strip --strip-unneeded login-server char-server map-server web-server mapcache
+          ls -lh login-server char-server map-server web-server mapcache
+
+      - name: Prepare clean runtime stage directory
+        run: |
+          mkdir -p docker-stage
+          cp login-server char-server map-server web-server mapcache LICENSE docker-stage/
+          cp -a conf db npc sql-files docker-stage/
+          du -sh docker-stage
+
+      - name: Normalize lowercase image name
+        id: meta
+        run: |
+          LOWER_IMAGE=$(echo "${REGISTRY}/${IMAGE_NAME}" | tr '[:upper:]' '[:lower:]')
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          echo "image=${LOWER_IMAGE}" >> "$GITHUB_OUTPUT"
+          echo "sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Docker runtime image and smoke test
+        run: |
+          docker build -f docker/Dockerfile.runtime \
+            -t "${{ steps.meta.outputs.image }}:latest" \
+            -t "${{ steps.meta.outputs.image }}:v1.2.5-zh" \
+            -t "${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha }}" \
+            .
+          docker images "${{ steps.meta.outputs.image }}"
+          docker run --rm --entrypoint /bin/sh "${{ steps.meta.outputs.image }}:latest" -c "ldd /opt/pandas/map-server && ls -la /opt/pandas /opt/pandas-defaults"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker images to GHCR
+        run: |
+          docker push "${{ steps.meta.outputs.image }}:latest"
+          docker push "${{ steps.meta.outputs.image }}:v1.2.5-zh"
+          docker push "${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha }}"

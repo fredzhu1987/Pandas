@@ -1,0 +1,35 @@
+# Minimal Runtime Dockerfile (packs pre-built stripped binaries from CI runner)
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+LABEL org.opencontainers.image.title="Pandas RO Server (Simplified Chinese)" \
+      org.opencontainers.image.description="Pre-compiled Pandas RO (rAthena) Renewal server with Simplified Chinese NPC/Mob localization and /data external mapping" \
+      org.opencontainers.image.source="https://github.com/fredzhu1987/Pandas" \
+      org.opencontainers.image.licenses="GPL-3.0"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libmysqlclient21 \
+        libpcre3 \
+        zlib1g \
+        libnsl2 \
+        libstdc++6 \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/pandas
+
+COPY docker-stage/ /opt/pandas/
+COPY docker/entrypoint.sh /entrypoint.sh
+
+RUN mkdir -p /opt/pandas-defaults/conf /opt/pandas-defaults/db /opt/pandas-defaults/npc \
+    && cp -a /opt/pandas/conf/import /opt/pandas-defaults/conf/import \
+    && cp -a /opt/pandas/db/import /opt/pandas-defaults/db/import \
+    && cp -a /opt/pandas/npc/custom /opt/pandas-defaults/npc/custom \
+    && cp -a /opt/pandas/npc/scripts_custom.conf /opt/pandas-defaults/npc/scripts_custom.conf \
+    && chmod +x /entrypoint.sh /opt/pandas/login-server /opt/pandas/char-server /opt/pandas/map-server /opt/pandas/web-server /opt/pandas/mapcache
+
+VOLUME ["/data"]
+EXPOSE 6900 6121 5121
+
+ENTRYPOINT ["/entrypoint.sh"]
