@@ -1,0 +1,276 @@
+//============================================================
+// 万能转职书脚本 (Item ID: 50000) + 全职业简体中文名映射函数
+//============================================================
+
+function	script	F_JobNameCN	{
+	.@j = getarg(0);
+	switch (.@j) {
+		case JOB_NOVICE:               return "初学者";
+		case JOB_SWORDMAN:             return "剑士";
+		case JOB_MAGE:                 return "魔法师";
+		case JOB_ARCHER:               return "弓箭手";
+		case JOB_ACOLYTE:              return "服事";
+		case JOB_MERCHANT:             return "商人";
+		case JOB_THIEF:                return "盗贼";
+		case JOB_KNIGHT:               return "骑士";
+		case JOB_PRIEST:               return "牧师";
+		case JOB_WIZARD:               return "巫师";
+		case JOB_BLACKSMITH:           return "铁匠";
+		case JOB_HUNTER:               return "猎人";
+		case JOB_ASSASSIN:             return "刺客";
+		case JOB_CRUSADER:             return "十字军";
+		case JOB_MONK:                 return "武僧";
+		case JOB_SAGE:                 return "贤者";
+		case JOB_ROGUE:                return "流氓";
+		case JOB_ALCHEMIST:            return "炼金术士";
+		case JOB_BARD:                 return "吟游诗人";
+		case JOB_DANCER:               return "舞娘";
+		case JOB_SUPER_NOVICE:         return "超级初学者";
+		case JOB_SUPER_NOVICE_E:       return "进阶超级初学者";
+		case JOB_GUNSLINGER:           return "神枪手";
+		case JOB_NINJA:                return "忍者";
+		case JOB_NOVICE_HIGH:          return "进阶初学者";
+		case JOB_SWORDMAN_HIGH:        return "进阶剑士";
+		case JOB_MAGE_HIGH:            return "进阶魔法师";
+		case JOB_ARCHER_HIGH:          return "进阶弓箭手";
+		case JOB_ACOLYTE_HIGH:         return "进阶服事";
+		case JOB_MERCHANT_HIGH:        return "进阶商人";
+		case JOB_THIEF_HIGH:           return "进阶盗贼";
+		case JOB_LORD_KNIGHT:          return "骑士领主";
+		case JOB_HIGH_PRIEST:          return "神官";
+		case JOB_HIGH_WIZARD:          return "超魔导师";
+		case JOB_WHITESMITH:           return "神工匠";
+		case JOB_SNIPER:               return "神射手";
+		case JOB_ASSASSIN_CROSS:       return "十字刺客";
+		case JOB_PALADIN:              return "圣殿十字军";
+		case JOB_CHAMPION:             return "武术宗师";
+		case JOB_PROFESSOR:            return "智者";
+		case JOB_STALKER:              return "神行太保";
+		case JOB_CREATOR:              return "创造者";
+		case JOB_CLOWN:                return "搞笑艺人";
+		case JOB_GYPSY:                return "冷艳舞姬";
+		case JOB_TAEKWON:              return "跆拳少年/少女";
+		case JOB_STAR_GLADIATOR:       return "拳圣";
+		case JOB_SOUL_LINKER:          return "悟灵士";
+		case JOB_RUNE_KNIGHT:
+		case JOB_RUNE_KNIGHT_T:        return "卢恩骑士";
+		case JOB_WARLOCK:
+		case JOB_WARLOCK_T:            return "咒术士";
+		case JOB_RANGER:
+		case JOB_RANGER_T:             return "游侠";
+		case JOB_ARCH_BISHOP:
+		case JOB_ARCH_BISHOP_T:        return "大主教";
+		case JOB_MECHANIC:
+		case JOB_MECHANIC_T:           return "机匠";
+		case JOB_GUILLOTINE_CROSS:
+		case JOB_GUILLOTINE_CROSS_T:   return "十字斩首者";
+		case JOB_ROYAL_GUARD:
+		case JOB_ROYAL_GUARD_T:        return "皇家卫士";
+		case JOB_SORCERER:
+		case JOB_SORCERER_T:           return "元素使";
+		case JOB_MINSTREL:
+		case JOB_MINSTREL_T:           return "宫廷乐师";
+		case JOB_WANDERER:
+		case JOB_WANDERER_T:           return "浪迹舞者";
+		case JOB_SURA:
+		case JOB_SURA_T:               return "修罗";
+		case JOB_GENETIC:
+		case JOB_GENETIC_T:            return "基因学者";
+		case JOB_SHADOW_CHASER:
+		case JOB_SHADOW_CHASER_T:      return "魅影追踪者";
+		case JOB_KAGEROU:              return "影狼";
+		case JOB_OBORO:                return "胧";
+		case JOB_REBELLION:            return "反叛者";
+		case JOB_SUMMONER:             return "召唤师(喵族)";
+		case JOB_STAR_EMPEROR:         return "星帝";
+		case JOB_SOUL_REAPER:          return "猎灵士";
+		case JOB_DRAGON_KNIGHT:        return "天龙骑士";
+		case JOB_MEISTER:              return "机甲大师";
+		case JOB_SHADOW_CROSS:         return "暗影十字";
+		case JOB_ARCH_MAGE:            return "大法师";
+		case JOB_CARDINAL:             return "红衣主教";
+		case JOB_WINDHAWK:             return "风鹰";
+		case JOB_IMPERIAL_GUARD:       return "帝国卫士";
+		case JOB_BIOLO:                return "生物学者";
+		case JOB_ABYSS_CHASER:         return "深渊追踪者";
+		case JOB_ELEMENTAL_MASTER:     return "元素主宰";
+		case JOB_INQUISITOR:           return "审判官";
+		case JOB_TROUBADOUR:           return "吟游诗人(四转)";
+		case JOB_TROUVERE:             return "宫廷舞姬(四转)";
+		case JOB_SKY_EMPEROR:          return "天帝";
+		case JOB_SOUL_ASCETIC:         return "灵导士";
+		case JOB_SHINKIRO:             return "蜃气楼";
+		case JOB_SHIRANUI:             return "不知火";
+		case JOB_NIGHT_WATCH:          return "夜行者";
+		case JOB_HYPER_NOVICE:         return "极限初学者";
+		case JOB_SPIRIT_HANDLER:       return "灵媒师(喵族四转)";
+		case JOB_BABY:                 return "宝宝初学者";
+		case JOB_BABY_SWORDMAN:        return "宝宝剑士";
+		case JOB_BABY_MAGE:            return "宝宝魔法师";
+		case JOB_BABY_ARCHER:          return "宝宝弓箭手";
+		case JOB_BABY_ACOLYTE:         return "宝宝服事";
+		case JOB_BABY_MERCHANT:        return "宝宝商人";
+		case JOB_BABY_THIEF:           return "宝宝盗贼";
+		case JOB_BABY_KNIGHT:          return "宝宝骑士";
+		case JOB_BABY_PRIEST:          return "宝宝牧师";
+		case JOB_BABY_WIZARD:          return "宝宝巫师";
+		case JOB_BABY_BLACKSMITH:      return "宝宝铁匠";
+		case JOB_BABY_HUNTER:          return "宝宝猎人";
+		case JOB_BABY_ASSASSIN:        return "宝宝刺客";
+		case JOB_BABY_CRUSADER:        return "宝宝十字军";
+		case JOB_BABY_MONK:            return "宝宝武僧";
+		case JOB_BABY_SAGE:            return "宝宝贤者";
+		case JOB_BABY_ROGUE:           return "宝宝流氓";
+		case JOB_BABY_ALCHEMIST:       return "宝宝炼金术士";
+		case JOB_BABY_BARD:            return "宝宝诗人";
+		case JOB_BABY_DANCER:          return "宝宝舞娘";
+		case JOB_SUPER_BABY:           return "超级宝宝";
+		case JOB_SUPER_BABY_E:         return "进阶超级宝宝";
+		case JOB_BABY_SUMMONER:        return "宝宝召唤师";
+		default:                       return jobname(.@j);
+	}
+}
+
+function	script	F_UniversalJobChanger	{
+	.@title$ = "^0055FF[万能转职书]^000000";
+	mes .@title$;
+	mes "当前职业：^008800" + callfunc("F_JobNameCN", Class) + "^000000";
+	mes "请选择要执行的操作：";
+	next;
+	.@cat = select(
+		"一转与基础职业",
+		"普通二转职业",
+		"进阶二转职业",
+		"三转职业",
+		"四转职业（全系）",
+		"扩展与喵族职业",
+		"^0066CC免费重置技能点^000000",
+		"^0066CC免费重置属性点^000000",
+		"^008800领取当前职业白金技能^000000",
+		"^FF6600免费恢复满 HP/SP^000000",
+		"^777777关闭^000000"
+	);
+
+	if (.@cat == 11) close;
+	if (.@cat == 7) {
+		resetskill;
+		specialeffect2 EF_BLUECASTING;
+		mes .@title$;
+		mes "已为您免费重置所有技能点！";
+		close;
+	}
+	if (.@cat == 8) {
+		resetstatus;
+		specialeffect2 EF_BLUECASTING;
+		mes .@title$;
+		mes "已为您免费重置所有属性点！";
+		close;
+	}
+	if (.@cat == 9) {
+		callfunc "F_GetPlatinumSkills";
+		specialeffect2 EF_ANGEL2;
+		mes .@title$;
+		mes "已为您发放当前职业的全部白金技能！";
+		close;
+	}
+	if (.@cat == 10) {
+		percentheal 100, 100;
+		specialeffect2 EF_HEAL2;
+		mes .@title$;
+		mes "已恢复全部 HP 与 SP！";
+		close;
+	}
+
+	// 切职业前检查坐骑/手推车/猎鹰，避免客户端状态异常
+	if (checkfalcon() || checkcart() || checkriding() || ismounting()) {
+		mes .@title$;
+		mes "^FF0000切换职业前，请先卸下您的" +
+			((checkfalcon()) ? "猎鹰 " : "") +
+			((checkcart()) ? "手推车 " : "") +
+			((checkriding()) ? "坐骑 " : "") +
+			((ismounting()) ? "骑乘宠物 " : "") +
+			"^000000，然后再使用万能转职书。";
+		close;
+	}
+
+	deletearray .@jobs[0], getarraysize(.@jobs);
+	switch (.@cat) {
+		case 1:
+			setarray .@jobs[0],
+				JOB_NOVICE, JOB_SWORDMAN, JOB_MAGE, JOB_ARCHER, JOB_ACOLYTE,
+				JOB_MERCHANT, JOB_THIEF, JOB_SUPER_NOVICE, JOB_SUPER_NOVICE_E;
+			break;
+		case 2:
+			setarray .@jobs[0],
+				JOB_KNIGHT, JOB_CRUSADER, JOB_WIZARD, JOB_SAGE, JOB_HUNTER,
+				JOB_BARD, JOB_DANCER, JOB_PRIEST, JOB_MONK, JOB_BLACKSMITH,
+				JOB_ALCHEMIST, JOB_ASSASSIN, JOB_ROGUE;
+			break;
+		case 3:
+			setarray .@jobs[0],
+				JOB_LORD_KNIGHT, JOB_PALADIN, JOB_HIGH_WIZARD, JOB_PROFESSOR, JOB_SNIPER,
+				JOB_CLOWN, JOB_GYPSY, JOB_HIGH_PRIEST, JOB_CHAMPION, JOB_WHITESMITH,
+				JOB_CREATOR, JOB_ASSASSIN_CROSS, JOB_STALKER;
+			break;
+		case 4:
+			setarray .@jobs[0],
+				JOB_RUNE_KNIGHT_T, JOB_ROYAL_GUARD_T, JOB_WARLOCK_T, JOB_SORCERER_T,
+				JOB_RANGER_T, JOB_MINSTREL_T, JOB_WANDERER_T, JOB_ARCH_BISHOP_T,
+				JOB_SURA_T, JOB_MECHANIC_T, JOB_GENETIC_T, JOB_GUILLOTINE_CROSS_T,
+				JOB_SHADOW_CHASER_T;
+			break;
+		case 5:
+			setarray .@jobs[0],
+				JOB_DRAGON_KNIGHT, JOB_IMPERIAL_GUARD, JOB_ARCH_MAGE, JOB_ELEMENTAL_MASTER,
+				JOB_WINDHAWK, JOB_TROUBADOUR, JOB_TROUVERE, JOB_CARDINAL, JOB_INQUISITOR,
+				JOB_MEISTER, JOB_BIOLO, JOB_SHADOW_CROSS, JOB_ABYSS_CHASER;
+			break;
+		case 6:
+			setarray .@jobs[0],
+				JOB_TAEKWON, JOB_STAR_GLADIATOR, JOB_STAR_EMPEROR, JOB_SKY_EMPEROR,
+				JOB_SOUL_LINKER, JOB_SOUL_REAPER, JOB_SOUL_ASCETIC,
+				JOB_NINJA, JOB_KAGEROU, JOB_OBORO, JOB_SHINKIRO, JOB_SHIRANUI,
+				JOB_GUNSLINGER, JOB_REBELLION, JOB_NIGHT_WATCH,
+				JOB_HYPER_NOVICE, JOB_SUMMONER, JOB_SPIRIT_HANDLER;
+			break;
+	}
+
+	.@menu$ = "";
+	.@cnt = getarraysize(.@jobs);
+	for (.@i = 0; .@i < .@cnt; .@i++) {
+		.@menu$ += callfunc("F_JobNameCN", .@jobs[.@i]) + ":";
+	}
+	.@menu$ += "^777777取消^000000";
+
+	mes .@title$;
+	mes "请选择要切换的目标职业：";
+	next;
+	.@pick = select(.@menu$) - 1;
+	if (.@pick < 0 || .@pick >= .@cnt) close;
+
+	.@target = .@jobs[.@pick];
+	.@tname$ = callfunc("F_JobNameCN", .@target);
+
+	mes .@title$;
+	mes "确定要切换为 ^0055FF" + .@tname$ + "^000000 吗？";
+	mes "（将保留当前 Base 等级，并自动领取白金技能）";
+	next;
+	.@mode = select(
+		"直接切换为 " + .@tname$ + "（保留技能与属性点）",
+		"切换为 " + .@tname$ + " 并同时洗点/洗技能",
+		"^777777取消^000000"
+	);
+	if (.@mode == 3) close;
+
+	jobchange .@target;
+	if (.@mode == 2) {
+		resetskill;
+		resetstatus;
+	}
+	callfunc "F_GetPlatinumSkills";
+	specialeffect2 EF_ANGEL2;
+	specialeffect2 EF_ELECTRIC;
+	mes .@title$;
+	mes "恭喜！您已成功切换为 ^008800" + .@tname$ + "^000000！";
+	close;
+}

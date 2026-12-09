@@ -7,37 +7,37 @@
 //= 1.0 First version. [Capuche]
 //============================================================
 
-2@mir,100,17,5	script	Skia#skia01	4_EP16_SKIA,{
-	mes "[Skia]";
-	mes "Welcome!";
-	mes "I've been wondering when you would arrive.";
+2@mir,100,17,5	script	斯琪亚#skia01	4_EP16_SKIA,{
+	mes "[斯琪亚]";
+	mes "欢迎！";
+	mes "我还在想您什么时候会到呢。";
 	next;
-	mes "[Nyhill]";
-	mes "You are here!";
-	mes "The people from other families all have taken their seats.";
+	mes "[尼希尔]";
+	mes "您来了！";
+	mes "其他家族的人都已入座了。";
 	next;
-	mes "[Nyhill]";
-	mes "By the way.........";
-	mes "After I left the Banquet Hall";
-	mes "....No, never mind.";
-	npctalk "...?", instance_npcname("Skia#skia01");
+	mes "[尼希尔]";
+	mes "话说回来……";
+	mes "我离开宴会厅之后";
+	mes "……不，没什么。";
+	npctalk "...?", instance_npcname("斯琪亚#skia01");
 	next;
-	mes "[Nyhill]";
-	mes "Nothing good can be heard if we keep them waiting for any longer. Let's get going.";
+	mes "[尼希尔]";
+	mes "再让他们等下去可没什么好事。我们走吧。";
 	next;
-	mes "[Skia]";
-	mes "^4d4dffThere is a seat left next to Lord Richard. It must be the seat reserved for an observer.^000000";
+	mes "[斯琪亚]";
+	mes "^4d4dff理查德大人身旁还空着一个座位。那应该是为观察员预留的座位。^000000";
 	next;
-	mes "[Skia]";
-	mes "Well, let's go.";
+	mes "[斯琪亚]";
+	mes "那么，走吧。";
 	close2;
-	enablenpc instance_npcname("Skia Nerius#skia02");
-	enablenpc instance_npcname("Nyhill M. Heine#nihil02");
-	disablenpc instance_npcname("Skia#skia01");
-	disablenpc instance_npcname("Nyhill#nihil01");
+	enablenpc instance_npcname("斯琪亚·内里乌斯#skia02");
+	enablenpc instance_npcname("尼希尔·M·海尔内#nihil02");
+	disablenpc instance_npcname("斯琪亚#skia01");
+	disablenpc instance_npcname("尼希尔#nihil01");
 	end;
 }
-2@mir,103,17,3	duplicate(Skia#skia01)	Nyhill#nihil01	4_EP16_NIHIL
+2@mir,103,17,3	duplicate(斯琪亚#skia01)	尼希尔#nihil01	4_EP16_NIHIL
 
 2@mir,107,77,0	script	#royal_evt02	HIDDEN_WARP_NPC,2,2,{
 	end;
@@ -46,243 +46,243 @@ OnTouch_:
 	donpcevent instance_npcname("#royal_evt02") + "::OnEvent";// player can move
 	end;
 OnEvent:
-	disablenpc instance_npcname("Skia#skia01");	// extra
-	disablenpc instance_npcname("Nyhill#nihil01");
-	enablenpc instance_npcname("Skia Nerius#skia02");
-	enablenpc instance_npcname("Nyhill M. Heine#nihil02");
+	disablenpc instance_npcname("斯琪亚#skia01");	// extra
+	disablenpc instance_npcname("尼希尔#nihil01");
+	enablenpc instance_npcname("斯琪亚·内里乌斯#skia02");
+	enablenpc instance_npcname("尼希尔·M·海尔内#nihil02");
 
-	mapannounce 'map_2mir$, "Kronecker: Although there has been a slight delay, let me proceed.", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：虽然稍有延迟，但请容我继续。", bc_map,0xFF99;
 	sleep 3000;
-	mapannounce 'map_2mir$, "Kronecker: According to the Royal Assembly which has passed down in the palace,", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：依照王宫中传承下来的王室议会之规，", bc_map,0xFF99;
 	sleep 3000;
-	npctalk "Heine", instance_npcname("Friedrich S. Heine#stol_1");
-	npctalk "Heine", instance_npcname("Nyhill M. Heine#nihil02");
+	npctalk "海尔内", instance_npcname("弗里德里希·S·海尔内#stol_1");
+	npctalk "海尔内", instance_npcname("尼希尔·M·海尔内#nihil02");
 	sleep 3000;
-	npctalk "Nerius", instance_npcname("Skia Nerius#skia02");
-	npctalk "Nerius", instance_npcname("Spica Nerius#spica01");
+	npctalk "内里乌斯", instance_npcname("斯琪亚·内里乌斯#skia02");
+	npctalk "内里乌斯", instance_npcname("斯皮卡·内里乌斯#spica01");
 	sleep 3000;
-	npctalk "Walther", instance_npcname("Isenhonor Walther#eisen");
-	npctalk "Walther", instance_npcname("Ian Walther#ian01");
+	npctalk "沃尔特", instance_npcname("伊森霍诺·沃尔特#eisen");
+	npctalk "沃尔特", instance_npcname("伊恩·沃尔特#ian01");
 	sleep 3000;
-	npctalk "Wigner", instance_npcname("Levuiere Wigner#louvier1");
-	npctalk "Wigner", instance_npcname("Jurgen Wigner#jurgen01");
-	npctalk "Wigner", instance_npcname("Isaac Wigner#isaac01");
-	npctalk "Wigner", instance_npcname("Katrin Wigner#kath01");
+	npctalk "维格纳", instance_npcname("勒维耶·维格纳#louvier1");
+	npctalk "维格纳", instance_npcname("尤尔根·维格纳#jurgen01");
+	npctalk "维格纳", instance_npcname("艾萨克·维格纳#isaac01");
+	npctalk "维格纳", instance_npcname("卡特琳·维格纳#kath01");
 	sleep 3000;
-	npctalk "Geoborg", instance_npcname("Catherine D. Geoborg#ca1");
-	npctalk "Geoborg", instance_npcname("Ernst Geoborg#ernst01");
+	npctalk "格奥伯格", instance_npcname("凯瑟琳·D·格奥伯格#ca1");
+	npctalk "格奥伯格", instance_npcname("恩斯特·格奥伯格#ernst01");
 	sleep 3000;
-	npctalk "Richard", instance_npcname("Po Richard#po01");
+	npctalk "理查德", instance_npcname("波·理查德#po01");
 	sleep 3000;
-	npctalk "Roegenburg", instance_npcname("Maximilian Roegenburg#m1");
-	npctalk "Roegenburg", instance_npcname("Wolf Roegenburg#wolf01");
-	npctalk "Roegenburg", instance_npcname("Helmut Roegenburg#helmu");
-	npctalk "Roegenburg", instance_npcname("Agnes Roegenburg#agnes0_1");
+	npctalk "雷根布尔格", instance_npcname("马克西米利安·雷根布尔格#m1");
+	npctalk "雷根布尔格", instance_npcname("沃尔夫·雷根布尔格#wolf01");
+	npctalk "雷根布尔格", instance_npcname("赫尔穆特·雷根布尔格#helmu");
+	npctalk "雷根布尔格", instance_npcname("阿格妮丝·雷根布尔格#agnes0_1");
 	sleep 3000;
-	mapannounce 'map_2mir$, "Kronecker: On the behalf of the seven royal families supporting Rune-Midgarts,", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：谨代表支持卢恩-米德加尔特的七大王室家族，", bc_map,0xFF99;
 	sleep 3000;
-	mapannounce 'map_2mir$, "Kronecker: Here is the new representative appointed", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：在此任命新的代表", bc_map,0xFF99;
 	sleep 3000;
-	mapannounce 'map_2mir$, "Kronecker: The blessing star light may reach the glory of the earth...", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：愿祝福的星光抵达大地的荣耀……", bc_map,0xFF99;
 	sleep 3000;
-	npctalk "Please allow the power from the source granted for all beings,", instance_npcname("Friedrich S. Heine#stol_1");
-	npctalk "Please allow the power from the source granted for all beings,", instance_npcname("Nyhill M. Heine#nihil02");
+	npctalk "请允许那赐予众生的根源之力，", instance_npcname("弗里德里希·S·海尔内#stol_1");
+	npctalk "请允许那赐予众生的根源之力，", instance_npcname("尼希尔·M·海尔内#nihil02");
 	sleep 3000;
-	npctalk "The courage to take a step forward without turning back, and stab the enemy with a dagger,", instance_npcname("Catherine D. Geoborg#ca1");
-	npctalk "The courage to take a step forward without turning back, and stab the enemy with a dagger,", instance_npcname("Ernst Geoborg#ernst01");
+	npctalk "那勇往直前、绝不回头，以匕首刺向敌人的勇气，", instance_npcname("凯瑟琳·D·格奥伯格#ca1");
+	npctalk "那勇往直前、绝不回头，以匕首刺向敌人的勇气，", instance_npcname("恩斯特·格奥伯格#ernst01");
 	sleep 3000;
-	npctalk "The heart to embrace everything in this world,", instance_npcname("Skia Nerius#skia02");
-	npctalk "The heart to embrace everything in this world,", instance_npcname("Spica Nerius#spica01");
+	npctalk "那拥抱世间万物的心，", instance_npcname("斯琪亚·内里乌斯#skia02");
+	npctalk "那拥抱世间万物的心，", instance_npcname("斯皮卡·内里乌斯#spica01");
 	sleep 3000;
-	npctalk "The strong will to protect everything in the arms,", instance_npcname("Po Richard#po01");
+	npctalk "那守护怀中万物的坚强意志，", instance_npcname("波·理查德#po01");
 	sleep 3000;
-	npctalk "The intact pride which never bends in the justice and faith no matter what,", instance_npcname("Isenhonor Walther#eisen");
-	npctalk "The intact pride which never bends in the justice and faith no matter what,", instance_npcname("Ian Walther#ian01");
+	npctalk "那无论何时都不在正义与信仰前弯折的完整骄傲，", instance_npcname("伊森霍诺·沃尔特#eisen");
+	npctalk "那无论何时都不在正义与信仰前弯折的完整骄傲，", instance_npcname("伊恩·沃尔特#ian01");
 	sleep 3000;
-	npctalk "The virtue of looking up to others with a humble mind,", instance_npcname("Maximilian Roegenburg#m1");
-	npctalk "The virtue of looking up to others with a humble mind,", instance_npcname("Wolf Roegenburg#wolf01");
-	npctalk "The virtue of looking up to others with a humble mind,", instance_npcname("Helmut Roegenburg#helmu");
-	npctalk "The virtue of looking up to others with a humble mind,", instance_npcname("Agnes Roegenburg#agnes0_1");
+	npctalk "那以谦逊之心仰望他人的美德，", instance_npcname("马克西米利安·雷根布尔格#m1");
+	npctalk "那以谦逊之心仰望他人的美德，", instance_npcname("沃尔夫·雷根布尔格#wolf01");
+	npctalk "那以谦逊之心仰望他人的美德，", instance_npcname("赫尔穆特·雷根布尔格#helmu");
+	npctalk "那以谦逊之心仰望他人的美德，", instance_npcname("阿格妮丝·雷根布尔格#agnes0_1");
 	sleep 3000;
-	npctalk "And the wisdom to look at the truth", instance_npcname("Levuiere Wigner#louvier1");
-	npctalk "And the wisdom to look at the truth", instance_npcname("Jurgen Wigner#jurgen01");
-	npctalk "And the wisdom to look at the truth", instance_npcname("Isaac Wigner#isaac01");
-	npctalk "And the wisdom to look at the truth", instance_npcname("Katrin Wigner#kath01");
+	npctalk "以及那洞察真理的智慧", instance_npcname("勒维耶·维格纳#louvier1");
+	npctalk "以及那洞察真理的智慧", instance_npcname("尤尔根·维格纳#jurgen01");
+	npctalk "以及那洞察真理的智慧", instance_npcname("艾萨克·维格纳#isaac01");
+	npctalk "以及那洞察真理的智慧", instance_npcname("卡特琳·维格纳#kath01");
 	sleep 3000;
-	mapannounce 'map_2mir$, "Kronecker: To our new king...", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：敬我们的新王……", bc_map,0xFF99;
 	sleep 1500;
-	mapannounce 'map_2mir$, "I am sorry to interrupt the fun!", bc_map,0xDDDDDD;
+	mapannounce 'map_2mir$, "抱歉，打扰各位的兴致了！", bc_map,0xDDDDDD;
 	sleep 500;
-	specialeffect EF_SCREEN_QUAKE, AREA, instance_npcname("Peter Heine#peter01");
-	disablenpc instance_npcname("Peter Heine#peter01");
-	enablenpc instance_npcname("Fallen Peter#peter02");
+	specialeffect EF_SCREEN_QUAKE, AREA, instance_npcname("彼得·海尔内#peter01");
+	disablenpc instance_npcname("彼得·海尔内#peter01");
+	enablenpc instance_npcname("倒下的彼得#peter02");
 	sleep 500;
-	mapannounce 'map_2mir$, "Kronecker: Peter!!!", bc_map,0xFF99;
+	mapannounce 'map_2mir$, "克罗内克：彼得！！！", bc_map,0xFF99;
 	sleep 500;
-	disablenpc instance_npcname("Kronecker G. Heine#gran1");
-	.@kronecker_2$ = instance_npcname("Kronecker G. Heine#gran2");
+	disablenpc instance_npcname("克罗内克·G·海尔内#gran1");
+	.@kronecker_2$ = instance_npcname("克罗内克·G·海尔内#gran2");
 	enablenpc .@kronecker_2$;
 	sleep 500;
-	.@intruder$ = instance_npcname("Intruder#hunter01");
+	.@intruder$ = instance_npcname("入侵者#hunter01");
 	enablenpc .@intruder$;
-	npctalk "Oh, hello! You must be the famous Archduke Grantz the Sage!", .@intruder$;
+	npctalk "哦，你好！您一定就是那位大名鼎鼎的贤者格兰茨大公吧！", .@intruder$;
 	sleep 3000;
-	npctalk "What are you doing!!!", .@kronecker_2$;
+	npctalk "你在做什么！！！", .@kronecker_2$;
 	sleep 3000;
-	npctalk "No, nothing much. Nothing worth doing here anyways.", .@intruder$;
+	npctalk "不，没什么。反正这里也没什么值得做的事。", .@intruder$;
 	sleep 3000;
-	npctalk "I have heard that there is something really nice hidden here...", .@intruder$;
+	npctalk "我听说这里藏着什么好东西……", .@intruder$;
 	sleep 3000;
-	npctalk "But what is this? It is fake!", .@intruder$;
+	npctalk "可这是什么？是假的！", .@intruder$;
 	specialeffect EF_BEGINSPELL,AREA,.@kronecker_2$;
 	sleep 500;
 	specialeffect EF_BEGINSPELL6,AREA, .@intruder$;
 	specialeffect EF_LEVEL99,AREA, .@intruder$;
 	sleep 2000;
-	npctalk "You old man, and the noble people behind him...", .@intruder$;
+	npctalk "你这老头，还有你身后那些贵族……", .@intruder$;
 	sleep 3000;
-	npctalk "Hold it there. It is no fun. I may want to destroy something.", .@intruder$;
+	npctalk "就到此为止吧。真没意思。我或许想毁点什么。", .@intruder$;
 	sleep 3000;
-	npctalk "For example...", .@intruder$;
+	npctalk "比如……", .@intruder$;
 	sleep 3000;
-	npctalk "This fake resembling Ymir's Heart!", .@intruder$;
+	npctalk "这个仿冒依美乐心脏的假货！", .@intruder$;
 	sleep 3000;
-	npctalk "...What do you want?", .@kronecker_2$;
+	npctalk "……你想怎样？", .@kronecker_2$;
 	sleep 3000;
-	npctalk "The piece of Ymir's Heart. I have heard that it is here, but I don't see any, do I?", .@intruder$;
+	npctalk "依美乐心脏的碎片。我听说它就在这里，可我怎么一点也没看到，是吧？", .@intruder$;
 	sleep 3000;
-	npctalk "...What are you talking about?", .@kronecker_2$;
+	npctalk "……你在说什么？", .@kronecker_2$;
 	sleep 3000;
-	npctalk "Oh, you didn't know?", .@intruder$;
+	npctalk "哦，你们不知道吗？", .@intruder$;
 	sleep 3000;
-	npctalk "Well, I see. If you knew that you wouldn't have kept it in the ground, wasting your time on this ritual and all.", .@intruder$;
+	npctalk "哦，我明白了。你们要是知道，就不会把它埋在地里，还浪费时间为这仪式忙活了。", .@intruder$;
 	sleep 3000;
-	npctalk "But I can't help it, old man. This is fake.", .@intruder$;
+	npctalk "可我也没办法，老头。这是假的。", .@intruder$;
 	sleep 2000;
-	npctalk "...How dare you...", .@kronecker_2$;
+	npctalk "……你竟敢……", .@kronecker_2$;
 	sleep 2000;
-	npctalk "Don't give me that look. I have wasted my time here as well, you know.", .@intruder$;
+	npctalk "别那样看我。我也在这里白费了时间，你知道吗。", .@intruder$;
 	sleep 3000;
-	npctalk "Well, I'll get going without casing a scene this time.", .@intruder$;
+	npctalk "好吧，这次我就不闹一场，直接走了。", .@intruder$;
 	sleep 3000;
-	npctalk "Ha! What good does all the power do when you don't know how to use it? I guess you don't need this anymore.", .@intruder$;
+	npctalk "哈！空有力量却不懂得运用，又有什么用？我猜你们也不再需要这个了。", .@intruder$;
 	sleep 3000;
-	npctalk "It is the time for this fake Ymir's Heart to go!", .@intruder$;
+	npctalk "这个假的依美乐心脏该消失了！", .@intruder$;
 	sleep 500;
 	specialeffect EF_BEGINSPELL3,AREA, .@intruder$;
 	sleep 500;
-	specialeffect EF_SCREEN_QUAKE,AREA, instance_npcname("Peter Heine#peter01");
+	specialeffect EF_SCREEN_QUAKE,AREA, instance_npcname("彼得·海尔内#peter01");
 	specialeffect EF_LORD,AREA, .@kronecker_2$;
-	specialeffect EF_LORD,AREA, instance_npcname("Levuiere Wigner#louvier1");
-	specialeffect EF_LORD,AREA, instance_npcname("Catherine D. Geoborg#ca1");
+	specialeffect EF_LORD,AREA, instance_npcname("勒维耶·维格纳#louvier1");
+	specialeffect EF_LORD,AREA, instance_npcname("凯瑟琳·D·格奥伯格#ca1");
 
-	disablenpc instance_npcname("Ian Walther#ian01");
-	disablenpc instance_npcname("Levuiere Wigner#louvier1");
-	disablenpc instance_npcname("Jurgen Wigner#jurgen01");
-	disablenpc instance_npcname("Catherine D. Geoborg#ca1");
-	disablenpc instance_npcname("Katrin Wigner#kath01");
-	disablenpc instance_npcname("Isaac Wigner#isaac01");
+	disablenpc instance_npcname("伊恩·沃尔特#ian01");
+	disablenpc instance_npcname("勒维耶·维格纳#louvier1");
+	disablenpc instance_npcname("尤尔根·维格纳#jurgen01");
+	disablenpc instance_npcname("凯瑟琳·D·格奥伯格#ca1");
+	disablenpc instance_npcname("卡特琳·维格纳#kath01");
+	disablenpc instance_npcname("艾萨克·维格纳#isaac01");
 
-	enablenpc instance_npcname("Ian Walther#ian02");
-	enablenpc instance_npcname("Levuiere Wigner#louvier2");
-	enablenpc instance_npcname("Jurgen Wigner#jurgen02");
-	enablenpc instance_npcname("Catherine D. Geoborg#ca2");
-	enablenpc instance_npcname("Katrin Wigner#kath02");
-	enablenpc instance_npcname("Isaac Wigner#isaac02");
+	enablenpc instance_npcname("伊恩·沃尔特#ian02");
+	enablenpc instance_npcname("勒维耶·维格纳#louvier2");
+	enablenpc instance_npcname("尤尔根·维格纳#jurgen02");
+	enablenpc instance_npcname("凯瑟琳·D·格奥伯格#ca2");
+	enablenpc instance_npcname("卡特琳·维格纳#kath02");
+	enablenpc instance_npcname("艾萨克·维格纳#isaac02");
 	sleep 500;
-	specialeffect EF_LORD,AREA, instance_npcname("Maximilian Roegenburg#m1");
-	disablenpc instance_npcname("Ernst Geoborg#ernst01");
-	disablenpc instance_npcname("Maximilian Roegenburg#m1");
-	disablenpc instance_npcname("Wolf Roegenburg#wolf01");
-	disablenpc instance_npcname("Agnes Roegenburg#agnes0_1");
+	specialeffect EF_LORD,AREA, instance_npcname("马克西米利安·雷根布尔格#m1");
+	disablenpc instance_npcname("恩斯特·格奥伯格#ernst01");
+	disablenpc instance_npcname("马克西米利安·雷根布尔格#m1");
+	disablenpc instance_npcname("沃尔夫·雷根布尔格#wolf01");
+	disablenpc instance_npcname("阿格妮丝·雷根布尔格#agnes0_1");
 
-	enablenpc instance_npcname("Maximilian Roegenburg#m2");
-	enablenpc instance_npcname("Ernst Geoborg#ernst02");
-	enablenpc instance_npcname("Agnes Roegenburg#agnes0_2");
-	enablenpc instance_npcname("Wolf Roegenburg#wolf02");
+	enablenpc instance_npcname("马克西米利安·雷根布尔格#m2");
+	enablenpc instance_npcname("恩斯特·格奥伯格#ernst02");
+	enablenpc instance_npcname("阿格妮丝·雷根布尔格#agnes0_2");
+	enablenpc instance_npcname("沃尔夫·雷根布尔格#wolf02");
 
-	specialeffect EF_LORD,AREA, instance_npcname("Agnes Roegenburg#agnes0_2");
+	specialeffect EF_LORD,AREA, instance_npcname("阿格妮丝·雷根布尔格#agnes0_2");
 
-	mapannounce 'map_2mir$, "Intruder: Then ladies and gentlemen, have a good time!", bc_map,0xDDDDDD;
+	mapannounce 'map_2mir$, "入侵者：那么，先生们女士们，祝你们玩得愉快！", bc_map,0xDDDDDD;
 	disablenpc .@intruder$;
-	enablenpc instance_npcname("Intruder#hunter02");
-	enablenpc instance_npcname("Intruder#hunter03");
-	enablenpc instance_npcname("Intruder#hunter04");
-	enablenpc instance_npcname("Intruder#hunter05");
-	enablenpc instance_npcname("Intruder#hunter06");
+	enablenpc instance_npcname("入侵者#hunter02");
+	enablenpc instance_npcname("入侵者#hunter03");
+	enablenpc instance_npcname("入侵者#hunter04");
+	enablenpc instance_npcname("入侵者#hunter05");
+	enablenpc instance_npcname("入侵者#hunter06");
 
 	sleep 500;
-	donpcevent instance_npcname("Intruder_main") + "::OnEvent";
+	donpcevent instance_npcname("入侵者_main") + "::OnEvent";
 
-	disablenpc instance_npcname("Po Richard#po01");
-	disablenpc instance_npcname("Spica Nerius#spica01");
-	disablenpc instance_npcname("Isenhonor Walther#eisen");
-	disablenpc instance_npcname("Friedrich S. Heine#stol_1");
-	disablenpc instance_npcname("Helmut Roegenburg#helmu");
-	disablenpc instance_npcname("Skia Nerius#skia02");
-	disablenpc instance_npcname("Nyhill M. Heine#nihil02");
+	disablenpc instance_npcname("波·理查德#po01");
+	disablenpc instance_npcname("斯皮卡·内里乌斯#spica01");
+	disablenpc instance_npcname("伊森霍诺·沃尔特#eisen");
+	disablenpc instance_npcname("弗里德里希·S·海尔内#stol_1");
+	disablenpc instance_npcname("赫尔穆特·雷根布尔格#helmu");
+	disablenpc instance_npcname("斯琪亚·内里乌斯#skia02");
+	disablenpc instance_npcname("尼希尔·M·海尔内#nihil02");
 
-	enablenpc instance_npcname("Skia Nerius#skia03");
-	enablenpc instance_npcname("Nyhill M. Heine#nihil03");
-	enablenpc instance_npcname("Spica Nerius#spica02");
-	enablenpc instance_npcname("Po Richard#po02");
-	enablenpc instance_npcname("Isenhonor Walther#eisen2");
-	enablenpc instance_npcname("Friedrich S. Heine#stol_2");
-	enablenpc instance_npcname("Helmut Roegenburg#helmu2");
+	enablenpc instance_npcname("斯琪亚·内里乌斯#skia03");
+	enablenpc instance_npcname("尼希尔·M·海尔内#nihil03");
+	enablenpc instance_npcname("斯皮卡·内里乌斯#spica02");
+	enablenpc instance_npcname("波·理查德#po02");
+	enablenpc instance_npcname("伊森霍诺·沃尔特#eisen2");
+	enablenpc instance_npcname("弗里德里希·S·海尔内#stol_2");
+	enablenpc instance_npcname("赫尔穆特·雷根布尔格#helmu2");
 	end;
 }
 
-2@mir,1,1,0	script	Intruder_main	-1,{
+2@mir,1,1,0	script	入侵者_main	-1,{
 	end;
 OnEvent:
-	enablenpc instance_npcname("Intruder_main");
-	.@label$ = instance_npcname("Intruder_main") + "::OnMobDead";
-	monster 'map_2mir$,107,73,"Suspicious Intruder",3454,1, .@label$;	// HEART_HUNTER_N
+	enablenpc instance_npcname("入侵者_main");
+	.@label$ = instance_npcname("入侵者_main") + "::OnMobDead";
+	monster 'map_2mir$,107,73,"Suspicious 入侵者",3454,1, .@label$;	// HEART_HUNTER_N
 	setunitdata $@mobid[0], UMOB_HP, 10000;
-	monster 'map_2mir$, 98,73,"Suspicious Intruder",3454,1, .@label$;
+	monster 'map_2mir$, 98,73,"Suspicious 入侵者",3454,1, .@label$;
 	setunitdata $@mobid[0], UMOB_HP, 10000;
-	monster 'map_2mir$,101,83,"Suspicious Intruder",3454,1, .@label$;
+	monster 'map_2mir$,101,83,"Suspicious 入侵者",3454,1, .@label$;
 	setunitdata $@mobid[0], UMOB_HP, 10000;
 	'intruder_count = 0;
 
-	donpcevent instance_npcname("Intruder#hunter02") + "::OnStart";
-	donpcevent instance_npcname("Intruder#hunter03") + "::OnStart";
-	donpcevent instance_npcname("Intruder#hunter04") + "::OnStart";
-	donpcevent instance_npcname("Intruder#hunter05") + "::OnStart";
-	donpcevent instance_npcname("Intruder#hunter06") + "::OnStart";
+	donpcevent instance_npcname("入侵者#hunter02") + "::OnStart";
+	donpcevent instance_npcname("入侵者#hunter03") + "::OnStart";
+	donpcevent instance_npcname("入侵者#hunter04") + "::OnStart";
+	donpcevent instance_npcname("入侵者#hunter05") + "::OnStart";
+	donpcevent instance_npcname("入侵者#hunter06") + "::OnStart";
 	end;
 OnMobDead:
 	'intruder_count++;
 	switch( 'intruder_count ) {
 	case 1:
-		donpcevent instance_npcname("Intruder#hunter02") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter05") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter02") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter05") + "::OnLeave";
 		break;
 	case 2:
-		donpcevent instance_npcname("Intruder#hunter03") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter06") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter03") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter06") + "::OnLeave";
 		break;
 	case 3:
-		donpcevent instance_npcname("Intruder#hunter04") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter04") + "::OnLeave";
 		break;
 	}
 	sleep 100;	// it seems there is a slight delay
 
 	switch( 'intruder_count ) {
 	case 3:
-		mapannounce 'map_2mir$, "Fellows! Let's leave this place!", bc_map,0xDDDDDD;
+		mapannounce 'map_2mir$, "伙计们！我们离开这里！", bc_map,0xDDDDDD;
 		// display the effect a second time
-		donpcevent instance_npcname("Intruder#hunter02") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter03") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter04") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter05") + "::OnLeave";
-		donpcevent instance_npcname("Intruder#hunter06") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter02") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter03") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter04") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter05") + "::OnLeave";
+		donpcevent instance_npcname("入侵者#hunter06") + "::OnLeave";
 
-		disablenpc instance_npcname("Intruder#hunter02");
-		disablenpc instance_npcname("Intruder#hunter03");
-		disablenpc instance_npcname("Intruder#hunter04");
-		disablenpc instance_npcname("Intruder#hunter05");
-		disablenpc instance_npcname("Intruder#hunter06");
+		disablenpc instance_npcname("入侵者#hunter02");
+		disablenpc instance_npcname("入侵者#hunter03");
+		disablenpc instance_npcname("入侵者#hunter04");
+		disablenpc instance_npcname("入侵者#hunter05");
+		disablenpc instance_npcname("入侵者#hunter06");
 		break;
 	default:
 		break;
@@ -290,7 +290,7 @@ OnMobDead:
 	end;
 }
 
-2@mir,87,79,5	script	Intruder#hunter02	3454,{
+2@mir,87,79,5	script	入侵者#hunter02	3454,{
 	end;
 OnStart:
 	initnpctimer;
@@ -298,38 +298,38 @@ OnStart:
 OnLeave:
 	stopnpctimer;
 	specialeffect EF_TEIHIT3;
-	hideonnpc instance_npcname("Intruder#hunter02");	// officially disabled, changed to hideonnpc to display the effect a second time
+	hideonnpc instance_npcname("入侵者#hunter02");	// officially disabled, changed to hideonnpc to display the effect a second time
 	end;
 OnTimer1000:
 	specialeffect EF_PIERCE;
 	end;
 OnTimer2000:
-	specialeffect EF_CONCENTRATION, AREA, instance_npcname("Isenhonor Walther#eisen2");
+	specialeffect EF_CONCENTRATION, AREA, instance_npcname("伊森霍诺·沃尔特#eisen2");
 	end;
 OnTimer4000:
 	specialeffect EF_HOLYCROSS;
 	end;
 OnTimer5000:
-	npctalk "It is no use!";
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Isenhonor Walther#eisen2");
+	npctalk "没用的！";
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("伊森霍诺·沃尔特#eisen2");
 	end;
 OnTimer7000:
 	specialeffect EF_SHIELDCHARGE;
 	end;
 OnTimer8000:
-	specialeffect EF_CHAINCOMBO, AREA, instance_npcname("Isenhonor Walther#eisen2");
+	specialeffect EF_CHAINCOMBO, AREA, instance_npcname("伊森霍诺·沃尔特#eisen2");
 	end;
 OnTimer10000:
 	specialeffect EF_PIERCE;
 	end;
 OnTimer11000:
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Isenhonor Walther#eisen2");
-	npctalk "We don't have the time to chat!", instance_npcname("Isenhonor Walther#eisen2");
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("伊森霍诺·沃尔特#eisen2");
+	npctalk "我们没时间闲聊！", instance_npcname("伊森霍诺·沃尔特#eisen2");
 	initnpctimer;
 	end;
 }
 
-2@mir,91,84,5	script	Intruder#hunter03	3454,{
+2@mir,91,84,5	script	入侵者#hunter03	3454,{
 	end;
 OnStart:
 	initnpctimer;
@@ -337,37 +337,37 @@ OnStart:
 OnLeave:
 	stopnpctimer;
 	specialeffect EF_TEIHIT3;
-	hideonnpc instance_npcname("Intruder#hunter03");
+	hideonnpc instance_npcname("入侵者#hunter03");
 	end;
 OnTimer1500:
 	specialeffect EF_MAGICALATTHIT;
 	end;
 OnTimer2500:
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Skia Nerius#skia03");
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("斯琪亚·内里乌斯#skia03");
 	end;
 OnTimer4500:
 	specialeffect EF_HIT5;
 	end;
 OnTimer5500:
-	specialeffect EF_HIT6, AREA, instance_npcname("Skia Nerius#skia03");
+	specialeffect EF_HIT6, AREA, instance_npcname("斯琪亚·内里乌斯#skia03");
 	end;
 OnTimer7500:
 	specialeffect EF_HIT2;
 	end;
 OnTimer8500:
-	npctalk "It is no use!";
-	specialeffect EF_HIT1, AREA, instance_npcname("Skia Nerius#skia03");
+	npctalk "没用的！";
+	specialeffect EF_HIT1, AREA, instance_npcname("斯琪亚·内里乌斯#skia03");
 	end;
 OnTimer11100:
 	specialeffect EF_HOLYCROSS;
 	end;
 OnTimer12000:
-	specialeffect EF_HIT1, AREA, instance_npcname("Skia Nerius#skia03");
+	specialeffect EF_HIT1, AREA, instance_npcname("斯琪亚·内里乌斯#skia03");
 	initnpctimer;
 	end;
 }
 
-2@mir,94,86,5	script	Intruder#hunter04	3454,{
+2@mir,94,86,5	script	入侵者#hunter04	3454,{
 	end;
 OnStart:
 	initnpctimer;
@@ -375,38 +375,38 @@ OnStart:
 OnLeave:
 	stopnpctimer;
 	specialeffect EF_TEIHIT3;
-	hideonnpc instance_npcname("Intruder#hunter04");
+	hideonnpc instance_npcname("入侵者#hunter04");
 	end;
 OnTimer1200:	// weird timer but ~correct
 	specialeffect EF_MAGICALATTHIT;
 	end;
 OnTimer2200:
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Friedrich S. Heine#stol_2");
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("弗里德里希·S·海尔内#stol_2");
 	end;
 OnTimer3800:
 	specialeffect EF_HIT5;
 	end;
 OnTimer4800:
-	npctalk "Heh!";
-	specialeffect EF_HIT6, AREA, instance_npcname("Friedrich S. Heine#stol_2");
+	npctalk "哼！";
+	specialeffect EF_HIT6, AREA, instance_npcname("弗里德里希·S·海尔内#stol_2");
 	end;
 OnTimer8200:
 	specialeffect EF_HIT2;
 	end;
 OnTimer9200:
-	specialeffect EF_HIT1, AREA, instance_npcname("Friedrich S. Heine#stol_2");
+	specialeffect EF_HIT1, AREA, instance_npcname("弗里德里希·S·海尔内#stol_2");
 	end;
 OnTimer11500:
 	specialeffect EF_HOLYCROSS;
 	end;
 OnTimer12500:
-	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("Friedrich S. Heine#stol_2");
-	npctalk "...Where are these bastards from?", instance_npcname("Friedrich S. Heine#stol_2");
+	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("弗里德里希·S·海尔内#stol_2");
+	npctalk "...Where are these bastards from?", instance_npcname("弗里德里希·S·海尔内#stol_2");
 	initnpctimer;
 	end;
 }
 
-2@mir,107,86,5	script	Intruder#hunter05	3454,{
+2@mir,107,86,5	script	入侵者#hunter05	3454,{
 	end;
 OnStart:
 	initnpctimer;
@@ -414,39 +414,39 @@ OnStart:
 OnLeave:
 	stopnpctimer;
 	specialeffect EF_TEIHIT3;
-	hideonnpc instance_npcname("Intruder#hunter05");
+	hideonnpc instance_npcname("入侵者#hunter05");
 	end;
 OnTimer1000:
 	specialeffect EF_MAGICALATTHIT;
 	end;
 OnTimer2000:
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Helmut Roegenburg#helmu2");
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("赫尔穆特·雷根布尔格#helmu2");
 	end;
 OnTimer4000:
-	npctalk "Die!!!";
+	npctalk "去死！！！";
 	specialeffect EF_HIT5;
 	end;
 OnTimer4500:
-	npctalk "Look who's talking!!!", instance_npcname("Helmut Roegenburg#helmu2");
-	specialeffect EF_HIT6, AREA, instance_npcname("Helmut Roegenburg#helmu2");
+	npctalk "你也好意思说！！！", instance_npcname("赫尔穆特·雷根布尔格#helmu2");
+	specialeffect EF_HIT6, AREA, instance_npcname("赫尔穆特·雷根布尔格#helmu2");
 	end;
 OnTimer7000:
 	specialeffect EF_HIT2;
 	end;
 OnTimer8000:
-	specialeffect EF_HIT1, AREA, instance_npcname("Helmut Roegenburg#helmu2");
+	specialeffect EF_HIT1, AREA, instance_npcname("赫尔穆特·雷根布尔格#helmu2");
 	end;
 OnTimer10000:
 	specialeffect EF_HOLYCROSS;
 	end;
 OnTimer11000:
-	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("Helmut Roegenburg#helmu2");
-	npctalk "Argh!!!", instance_npcname("Helmut Roegenburg#helmu2");
+	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("赫尔穆特·雷根布尔格#helmu2");
+	npctalk "呃啊！！！", instance_npcname("赫尔穆特·雷根布尔格#helmu2");
 	initnpctimer;
 	end;
 }
 
-2@mir,110,85,5	script	Intruder#hunter06	3454,{
+2@mir,110,85,5	script	入侵者#hunter06	3454,{
 	end;
 OnStart:
 	initnpctimer;
@@ -454,258 +454,258 @@ OnStart:
 OnLeave:
 	stopnpctimer;
 	specialeffect EF_TEIHIT3;
-	hideonnpc instance_npcname("Intruder#hunter06");
+	hideonnpc instance_npcname("入侵者#hunter06");
 	end;
 OnTimer1000:
 	specialeffect EF_HITDARK;
 	end;
 OnTimer2000:
-	specialeffect EF_TEIHIT1X, AREA, instance_npcname("Po Richard#po02");
+	specialeffect EF_TEIHIT1X, AREA, instance_npcname("波·理查德#po02");
 	end;
 OnTimer4000:
-	npctalk "Die!!!";
+	npctalk "去死！！！";
 	specialeffect EF_LIGHTBOLT;
 	end;
 OnTimer5000:
-	specialeffect EF_HIT6, AREA, instance_npcname("Po Richard#po02");
+	specialeffect EF_HIT6, AREA, instance_npcname("波·理查德#po02");
 	end;
 OnTimer7000:
 	specialeffect EF_COMBOATTACK1;
 	end;
 OnTimer8000:
-	specialeffect EF_HIT1, AREA, instance_npcname("Po Richard#po02");
+	specialeffect EF_HIT1, AREA, instance_npcname("波·理查德#po02");
 	end;
 OnTimer10000:
 	specialeffect EF_NAPALMBEAT;
 	end;
 OnTimer12000:
-	npctalk "Oh, this doesn't look good.", instance_npcname("Po Richard#po02");
-	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("Po Richard#po02");
+	npctalk "哦，看来情况不妙。", instance_npcname("波·理查德#po02");
+	specialeffect EF_AUTOCOUNTER, AREA, instance_npcname("波·理查德#po02");
 	initnpctimer;
 	end;
 }
 
-2@mir,97,80,7	script	Friedrich S. Heine#stol_1	4_EP16_STOLZ,{
-	npctalk "... Quiet.";
+2@mir,97,80,7	script	弗里德里希·S·海尔内#stol_1	4_EP16_STOLZ,{
+	npctalk "……安静。";
 	end;
 }
 
-2@mir,88,78,2	script	Isenhonor Walther#eisen2	4_M_1STPRIN1,{
+2@mir,88,78,2	script	伊森霍诺·沃尔特#eisen2	4_M_1STPRIN1,{
 	if ('intruder_count < 3) {
-		npctalk "We don't have the time to chat!";
+		npctalk "我们没时间闲聊！";
 		end;
 	}
-	mes "[Isenhonor]";
-	mes "What is going on...";
-	mes "We shall leave this place first.";
+	mes "[伊森霍诺]";
+	mes "发生什么事了……";
+	mes "我们先离开这里。";
 	next;
-	mes "[Isenhonor]";
-	mes "Is everyone all right...";
+	mes "[伊森霍诺]";
+	mes "大家都没事吧……";
 	close2;
-	disablenpc instance_npcname("Isenhonor Walther#eisen2");
-	disablenpc instance_npcname("Ian Walther#ian02");
+	disablenpc instance_npcname("伊森霍诺·沃尔特#eisen2");
+	disablenpc instance_npcname("伊恩·沃尔特#ian02");
 	end;
 }
 
-2@mir,106,85,7	script	Helmut Roegenburg#helmu2	4_EP16_HELMUT,{
+2@mir,106,85,7	script	赫尔穆特·雷根布尔格#helmu2	4_EP16_HELMUT,{
 	if ('intruder_count < 3) {
-		npctalk "Hm!";
+		npctalk "嗯！";
 		end;
 	}
-	mes "[Helmut]";
-	mes "All seem well.";
-	mes "...I shall get going. The brothers don't look so good.";
+	mes "[赫尔穆特]";
+	mes "看来都没事。";
+	mes "……我该走了。兄弟们看起来情况不太好。";
 	close2;
-	disablenpc instance_npcname("Helmut Roegenburg#helmu2");
-	disablenpc instance_npcname("Wolf Roegenburg#wolf02");
-	disablenpc instance_npcname("Maximilian Roegenburg#m2");
-	disablenpc instance_npcname("Agnes Roegenburg#agnes0_2");
+	disablenpc instance_npcname("赫尔穆特·雷根布尔格#helmu2");
+	disablenpc instance_npcname("沃尔夫·雷根布尔格#wolf02");
+	disablenpc instance_npcname("马克西米利安·雷根布尔格#m2");
+	disablenpc instance_npcname("阿格妮丝·雷根布尔格#agnes0_2");
 	end;
 }
 
-2@mir,92,83,2	script	Skia Nerius#skia03	4_EP16_SKIA,{
+2@mir,92,83,2	script	斯琪亚·内里乌斯#skia03	4_EP16_SKIA,{
 	if ('intruder_count < 3) {
-		npctalk "...Eh... Where did they come from?";
+		npctalk "……咦……他们是从哪里来的？";
 		end;
 	}
-	mes "[Skia]";
-	mes "Phew, let's get out of here.";
-	mes "Sis, let's get out!";
-	mes "Nyhill, you should come with us!";
+	mes "[斯琪亚]";
+	mes "呼，我们离开这里吧。";
+	mes "姐姐，我们走吧！";
+	mes "尼希尔，你也跟我们一起来吧！";
 	next;
-	mes "[Skia]";
-	mes "Other people will get out on their own!";
+	mes "[斯琪亚]";
+	mes "其他人会自己出去的！";
 	close2;
-	disablenpc instance_npcname("Skia Nerius#skia03");
-	disablenpc instance_npcname("Spica Nerius#spica02");
+	disablenpc instance_npcname("斯琪亚·内里乌斯#skia03");
+	disablenpc instance_npcname("斯皮卡·内里乌斯#spica02");
 	end;
 }
 
-2@mir,109,84,7	script	Po Richard#po02	4_M_6THPRIN1,{
+2@mir,109,84,7	script	波·理查德#po02	4_M_6THPRIN1,{
 	if ('intruder_count < 3) {
-		npctalk "...Haha, I didn't expect to fight here!";
+		npctalk "……哈哈，没想到会在这里战斗！";
 		end;
 	}
-	npctalk "Since the hall seems to have been cleared out, I am leaving now. What a hassle, this time!";
+	npctalk "既然大厅似乎已经清空了，我现在就走了。这次真是麻烦！";
 	sleep 2000;
-	disablenpc instance_npcname("Po Richard#po02");
+	disablenpc instance_npcname("波·理查德#po02");
 	end;
 }
 
-2@mir,95,85,1	script	Friedrich S. Heine#stol_2	4_EP16_STOLZ,{
+2@mir,95,85,1	script	弗里德里希·S·海尔内#stol_2	4_EP16_STOLZ,{
 	if ('intruder_count < 3) {
-		npctalk "Please take care of the others.";
+		npctalk "请照顾好其他人。";
 		end;
 	}
-	mes "[Friedrich]";
-	mes "...There seems to be no one dead.";
-	npctalk "What are you waiting for! Get out of here with the wounded people!";
+	mes "[弗里德里希]";
+	mes "……好像没有人死亡。";
+	npctalk "还等什么！带着伤员离开这里！";
 	close2;
 OnDisable:
-	disablenpc instance_npcname("Skia Nerius#skia03");
-	disablenpc instance_npcname("Spica Nerius#spica02");
-	disablenpc instance_npcname("Isenhonor Walther#eisen2");
-	disablenpc instance_npcname("Ian Walther#ian02");
-	disablenpc instance_npcname("Levuiere Wigner#louvier2");
-	disablenpc instance_npcname("Jurgen Wigner#jurgen02");
-	disablenpc instance_npcname("Katrin Wigner#kath02");
-	disablenpc instance_npcname("Ernst Geoborg#ernst02");
-	disablenpc instance_npcname("Catherine D. Geoborg#ca2");
-	disablenpc instance_npcname("Po Richard#po02");
-	disablenpc instance_npcname("Maximilian Roegenburg#m2");
-	disablenpc instance_npcname("Wolf Roegenburg#wolf02");
-	disablenpc instance_npcname("Helmut Roegenburg#helmu2");
-	disablenpc instance_npcname("Agnes Roegenburg#agnes0_2");
-	disablenpc instance_npcname("Isaac Wigner#isaac02");
+	disablenpc instance_npcname("斯琪亚·内里乌斯#skia03");
+	disablenpc instance_npcname("斯皮卡·内里乌斯#spica02");
+	disablenpc instance_npcname("伊森霍诺·沃尔特#eisen2");
+	disablenpc instance_npcname("伊恩·沃尔特#ian02");
+	disablenpc instance_npcname("勒维耶·维格纳#louvier2");
+	disablenpc instance_npcname("尤尔根·维格纳#jurgen02");
+	disablenpc instance_npcname("卡特琳·维格纳#kath02");
+	disablenpc instance_npcname("恩斯特·格奥伯格#ernst02");
+	disablenpc instance_npcname("凯瑟琳·D·格奥伯格#ca2");
+	disablenpc instance_npcname("波·理查德#po02");
+	disablenpc instance_npcname("马克西米利安·雷根布尔格#m2");
+	disablenpc instance_npcname("沃尔夫·雷根布尔格#wolf02");
+	disablenpc instance_npcname("赫尔穆特·雷根布尔格#helmu2");
+	disablenpc instance_npcname("阿格妮丝·雷根布尔格#agnes0_2");
+	disablenpc instance_npcname("艾萨克·维格纳#isaac02");
 	end;
 }
 
-2@mir,101,93,7	script	Kronecker G. Heine#gran2	4_EP16_GRANZ,{
+2@mir,101,93,7	script	克罗内克·G·海尔内#gran2	4_EP16_GRANZ,{
 	if ('intruder_count < 3) {
-		mes "[Kronecker]";
-		mes "Peter is in a critical condition.";
-		mes "...Would you mind fighting against the intruder for us?";
+		mes "[克罗内克]";
+		mes "彼得伤势危急。";
+		mes "……可以请你替我们对抗入侵者吗？";
 		close;
 	}
 	if (isbegin_quest(7692) == 1) {
-		mes "[Kronecker]";
+		mes "[克罗内克]";
 		mes "....";
-		mes ".... ^4d4dffTerra Gloria^000000 is missing...";
+		mes "……^4d4dff大地荣耀^000000不见了……";
 		next;
-		select("Terra Gloria?");
-		mes "[Kronecker]";
-		mes "It is the crown passed down in the palace of Rune-Midgarts.";
-		mes "It means more than an ordinary crown.";
+		select("泰拉·格洛丽亚？");
+		mes "[克罗内克]";
+		mes "那是卢恩-米德加尔特王宫中传承下来的王冠。";
+		mes "它所代表的意义远不止一顶普通的王冠。";
 		next;
-		mes "[Kronecker]";
-		mes "Has it been taken by them?";
-		mes "What on earth...!";
+		mes "[克罗内克]";
+		mes "它被他们夺走了吗？";
+		mes "究竟是怎么回事……！";
 		next;
-		mes "[Kronecker]";
-		mes "What is hidden here is not known to anyone... Except the seven royal families...!";
+		mes "[克罗内克]";
+		mes "这里藏着的东西无人知晓……除了七大王室家族……！";
 		next;
-		mes "[Kronecker]";
-		mes "Does it mean...";
-		mes "...Well, first things first, There are things to find out.";
+		mes "[克罗内克]";
+		mes "难道说……";
+		mes "……好了，先办正事，还有很多事要查。";
 		next;
-		mes "[Kronecker]";
-		mes "Let's get out of here now.";
-		mes "There is much left for use to find out.";
+		mes "[克罗内克]";
+		mes "我们现在就离开这里。";
+		mes "还有很多事等我们去查明。";
 		erasequest 7692;
 		setquest 7693;// Surprise Attack
 		ep16_royal = 9;
 		next;
-		mes "[Kronecker]";
-		mes "Whoever left here, clear out with the wounded near you!";
-		mes "The Room of Consciousness will be closed for a while!";
-		donpcevent instance_npcname("Friedrich S. Heine#stol_2") + "::OnDisable";
-		disablenpc instance_npcname("Nyhill M. Heine#nihil03");
+		mes "[克罗内克]";
+		mes "所有还留在这里的人，带上身边的伤员撤离！";
+		mes "意识之室将暂时关闭！";
+		donpcevent instance_npcname("弗里德里希·S·海尔内#stol_2") + "::OnDisable";
+		disablenpc instance_npcname("尼希尔·M·海尔内#nihil03");
 		close;
 	}
-	mes "[Kronecker]";
-	mes "Peter has been wounded.";
-	mes "We need to move him fast.";
+	mes "[克罗内克]";
+	mes "彼得受伤了。";
+	mes "我们得赶快把他转移。";
 	next;
-	mes "[Kronecker]";
-	mes "I'll see you out there.";
-	mes "You can leave through the door you have entered.";
-	mes "Let's meet at the Past Memories of the Royal Family.";
+	mes "[克罗内克]";
+	mes "我们外面见。";
+	mes "你们可以从进来时的门离开。";
+	mes "我们在王室往昔回忆之地碰面吧。";
 	close;
 }
 
-2@mir,93,80,2	script	Nyhill M. Heine#nihil03	4_EP16_NIHIL,4,4,{
+2@mir,93,80,2	script	尼希尔·M·海尔内#nihil03	4_EP16_NIHIL,4,4,{
 	if ('intruder_count < 3) {
 		npctalk "...Oh... My...";
 		end;
 	}
-	mes "[Nyhill]";
-	mes "...This... Is all... My fault...";
+	mes "[尼希尔]";
+	mes "……这……全都……是我的错……";
 	close;
 OnTouch_:
-	npctalk "...Will I be a help?";
+	npctalk "……我能帮上忙吗？";
 	npcskill "AL_HEAL",11,99,60;
 	npcskill "PR_KYRIE",10,99,60;
 	end;
 }
 
-2@mir,97,65,5	script	Jurgen Wigner#jurgen02	4_M_4THPRIN1,{
-	npctalk "I am counting on you!";
+2@mir,97,65,5	script	尤尔根·维格纳#jurgen02	4_M_4THPRIN1,{
+	npctalk "就拜托你了！";
 	npcskill "AL_INCAGI",10,99,60;
 	end;
 }
 
-2@mir,111,66,4	script	Catherine D. Geoborg#ca2	4_EP16_EGEO,{
-	npctalk "...I hope it helps you.";
+2@mir,111,66,4	script	凯瑟琳·D·格奥伯格#ca2	4_EP16_EGEO,{
+	npctalk "……希望这能帮到你。";
 	npcskill "AL_HEAL",10,130,115;
 	end;
 }
 
-2@mir,107,61,6	script	Isaac Wigner#isaac02	4_EP16_ISAAC,{
-	npctalk "Cheer up!";
+2@mir,107,61,6	script	艾萨克·维格纳#isaac02	4_EP16_ISAAC,{
+	npctalk "打起精神来！";
 	npcskill "AL_BLESSING",10,99,60;
 	end;
 }
 
-2@mir,112,71,1	script	Agnes Roegenburg#agnes0_2	4_EP16_AGNES,{
-	npctalk "Argh! Watch out!";
+2@mir,112,71,1	script	阿格妮丝·雷根布尔格#agnes0_2	4_EP16_AGNES,{
+	npctalk "呃啊！小心！";
 	end;
 }
 
-2@mir,96,83,2	script	Spica Nerius#spica02	4_EP16_SPICA,{
+2@mir,96,83,2	script	斯皮卡·内里乌斯#spica02	4_EP16_SPICA,{
 	if ('intruder_count < 3)
 		npctalk "...S... ki... a...";
 	else
-		npctalk "Skia, why did this guy save Lord Nyhill, not me?";
+		npctalk "斯琪亚，这家伙为什么救的是尼希尔大人，而不是我？";
 	end;
 }
 
 
-2@mir,102,97,3	script	Intruder#hunter01	3454,{
+2@mir,102,97,3	script	入侵者#hunter01	3454,{
 	end;
 OnInstanceInit:
 	'map_2mir$ = instance_mapname("2@mir");
 	'intruder_count = 0;
 
-	disablenpc instance_npcname("Spica Nerius#spica02");
-	disablenpc instance_npcname("Agnes Roegenburg#agnes0_2");
-	disablenpc instance_npcname("Isaac Wigner#isaac02");
-	disablenpc instance_npcname("Catherine D. Geoborg#ca2");
-	disablenpc instance_npcname("Jurgen Wigner#jurgen02");
-	disablenpc instance_npcname("Kronecker G. Heine#gran2");
-	disablenpc instance_npcname("Isenhonor Walther#eisen2");
-	disablenpc instance_npcname("Helmut Roegenburg#helmu2");
-	disablenpc instance_npcname("Po Richard#po02");
-	disablenpc instance_npcname("Friedrich S. Heine#stol_2");
+	disablenpc instance_npcname("斯皮卡·内里乌斯#spica02");
+	disablenpc instance_npcname("阿格妮丝·雷根布尔格#agnes0_2");
+	disablenpc instance_npcname("艾萨克·维格纳#isaac02");
+	disablenpc instance_npcname("凯瑟琳·D·格奥伯格#ca2");
+	disablenpc instance_npcname("尤尔根·维格纳#jurgen02");
+	disablenpc instance_npcname("克罗内克·G·海尔内#gran2");
+	disablenpc instance_npcname("伊森霍诺·沃尔特#eisen2");
+	disablenpc instance_npcname("赫尔穆特·雷根布尔格#helmu2");
+	disablenpc instance_npcname("波·理查德#po02");
+	disablenpc instance_npcname("弗里德里希·S·海尔内#stol_2");
 
-	disablenpc instance_npcname("Intruder#hunter01");
-	disablenpc instance_npcname("Intruder#hunter02");
-	disablenpc instance_npcname("Intruder#hunter03");
-	disablenpc instance_npcname("Intruder#hunter04");
-	disablenpc instance_npcname("Intruder#hunter05");
-	disablenpc instance_npcname("Intruder#hunter06");
+	disablenpc instance_npcname("入侵者#hunter01");
+	disablenpc instance_npcname("入侵者#hunter02");
+	disablenpc instance_npcname("入侵者#hunter03");
+	disablenpc instance_npcname("入侵者#hunter04");
+	disablenpc instance_npcname("入侵者#hunter05");
+	disablenpc instance_npcname("入侵者#hunter06");
 
-	disablenpc instance_npcname("Skia Nerius#skia03");
-	disablenpc instance_npcname("Nyhill M. Heine#nihil03");
+	disablenpc instance_npcname("斯琪亚·内里乌斯#skia03");
+	disablenpc instance_npcname("尼希尔·M·海尔内#nihil03");
 	end;
 }
 
@@ -715,33 +715,33 @@ OnInstanceInit:
 	disablenpc();
 	end;
 }
-2@mir,88,74,3	duplicate(dummy_npc_rituel_disabled)	Ian Walther#ian02	1_M_JOBTESTER
-2@mir,86,70,4	duplicate(dummy_npc_rituel_disabled)	Levuiere Wigner#louvier2	4_EP16_LOUVIERE
-2@mir,94,72,3	duplicate(dummy_npc_rituel_disabled)	Katrin Wigner#kath02	4_EP16_POE
-2@mir,112,66,3	duplicate(dummy_npc_rituel_disabled)	Ernst Geoborg#ernst02	4_M_2NDPRIN1
-2@mir,91,69,7	duplicate(dummy_npc_rituel_disabled)	Maximilian Roegenburg#m2	4_EP16_MAX
-2@mir,94,66,3	duplicate(dummy_npc_rituel_disabled)	Wolf Roegenburg#wolf02	4_EP16_WOLF
-2@mir,100,80,7	duplicate(dummy_npc_rituel_disabled)	Nyhill M. Heine#nihil02	4_EP16_NIHIL
-2@mir,101,95,3	duplicate(dummy_npc_rituel_disabled)	Fallen Peter#peter02	4_EP16_PETER
-2@mir,97,77,7	duplicate(dummy_npc_rituel_disabled)	Skia Nerius#skia02	4_EP16_SKIA
+2@mir,88,74,3	duplicate(dummy_npc_rituel_disabled)	伊恩·沃尔特#ian02	1_M_JOBTESTER
+2@mir,86,70,4	duplicate(dummy_npc_rituel_disabled)	勒维耶·维格纳#louvier2	4_EP16_LOUVIERE
+2@mir,94,72,3	duplicate(dummy_npc_rituel_disabled)	卡特琳·维格纳#kath02	4_EP16_POE
+2@mir,112,66,3	duplicate(dummy_npc_rituel_disabled)	恩斯特·格奥伯格#ernst02	4_M_2NDPRIN1
+2@mir,91,69,7	duplicate(dummy_npc_rituel_disabled)	马克西米利安·雷根布尔格#m2	4_EP16_MAX
+2@mir,94,66,3	duplicate(dummy_npc_rituel_disabled)	沃尔夫·雷根布尔格#wolf02	4_EP16_WOLF
+2@mir,100,80,7	duplicate(dummy_npc_rituel_disabled)	尼希尔·M·海尔内#nihil02	4_EP16_NIHIL
+2@mir,101,95,3	duplicate(dummy_npc_rituel_disabled)	倒下的彼得#peter02	4_EP16_PETER
+2@mir,97,77,7	duplicate(dummy_npc_rituel_disabled)	斯琪亚·内里乌斯#skia02	4_EP16_SKIA
 
 
-2@mir,101,88,4	duplicate(dummy_npc)	Kronecker G. Heine#gran1	4_EP16_GRANZ
-2@mir,97,71,7	duplicate(dummy_npc)	Levuiere Wigner#louvier1	4_EP16_LOUVIERE
-2@mir,100,71,7	duplicate(dummy_npc)	Jurgen Wigner#jurgen01	4_M_4THPRIN1
-2@mir,97,68,7	duplicate(dummy_npc)	Isaac Wigner#isaac01	4_EP16_ISAAC
-2@mir,100,68,7	duplicate(dummy_npc)	Katrin Wigner#kath01	4_EP16_POE
-2@mir,103,80,2	duplicate(dummy_npc)	Catherine D. Geoborg#ca1	4_EP16_EGEO
-2@mir,106,80,2	duplicate(dummy_npc)	Ernst Geoborg#ernst01	4_M_2NDPRIN1
-2@mir,103,77,2	duplicate(dummy_npc)	Po Richard#po01	4_M_6THPRIN1
-2@mir,103,74,2	duplicate(dummy_npc)	Maximilian Roegenburg#m1	4_EP16_MAX
-2@mir,106,74,2	duplicate(dummy_npc)	Wolf Roegenburg#wolf01	4_EP16_WOLF
-2@mir,101,94,0	duplicate(dummy_npc)	Peter Heine#peter01	4_M_3RDPRIN1
-2@mir,100,77,7	duplicate(dummy_npc)	Spica Nerius#spica01	4_EP16_SPICA
-2@mir,106,71,2	duplicate(dummy_npc)	Agnes Roegenburg#agnes0_1	4_EP16_AGNES
-2@mir,100,74,7	duplicate(dummy_npc)	Ian Walther#ian01	1_M_JOBTESTER
-2@mir,97,74,7	duplicate(dummy_npc)	Isenhonor Walther#eisen	4_M_1STPRIN1
-2@mir,103,71,2	duplicate(dummy_npc)	Helmut Roegenburg#helmu	4_EP16_HELMUT
+2@mir,101,88,4	duplicate(dummy_npc)	克罗内克·G·海尔内#gran1	4_EP16_GRANZ
+2@mir,97,71,7	duplicate(dummy_npc)	勒维耶·维格纳#louvier1	4_EP16_LOUVIERE
+2@mir,100,71,7	duplicate(dummy_npc)	尤尔根·维格纳#jurgen01	4_M_4THPRIN1
+2@mir,97,68,7	duplicate(dummy_npc)	艾萨克·维格纳#isaac01	4_EP16_ISAAC
+2@mir,100,68,7	duplicate(dummy_npc)	卡特琳·维格纳#kath01	4_EP16_POE
+2@mir,103,80,2	duplicate(dummy_npc)	凯瑟琳·D·格奥伯格#ca1	4_EP16_EGEO
+2@mir,106,80,2	duplicate(dummy_npc)	恩斯特·格奥伯格#ernst01	4_M_2NDPRIN1
+2@mir,103,77,2	duplicate(dummy_npc)	波·理查德#po01	4_M_6THPRIN1
+2@mir,103,74,2	duplicate(dummy_npc)	马克西米利安·雷根布尔格#m1	4_EP16_MAX
+2@mir,106,74,2	duplicate(dummy_npc)	沃尔夫·雷根布尔格#wolf01	4_EP16_WOLF
+2@mir,101,94,0	duplicate(dummy_npc)	彼得·海尔内#peter01	4_M_3RDPRIN1
+2@mir,100,77,7	duplicate(dummy_npc)	斯皮卡·内里乌斯#spica01	4_EP16_SPICA
+2@mir,106,71,2	duplicate(dummy_npc)	阿格妮丝·雷根布尔格#agnes0_1	4_EP16_AGNES
+2@mir,100,74,7	duplicate(dummy_npc)	伊恩·沃尔特#ian01	1_M_JOBTESTER
+2@mir,97,74,7	duplicate(dummy_npc)	伊森霍诺·沃尔特#eisen	4_M_1STPRIN1
+2@mir,103,71,2	duplicate(dummy_npc)	赫尔穆特·雷根布尔格#helmu	4_EP16_HELMUT
 
 2@mir,101,10,0	script	to_prt_lib	WARPNPC,1,1,{
 	if (isbegin_quest(7693) == 1) {
@@ -749,7 +749,7 @@ OnInstanceInit:
 		end;
 	}
 	mes "[" + strcharinfo(0) + "]";
-	mes "We should watch the Ritual of Blessing.";
-	mes "Don't get out now.";
+	mes "我们该去观看祝福仪式了。";
+	mes "现在别出去。";
 	close;
 }

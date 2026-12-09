@@ -11,7 +11,7 @@
 //= Battleground NPCs:
 //= - Generals and Aides
 //= - Battleground Warper
-//= - Kafra and Repairman.
+//= - 卡普拉 and Repairman.
 //= - GM Management NPC
 //= - Badge Exchanger (Tierra and Flavius)
 //===== Additional Comments: ================================= 
@@ -26,4 +26,4 @@
 // BattleGround Warper
 //============================================================
 
-morocc,145,82,3	duplicate(BatRecruit)	Maroll Battle Recruiter::BatRecruit8	728
+morocc,145,82,3	duplicate(BatRecruit)	马罗尔战场招募员::BatRecruit8	728

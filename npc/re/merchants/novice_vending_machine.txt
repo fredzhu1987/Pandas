@@ -1,30 +1,27 @@
-//===== rAthena Script =======================================
-//= Vending Machine NPCs for Novice.
-//===== Description: ========================================= 
-//= [Walkthrough Conversion]
-//= Exchangers NPCs for Novice.
-//===== Additional Comments: =================================
-//= 1.0 Firt version. [Aleos] [Secret]
-//= 1.1 Additionnal clean-up. [Capuche]
-//============================================================
-
 -	script	novice_vending_machine#main	-1,{
 	.@storage_ticket = 7059;	// Cargo_Free_Ticket
-	.@storage_ticket_name$ = getitemname(.@storage_ticket);
+	.@storage_ticket_name$ = "卡普拉仓库 免费利用券";
 
-	mes "Vending Machine for Novices.";
-	mes "There are many buttons.";
+	mes "[初心者自动贩售机]";
+	mes "上面有许多按钮。";
 	next;
-	switch( select( "Manual", "Trade " + .@storage_ticket_name$, "Trade Novice equipments" ) ) {
+	switch( select( "使用说明", "兑换" + .@storage_ticket_name$, "兑换回收初心者装备" ) ) {
 	case 1:
-		mes "[Exchange " + .@storage_ticket_name$ + "]";
-		mes "4 " + .@storage_ticket_name$ + " can be exchanged into 1 Free Ticket for Warp, Airship or the Cart Service, or 1 Free Ticket for Peco Ride, 15 Novice Fly Wing, 5 Novice Butterfly Wing, 30 Novice Potion.";
+		mes "[兑换" + .@storage_ticket_name$ + "]";
+		mes "4 张 <ITEM>" + .@storage_ticket_name$ + "<INFO>7059</INFO></ITEM> 可兑换以下任意一项：";
+		mes "- <ITEM>卡普拉传送点 免费利用券<INFO>7060</INFO></ITEM> × 1";
+		mes "- <ITEM>飞空艇免费搭乘券<INFO>7311</INFO></ITEM> × 1";
+		mes "- <ITEM>卡普拉手推车 免费利用券<INFO>7061</INFO></ITEM> × 1";
+		mes "- <ITEM>大嘴鸟免费使用券<INFO>7310</INFO></ITEM> × 1";
+		mes "- <ITEM>新手专用苍蝇翅膀<INFO>12323</INFO></ITEM> × 15";
+		mes "- <ITEM>新手专用蝴蝶翅膀<INFO>12324</INFO></ITEM> × 5";
+		mes "- <ITEM>初学者专用药水<INFO>569</INFO></ITEM> × 30";
 		next;
-		mes "[Trade Novice Gears]";
-		mes "Armor, Hood, Sandals, Main Gauche and Guard for Novice from Criatura Academy can be exchanged into 4 " + .@storage_ticket_name$ + ".";
+		mes "[兑换初心者装备]";
+		mes "克里图拉学院的初心者铠甲、披风、凉鞋、短剑与盾各可兑换为 4 张 <ITEM>" + .@storage_ticket_name$ + "<INFO>7059</INFO></ITEM>。";
 		next;
-		mes "[Trade Novice Gears]";
-		mes "Novice Eggshell can be exchanged into Criatura Hair Coupon for changing your hairstyle.";
+		mes "[兑换初心者装备]";
+		mes "初心者蛋壳帽可兑换为用于更换发型的 <ITEM>克里图拉美发券<INFO>6593</INFO></ITEM>。";
 		close;
 	case 2:
 		setarray .@exchange[0],
@@ -35,36 +32,42 @@
 			12323,15,	// N_Fly_Wing
 			12324,5,	// N_Butterfly_Wing
 			569,30;		// Novice_Potion
+		setarray .@names$[0],
+			"卡普拉传送点 免费利用券",
+			"飞空艇免费搭乘券",
+			"卡普拉手推车 免费利用券",
+			"大嘴鸟免费使用券",
+			"新手专用苍蝇翅膀",
+			"新手专用蝴蝶翅膀",
+			"初学者专用药水";
 		.@size = getarraysize(.@exchange);
 
 		for ( .@i = 0; .@i < .@size; .@i += 2 ) {
 			if (.@exchange[.@i+1] > 1)
 				.@menu$ += .@exchange[.@i+1] + " ";
-			.@menu$ += getitemname(.@exchange[.@i]) + ":";
+			.@menu$ += .@names$[.@i/2] + ":";
 		}
 		.@s = (select(.@menu$) - 1) * 2;
 		if (countitem(.@storage_ticket) < 4) {
-			mes "The number of " + .@storage_ticket_name$ + " is insufficient to proceed with the exchange.";
+			mes "所需 <ITEM>" + .@storage_ticket_name$ + "<INFO>7059</INFO></ITEM> 数量不足，无法进行兑换。";
 			close;
 		}
-		if (.@exchange[.@s+1] > 1)
-			.@amount$ = .@exchange[.@s+1] + " ";
-		mes "Exchanged 4 " + .@storage_ticket_name$ + " to " + .@amount$ + getitemname(.@exchange[.@s]);
+		mes "已将 4 张 <ITEM>" + .@storage_ticket_name$ + "<INFO>7059</INFO></ITEM> 兑换为 <ITEM>" + .@names$[.@s/2] + "<INFO>" + .@exchange[.@s] + "</INFO></ITEM> × " + .@exchange[.@s+1];
 		delitem .@storage_ticket,4;
 		getitem .@exchange[.@s],.@exchange[.@s+1];
 		close;
 	case 3:
-		mes "Exchange all Novice equipments into coupons.";
-		mes "Select continue to proceed.";
+		mes "将全部初心者装备兑换为兑换券。";
+		mes "选择“继续”以进行。";
 		next;
-		if (select( "Continue", "Cancel." ) == 2) {
-			mes "The trade was interrupted.";
+		if (select( "继续", "取消。" ) == 2) {
+			mes "兑换已中断。";
 			close;
 		}
-		mes "Exchanging all equipment into coupons.";
+		mes "正在将全部装备兑换为兑换券。";
 		setarray .@list[0],2352,2510,2414,1243,2112,5055;
 		.@size = getarraysize(.@list);
-		
+
 		for ( .@i = 0, .@i < .@size; .@i++ ) {
 			.@count = countitem(.@list[.@i]);	// note: maybe check if equipped items are skipped
 			if (.@count < 1)
@@ -87,15 +90,15 @@
 		close;
 	}
 }
-izlude_in,69,177,5	duplicate(novice_vending_machine#main)	Vending Machine for Nov#iz	2_VENDING_MACHINE1
-payon_in02,71,75,5	duplicate(novice_vending_machine#main)	Vending Machine for Nov#pay	2_VENDING_MACHINE1
-prt_church,187,27,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#prt	2_VENDING_MACHINE1
+izlude_in,69,177,5	duplicate(novice_vending_machine#main)	初心者自动贩售机#iz	2_VENDING_MACHINE1
+payon_in02,71,75,5	duplicate(novice_vending_machine#main)	初心者自动贩售机#pay	2_VENDING_MACHINE1
+prt_church,187,27,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#prt	2_VENDING_MACHINE1
 
 // unknown facing
-alberta_in,60,52,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#alb	2_VENDING_MACHINE1
-geffen_in,158,107,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#gef	2_VENDING_MACHINE1
-moc_para01,17,37,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#para	2_VENDING_MACHINE1
-moc_prydb1,38,124,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#pryd	2_VENDING_MACHINE1
-payon_in01,59,20,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#pay2	2_VENDING_MACHINE1
-que_ng,28,73,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#que_ng1	2_VENDING_MACHINE1
-que_ng,168,39,3	duplicate(novice_vending_machine#main)	Vending Machine for Nov#que_ng2	2_VENDING_MACHINE1
+alberta_in,60,52,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#alb	2_VENDING_MACHINE1
+geffen_in,158,107,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#gef	2_VENDING_MACHINE1
+moc_para01,17,37,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#para	2_VENDING_MACHINE1
+moc_prydb1,38,124,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#pryd	2_VENDING_MACHINE1
+payon_in01,59,20,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#pay2	2_VENDING_MACHINE1
+que_ng,28,73,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#que_ng1	2_VENDING_MACHINE1
+que_ng,168,39,3	duplicate(novice_vending_machine#main)	初心者自动贩售机#que_ng2	2_VENDING_MACHINE1

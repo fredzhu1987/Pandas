@@ -134,8 +134,8 @@ OnGuillaumeDie:
 		bg_updatescore "bat_c01",.Guillaume_Count,.Croix_Count;
 		if( .Guillaume_Count < 1 ) donpcevent "KvM01_BG::OnCroixWin";
 		else {
-			mapannounce "bat_c01", "The number of Guillaumes is "+.Guillaume_Count+".",bc_map,"0x00ff00";
-			mapannounce "bat_c01", "The number of Croixes is "+.Croix_Count+".",bc_map,"0x00ff00";
+			mapannounce "bat_c01", "吉约姆阵营人数为 "+.Guillaume_Count+".",bc_map,"0x00ff00";
+			mapannounce "bat_c01", "克罗伊阵营人数为 "+.Croix_Count+".",bc_map,"0x00ff00";
 		}
 	}
 	end;
@@ -152,8 +152,8 @@ OnCroixDie:
 		bg_updatescore "bat_c01",.Guillaume_Count,.Croix_Count;
 		if( .Croix_Count < 1 ) donpcevent "KvM01_BG::OnGuillaumeWin";
 		else {
-			mapannounce "bat_c01", "The number of Guillaumes is "+.Guillaume_Count+".",bc_map,"0x00ff00";
-			mapannounce "bat_c01", "The number of Croixes is "+.Croix_Count+".",bc_map,"0x00ff00";
+			mapannounce "bat_c01", "吉约姆阵营人数为 "+.Guillaume_Count+".",bc_map,"0x00ff00";
+			mapannounce "bat_c01", "克罗伊阵营人数为 "+.Croix_Count+".",bc_map,"0x00ff00";
 		}
 	}
 	end;
@@ -181,12 +181,12 @@ OnTimer1000:
 	end;
 
 OnTimer3000:
-	mapannounce "bat_c01", "The maximum time for a KVM battle is 5 minutes.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "KVM 战斗的最长持续时间为 5 分钟。",bc_map,"0x00ff00";
 	end;
 
 OnTimer6000:
-	mapannounce "bat_c01", "Please prepare for the KVM battle.",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "You can buff your people.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "请为KVM战斗做好准备。",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "你可以给你的伙伴们施加增益效果。",bc_map,"0x00ff00";
 	donpcevent "#A_camp_start01::OnEnable";
 	donpcevent "#B_camp_start01::OnEnable";
 	end;
@@ -197,26 +197,26 @@ OnTimer13000:
 	end;
 
 OnTimer30000:
-	mapannounce "bat_c01", "30 seconds remaining to start KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗开始还剩 30 秒。",bc_map,"0x00ff00";
 	end;
 
 OnTimer45000:
-	mapannounce "bat_c01", "15 seconds remaining to start KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗开始还剩 15 秒。",bc_map,"0x00ff00";
 	donpcevent "::OnKvM01One";
 	end;
 
 OnTimer50000:
-	mapannounce "bat_c01", "10 seconds remaining to start KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗开始还剩 10 秒。",bc_map,"0x00ff00";
 	donpcevent "::OnKvM01Two";
 	end;
 
 OnTimer55000:
-	mapannounce "bat_c01", "5 seconds remaining to start KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗开始还剩 5 秒。",bc_map,"0x00ff00";
 	donpcevent "::OnKvM01One";
 	end;
 
 OnTimer59000:
-	mapannounce "bat_c01", "KVM is now commencing.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "KVM 现在开始了。",bc_map,"0x00ff00";
 	donpcevent "::OnKvM01Two";
 	end;
 
@@ -229,7 +229,7 @@ OnTimer61000:
 		if (.Guillaume_Count < 5 || .Croix_Count < 5) {
 			set $@KvM01BG_Victory, 3;
 			set $@KvM01BG, 3;
-			mapannounce "bat_c01","There are not enough players to start the battle",1,0x696969;
+			mapannounce "bat_c01","玩家人数不足，无法开始战斗",1,0x696969;
 			stopnpctimer;
 			donpcevent "KvM01_BG::OnStop";
 			end;
@@ -242,27 +242,27 @@ OnTimer61000:
 	end;
 
 OnTimer300000:
-	mapannounce "bat_c01", "1 minute remaining to finish the KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗结束还剩 1 分钟。",bc_map,"0x00ff00";
 	end;
 
 OnTimer330000:
-	mapannounce "bat_c01", "30 seconds remaining to finish the KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗结束还剩 30 秒。",bc_map,"0x00ff00";
 	end;
 
 OnTimer345000:
-	mapannounce "bat_c01", "15 seconds remaining to finish the KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗结束还剩 15 秒。",bc_map,"0x00ff00";
 	end;
 
 OnTimer350000:
-	mapannounce "bat_c01", "10 seconds remaining to finish the KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗结束还剩 10 秒。",bc_map,"0x00ff00";
 	end;
 
 OnTimer355000:
-	mapannounce "bat_c01", "5 seconds remaining to finish the KVM battle.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "距离 KVM 战斗结束还剩 5 秒。",bc_map,"0x00ff00";
 	end;
 
 OnTimer360000:
-	mapannounce "bat_c01", "The KVM battle is over.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "KVM 战斗已经结束。",bc_map,"0x00ff00";
 	if( .Croix_Count > .Guillaume_Count )
 		donpcevent "KvM01_BG::OnCroixWin";
 	else if( .Croix_Count < .Guillaume_Count )
@@ -271,9 +271,9 @@ OnTimer360000:
 	{ // Draw Game
 		set $@KvM01BG, 3;
 		set $@KvM01BG_Victory, 3;
-		mapannounce "bat_c01", "The number of Guillaumes is "+.Guillaume_Count+".",bc_map,"0x00ff00";
-		mapannounce "bat_c01", "The number of Croixes is "+.Croix_Count+".",bc_map,"0x00ff00";
-		mapannounce "bat_c01", "This battle has ended in a draw.",bc_map,"0x00ff00";
+		mapannounce "bat_c01", "吉约姆阵营人数为 "+.Guillaume_Count+".",bc_map,"0x00ff00";
+		mapannounce "bat_c01", "克罗伊阵营人数为 "+.Croix_Count+".",bc_map,"0x00ff00";
+		mapannounce "bat_c01", "这场战斗以平局告终。",bc_map,"0x00ff00";
 		donpcevent "KvM01_BG::OnStop";
 	}
 	end;
@@ -281,18 +281,18 @@ OnTimer360000:
 OnGuillaumeWin:
 	set $@KvM01BG, 3;
 	set $@KvM01BG_Victory, 1;
-	mapannounce "bat_c01", "Guillaume wins!",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "Congratulations to Guillaume members.",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "Everyone will be moved to the start point.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "吉约姆获胜！",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "恭喜吉尔莫阵营的成员。",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "所有人将被传送至起点。",bc_map,"0x00ff00";
 	donpcevent "KvM01_BG::OnStop";
 	end;
 
 OnCroixWin:
 	set $@KvM01BG, 3;
 	set $@KvM01BG_Victory, 2;
-	mapannounce "bat_c01", "Croix wins!",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "Congratulations to Croix members.",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "Everyone will be moved to the start point.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "克鲁瓦阵营获胜！",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "恭喜克罗伊阵营的成员。",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "所有人将被传送至起点。",bc_map,"0x00ff00";
 	donpcevent "KvM01_BG::OnStop";
 	end;
 
@@ -317,21 +317,21 @@ OnBegin:
 	end;
 
 OnTimer1000:
-	mapannounce "bat_c01", "Please apply with the Officer to acquire KVM points.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "请向军官申请领取 KVM 点数。",bc_map,"0x00ff00";
 	end;
 
 OnTimer3000:
-	mapannounce "bat_c01", "The Officer will grant you the points for 30 seconds.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "军官将在 30 秒内为你发放积分。",bc_map,"0x00ff00";
 	mapannounce "bat_c01", "In 30 seconds, the Officer will be sent away.",bc_map,"0x00ff00";
 	end;
 
 OnTimer5000:
 	mapannounce "bat_c01", "Unless you talk to the Officer, you cannot gain the points.",bc_map,"0x00ff00";
-	mapannounce "bat_c01", "Please be careful.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "请小心。",bc_map,"0x00ff00";
 	end;
 
 OnTimer55000:
-	mapannounce "bat_c01", "You will be sent back.",bc_map,"0x00ff00";
+	mapannounce "bat_c01", "你将被送回去。",bc_map,"0x00ff00";
 	end;
 
 OnTimer60000:
@@ -372,18 +372,18 @@ OnCroixJoin:
 //============================================================
 bat_c01,51,130,5	script	KVM Officer#KVM01A	419,{
 	if( $@KvM01BG_Victory ) {
-		mes "[KVM Officer]";
+		mes "[KVM军官]";
 		if( $@KvM01BG_Victory == Bat_Team ) {
-			mes "Good Game.";
-			mes "May the glory of KVM be with you.";
-			mes "You aquire the winning points: 5";
+			mes "玩得不错。";
+			mes "愿KVM的荣耀与你同在。";
+			mes "你获得了胜利积分：5";
 			close2;
 			set kvm_point,kvm_point + 5;
 		}
 		else {
-			mes "I am so sorry.";
-			mes "I wish you better luck next time.";
-			mes "You aquire the losing points: 1";
+			mes "真的非常抱歉。";
+			mes "祝你下次好运吧。";
+			mes "你获得了失败积分：1";
 			close2;
 			set kvm_point,kvm_point + 1;
 		}

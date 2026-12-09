@@ -29,44 +29,44 @@
 //= 2.8 Removed the need for use of 'goto.' [L0ne_W0lf]
 //============================================================ 
 
-yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
+yuno_in02,38,61,5	script	学院院长#sa	743,{
 	cutin "job_sage_kayron",2;
-	mes "[Kayron Grik]";
+	mes "[凯伦·格里克]";
 	if (Upper == 1) {
-		mes "Haha, I have seen many people";
-		mes "but it seems you possess special power and abilities.";
+		mes "哈哈，我见过许多人";
+		mes "但你似乎拥有特殊的力量与能力。";
 		next;
-		mes "[Kayron Grik]";
-		mes "You'd better leave and increase your reputation.";
-		mes "Never forget that once you also used to be a novice.";
+		mes "[凯伦·格里克]";
+		mes "你最好离开这里，去提升自己的声望。";
+		mes "别忘了，你曾经也是初心者。";
 		close2;
 		cutin "job_sage_kayron",255;
 		end;
 	}
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "What brings you here? Is there anything bothering you recently?";
-			mes "Although you're already a Sage, that doesn't mean you can stop studying.";
+			mes "是什么风把你吹来的？最近有什么烦恼吗？";
+			mes "虽然你已经是贤者了，但这并不意味着可以停止学习。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Our knowledge is the mainspring of activity which helps the kingdom to be developed faster.";
-			mes "Please keep this in mind: you must study and record everything you've discovered so that all in the kingdom may benefit.";
+			mes "[凯伦·格里克]";
+			mes "我们的知识是推动王国更快发展的动力源泉。";
+			mes "请记住：你必须研究并记录下所有发现，让王国的所有人都能受益。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Hahah, so my little Novice, what brings you this way? ...I guess you're on a sightseeing trip?";
-			mes "You must have had a really hard time to reach this place. I must say, you seem interested in the Sage class.";
+			mes "哈哈，我亲爱的小初心者，你怎么会来这里？……我猜你是在观光吧？";
+			mes "能来到这里，你一定吃了不少苦。不得不说，你似乎对贤者这个职业很感兴趣。";
 			next;
-			mes "[Kayron Grik]";
-			mes "If you aspire to become a Sage, you must first live life as a Mage. Only then shall you have a chance.";
-			mes "I am looking forward seeing you again.";
+			mes "[凯伦·格里克]";
+			mes "若你立志成为贤者，就必须先以魔法师的身份历练。唯有如此，你才有机会。";
+			mes "期待与你再次相见。";
 		}
 		else {
-			mes "*Chuckle* Although we've been studying this world for a long time, I know that studying in itself will fulfill all the needs of the people.";
-			mes "Other classes are just as important to the welfare of Rune-Midgarts...";
+			mes "*轻笑* 尽管我们研究这个世界已久，但我明白，研究本身就能满足人们的一切需求。";
+			mes "其他职业对卢恩-米德加尔特的福祉同样重要……";
 			next;
-			mes "[Kayron Grik]";
-			mes "However, if you happen to meet a Sage down the road, I hope you will lend him your assistance.";
-			mes "And if you do, he shall repay you in kind...";
+			mes "[凯伦·格里克]";
+			mes "不过，若你在旅途中遇到贤者，希望你能助他一臂之力。";
+			mes "若你如此，他必会以同样的善意回报你……";
 		}
 		close2;
 		cutin "job_sage_kayron",255;
@@ -74,52 +74,52 @@ yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
 	}
 	if (SAGE_Q == 0) {
 		cutin "job_sage_kayron",2;
-		mes "Welcome, young one. I can see that you're intrigued by the wonders of magic.";
-		mes "So what kind of business brings you to me?";
+		mes "欢迎你，年轻人。我看得出，魔法之妙令你着迷。";
+		mes "那么，你来找我有什么事？";
 		next;
-		switch(select("I would like to be a Sage.:Let me know about the Sage job change.:Nothing.")) {
+		switch(select("我想成为贤者。:请告诉我贤者转职的事。:没什么。")) {
 		case 1:
-			mes "[Kayron Grik]";
-			mes "Hm? Do you wish to become a Sage?";
-			mes "Well then, I would like to suggest a few things that are required of a Sage.";
+			mes "[凯伦·格里克]";
+			mes "嗯？你想成为贤者吗？";
+			mes "那么，我就来说说成为贤者所需的几项条件。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Sages are those who promote the development of this continent through the endless studying and recording of all knowledge related to this world.";
-			mes "Becoming a Sage is more than just a costume change: It's an important job where you must be always aware of your duty and responsibility to the people.";
+			mes "[凯伦·格里克]";
+			mes "贤者通过不断研究并记录与世界相关的一切知识，推动这片大陆的发展。";
+			mes "成为贤者并非只是换身装扮：这是一份重要的职责，你必须时刻铭记对人们的义务与责任。";
 			next;
-			mes "[Kayron Grik]";
-			mes "You may want to enter an enrollment application to the Schweicherbil Magic Academy.";
-			mes "I believe they can explain in detail what you need to become a Sage.";
+			mes "[凯伦·格里克]";
+			mes "你不妨向朱诺魔法学院提交入学申请。";
+			mes "我相信他们会详细说明成为贤者需要具备什么。";
 			break;
 		case 2:
-			mes "[Kayron Grik]";
-			mes "Sage job change...hmm...an interesting turn of phrase, I must say.";
-			mes "Although that is what we say, it is very inappropriate to think of becoming a Sage as merely changing a job.";
+			mes "[凯伦·格里克]";
+			mes "贤者转职……嗯……不得不说，这说法挺有意思。";
+			mes "虽然我们这么说，但把成为贤者仅仅看作换个职业，是非常不妥的。";
 			next;
-			mes "[Kayron Grik]";
-			mes "In order to be a Sage, you must enter an application to the Schweicherbil Magic Academy.";
-			mes "You will then take the entrance examination.";
+			mes "[凯伦·格里克]";
+			mes "要想成为贤者，你必须向朱诺魔法学院提交申请。";
+			mes "之后你将参加入学考试。";
 			next;
-			mes "[Kayron Grik]";
-			mes "After the examination, you will be assigned to study a specific subject...";
-			mes "and finally, you will submit your dissertation to the university.";
+			mes "[凯伦·格里克]";
+			mes "考试结束后，你将被分配研究某一特定课题……";
+			mes "最后，你要向大学提交你的论文。";
 			next;
-			mes "[Kayron Grik]";
-			mes "I am the one who evaluates your dissertation.";
-			mes "When you pass all the courses, you will become a Sage.";
+			mes "[凯伦·格里克]";
+			mes "你的论文由我来评审。";
+			mes "当你通过所有课程后，就会成为贤者。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Please visit the Schweicherbil Magic Academy.";
-			mes "A young Sage named Metheus Sylphe will accept your application.";
+			mes "[凯伦·格里克]";
+			mes "请前往朱诺魔法学院。";
+			mes "一位名叫梅图斯·希尔菲的年轻贤者会受理你的申请。";
 			break;
 		case 3:
-			mes "[Kayron Grik]";
-			mes "I see...Well, seeing as you have leisure time to spare, I encourage you to peruse as many books as you can.";
-			mes "You can find and research every worldly matter within their pages.";
+			mes "[凯伦·格里克]";
+			mes "原来如此……既然你有闲暇时间，我建议你尽可能多读些书。";
+			mes "在书页之中，你可以找到并研究世间的一切事物。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Ah yes, you can not become the most intelligent person merely by reading all the books around you...";
-			mes "However, for a Sage such as myself, the knowledge found in books is most important.";
+			mes "[凯伦·格里克]";
+			mes "啊，对了，光是把身边的书全部读完，并不能让你成为最有智慧的人……";
+			mes "不过，对我这样的贤者而言，书中的知识才是最重要的。";
 		}
 		close2;
 		cutin "job_sage_kayron",255;
@@ -129,397 +129,397 @@ yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
 		if (countitem(1550) > 0) {
 			if (JobLevel < 40) {
 				set SAGE_Q,0;
-				mes "You don't seem to be qualified yet.";
-				mes "Remember, you must reach at least job level 40 to become a Sage.";
+				mes "你似乎还不具备资格。";
+				mes "记住，要成为贤者，你至少需要达到职业等级40。";
 				close2;
 				cutin "job_sage_kayron",255;
 				end;
 			}
 			if (SkillPoint) {
-				mes "You possess remaining skill points...";
-				mes "Before you submit your dissertation, please take care this matter first.";
+				mes "你还有未使用的技能点……";
+				mes "在提交论文之前，请先处理好这件事。";
 				close2;
 				cutin "job_sage_kayron",255;
 				end;
 			}
-			mes "Ho~ So? Did you finally complete your dissertation? Well done.";
-			mes "Let me see.";
+			mes "哦～那么？你终于完成论文了吗？干得好。";
+			mes "让我看看。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Hmm...";
+			mes "[凯伦·格里克]";
+			mes "唔……";
 			next;
-			mes "[Kayron Grik]";
-			mes "Huh...";
+			mes "[凯伦·格里克]";
+			mes "嗯……？";
 			next;
-			mes "[Kayron Grik]";
-			mes "Interesting...";
+			mes "[凯伦·格里克]";
+			mes "有意思……";
 			next;
-			mes "[Kayron Grik]";
-			mes "Although it's roughly written, it's well done for a beginner.";
-			mes "Ah yes...you seem to be proficient in studying.";
+			mes "[凯伦·格里克]";
+			mes "虽然写得粗糙，但对初学者来说已经很不错了。";
+			mes "啊，对了……你似乎很擅长学习。";
 			next;
 			completequest 2052;
 			callfunc "Job_Change",Job_Sage;
 			callfunc "F_ClearJobVar";
-			mes "[Kayron Grik]";
-			mes "Congratulations! You have now become a Sage.";
-			mes "Always remember to keep a studious and analytical mindset.";
+			mes "[凯伦·格里克]";
+			mes "恭喜！你现在已经是贤者了。";
+			mes "时刻记住，要保持勤学与善于分析的头脑。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Also, keep this dissertation and treat it with care, since it is one and only book you have written.";
-			mes "You may have need of it one of these days. And it shall forever remind of this grandiose moment.";
+			mes "[凯伦·格里克]";
+			mes "另外，请珍藏这篇论文，因为它是你写下的唯一一部著作。";
+			mes "将来你或许会需要它。它会永远让你想起这个光荣的时刻。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Well then...May God fill your path with knowledge.";
-			mes "Study with diligence!!";
+			mes "[凯伦·格里克]";
+			mes "那么……愿神以知识充满你的道路。";
+			mes "勤勉地学习吧！！";
 		}
 		else {
-			mes "Hmm? What has happened to you? Where did you leave your dissertation?";
-			mes "Please bring it to me so that you may pass the test.";
+			mes "嗯？你怎么了？你把论文落在哪里了？";
+			mes "请把它带来给我，这样你才能通过测试。";
 			next;
-			mes "[Kayron Grik]";
-			mes "Wait...you didn't lose it, did you?";
-			mes "Well...that's your business. It is regrettable that you won't be able to get a chance to write a book anymore.";
+			mes "[凯伦·格里克]";
+			mes "等等……你没把它弄丢吧？";
+			mes "好吧……那是你自己的事。很遗憾，你再也没有机会写书了。";
 		}
 	}
 	else {
-		mes "*Chuckle* Becoming a Sage isn't as simple as you may have assumed.";
-		mes "You cannot become a Sage because your magic skills are inadequate...";
+		mes "*轻笑* 成为贤者并不像你想象的那么简单。";
+		mes "你无法成为贤者，因为你的魔法技能还不够……";
 		next;
-		mes "[Kayron Grik]";
-		mes "Study diligently, and return when you finish your dissertation.";
-		mes "Until then, farewell!";
+		mes "[凯伦·格里克]";
+		mes "勤奋学习吧，完成论文后再回来。";
+		mes "那么，再会！";
 	}
 	close2;
 	cutin "",255;
 	end;
 }
 
-yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
-	mes "[Metheus Sylphe]";
+yuno_in03,154,35,4	script	学院职员#a	742,{
+	mes "[梅图斯·希尔菲]";
 	if (Upper == 1) {
-		mes "Welcome to the";
-		mes "Schweicherbil Magic";
-		mes "Academy. W-wait a second...";
-		mes "Do I know you from somewhere?";
+		mes "欢迎来到";
+		mes "朱诺魔法";
+		mes "学院。等、等一下……";
+		mes "我是不是在哪里见过你？";
 		next;
-		mes "[Metheus Sylphe]";
-		mes "We've met before, haven't";
-		mes "we? Oh gosh, I must sound";
-		mes "pretty crazy. I'm sorry, I guess it's because I haven't been";
-		mes "sleeping too well? Oh well,";
-		mes "have a good day, adventurer~";
+		mes "[梅图斯·希尔菲]";
+		mes "我们以前见过，不是";
+		mes "吗？天哪，我一定听起来";
+		mes "很疯。抱歉，我想是因为我最近";
+		mes "没睡好？好吧，";
+		mes "祝你今天愉快，冒险者～";
 		close;
 	}
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Oh nice to meet you again, long time no see.";
-			mes "So how's it going with the studying?";
+			mes "哦，很高兴再次见到你，好久不见。";
+			mes "学习进展得怎么样？";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "It's okay to study books and magic scrolls all day, ";
-			mes "but you must go outside and fight with monsters as much as you can in order to be a well experienced Sage.";
+			mes "[梅图斯·希尔菲]";
+			mes "整天研读书籍和魔法卷轴固然可以，";
+			mes "但为了成为经验丰富的贤者，你必须尽可能多地去外面与魔物战斗。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "If you know any Sage candidates, please give them some advice...";
-			mes "Also, please give my regards to your colleagues as well.";
+			mes "[梅图斯·希尔菲]";
+			mes "如果你认识有志成为贤者的人，请给他们一些建议……";
+			mes "另外，也请代我向你的同伴们问好。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "欢迎来到朱诺魔法学院。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "This place is specialized in Sage class training. Mostly, what we do is study about monsters and magic spells.";
-			mes "We always welcome new students.";
+			mes "[梅图斯·希尔菲]";
+			mes "这里是专门进行贤者职业培训的地方。我们主要研究魔物与魔法咒语。";
+			mes "我们随时欢迎新学生。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "People who are at job jevel 40 as Mage class are qualified to apply for enrollment.";
-			mes "By passing selected courses, we will then approve them as Sages.";
+			mes "[梅图斯·希尔菲]";
+			mes "魔法师职业等级达到40的人才有资格申请入学。";
+			mes "通过指定的课程后，我们便会认可他们为贤者。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "If you're interested in the Sage class, please come again.";
-			mes "And have a good day.";
+			mes "[梅图斯·希尔菲]";
+			mes "如果你对贤者职业感兴趣，请再来。";
+			mes "祝你今天愉快。";
 		}
 		else {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "欢迎来到朱诺魔法学院。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "This place is specialized in Sage class training. What we do is study about monsters and magic spells.";
-			mes "People who are at job jevel 40 as Mage class are qualified to apply for enrollment.";
+			mes "[梅图斯·希尔菲]";
+			mes "这里是专门进行贤者职业培训的地方。我们做的是研究魔物与魔法咒语。";
+			mes "魔法师职业等级达到40的人才有资格申请入学。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "If you have any Mage friends, please let them know about this academy.";
-			mes "Have a good day.";
+			mes "[梅图斯·希尔菲]";
+			mes "如果你有魔法师朋友，请把这所学院介绍给他们。";
+			mes "祝你今天愉快。";
 		}
 		close;
 	}
 	if (SAGE_Q == 0) {
-		mes "Welcome to the Schweicherbil Magic Academy.";
-		mes "Oh, You're a Mage. How may I assist you?";
+		mes "欢迎来到朱诺魔法学院。";
+		mes "哦，你是魔法师啊。有什么需要我帮忙的吗？";
 		next;
-		switch(select("Let me know about the Sage job change.:I want to enroll in the school.:Nothing.")) {
+		switch(select("请告诉我贤者转职的事。:我想入学。:没什么。")) {
 		case 1:
-			mes "[Metheus Sylphe]";
-			mes "I see. Do you wish to become a Sage?";
-			mes "Unfortunately, we are not in charge of changing your job to the Sage class.";
+			mes "[梅图斯·希尔菲]";
+			mes "原来如此。你想成为贤者吗？";
+			mes "很遗憾，我们并不负责将你的职业转为贤者。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "After you enter this academy and pass certain courses...";
-			mes "you will receive official approval to conduct studies as a Sage.";
+			mes "[梅图斯·希尔菲]";
+			mes "进入这所学院并通过特定课程后……";
+			mes "你将获得以贤者身份进行研究的正式认可。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "For this reason, we do not speak of this proccess as a job change, but as graduation.";
-			mes "Anyway, if you enter your application for this academy, I will inform you about the registration fee and will let you take the test.";
+			mes "[梅图斯·希尔菲]";
+			mes "因此，我们不把这过程称为转职，而称为毕业。";
+			mes "总之，如果你向这所学院提交申请，我会告知你报名费，并让你参加考试。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "For your information, if you bring ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000, ";
-			mes "you don't have to pay for the Registration Fee to enroll in the school.";
+			mes "[梅图斯·希尔菲]";
+			mes "顺便告诉你，如果你带来^3355FF古魔法书^000000和^3355FF慧眼^000000，";
+			mes "入学时就不必支付报名费。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "After you register, you will be able to take the entrance test.";
-			mes "If you pass the test, you will write a thesis for a given subject.";
+			mes "[梅图斯·希尔菲]";
+			mes "注册之后，你就可以参加入学考试。";
+			mes "如果通过考试，你将就指定课题撰写论文。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "The Dean of the academy will decide whether or not you are qualified.";
-			mes "If you're granted admission, you will be able to join in study and research activities as a Sage.";
+			mes "[梅图斯·希尔菲]";
+			mes "学院院长将决定你是否合格。";
+			mes "如果获准入学，你就能以贤者身份参与学习与研究活动。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "You're always welcome to join us.";
-			mes "Have a good day.";
+			mes "[梅图斯·希尔菲]";
+			mes "我们随时欢迎你加入。";
+			mes "祝你今天愉快。";
 			close;
 		case 2:
-			mes "[Metheus Sylphe]";
-			mes "I see, you want to join the academy. Once again, welcome to the Schweicherbil Magic Academy.";
+			mes "[梅图斯·希尔菲]";
+			mes "原来如此，你想加入学院。再次欢迎来到朱诺魔法学院。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "People who have already met the basic requirement by reaching at Mage job level 40 are qualified for enrollment.";
-			mes "A small registration fee will also be required.";
+			mes "[梅图斯·希尔菲]";
+			mes "已满足基本条件、即魔法师职业等级达到40的人，具备入学资格。";
+			mes "还需支付少量报名费。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "The registration fee is 70,000 zeny.";
-			mes "However, if you bring ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000, you will be exempt from this fee.";
+			mes "[梅图斯·希尔菲]";
+			mes "报名费是70,000 Zeny。";
+			mes "不过，如果你带来^3355FF古魔法书^000000和^3355FF慧眼^000000，就可以免除这笔费用。";
 			next;
-			mes "[Metheus Sylphe]";
-			mes "So, do you wish to apply immediately?";
+			mes "[梅图斯·希尔菲]";
+			mes "那么，你想现在就申请吗？";
 			next;
-			switch(select("Yes, I do.:The fee is much too expensive.:I will come back later.")) {
+			switch(select("是的，我要申请。:费用实在太贵了。:我晚点再来。")) {
 			case 1:
 				if (JobLevel < 40) {
-					mes "[Metheus Sylphe]";
-					mes "I'm sorry, but you haven't met the basic requirements yet.";
-					mes "Please go study more and reach Mage job level 40 first.";
+					mes "[梅图斯·希尔菲]";
+					mes "抱歉，你还没有满足基本条件。";
+					mes "请先继续学习，把魔法师职业等级提升到40。";
 					close;
 				}
 				if (SkillPoint) {
-					mes "[Metheus Sylphe]";
-					mes "You have unused skill points left. Please go learn all those skills you've been planning to learn.";
-					mes "We do not accept any ambiguous candidates.";
+					mes "[梅图斯·希尔菲]";
+					mes "你还有未使用的技能点。请先去学会你一直打算学的那些技能。";
+					mes "我们不接受任何模棱两可的申请者。";
 					close;
 				}
-				mes "[Metheus Sylphe]";
-				mes "Very well. Let's complete your application form.";
-				mes "Please put your signature here.";
+				mes "[梅图斯·希尔菲]";
+				mes "很好。让我们把申请表填完吧。";
+				mes "请在这里签名。";
 				next;
 				select(strcharinfo(0));
-				mes "[Metheus Sylphe]";
-				mes "Your name is ... " + strcharinfo(0) + ". It's a very nice name.";
+				mes "[梅图斯·希尔菲]";
+				mes "你的名字是……" + strcharinfo(0) +"。真是个好名字。";
 				next;
 				if (JobLevel == 50) {
-					mes "[Metheus Sylphe]";
-					mes "Oh, you've mastered the Mage job! You're great!! *Clap Clap Clap*";
-					mes "In reward for your great effort, you will be exempt from the registration fee!";
+					mes "[梅图斯·希尔菲]";
+					mes "哦，你已经精通魔法师职业了！太棒了！！*啪啪啪*";
+					mes "作为对你努力的奖励，你将免交报名费！";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Yes, everything's ready.";
-					mes "Next, you will take an entrance test.";
+					mes "[梅图斯·希尔菲]";
+					mes "好，一切准备就绪。";
+					mes "接下来，你将参加入学考试。";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Please visit Professor Claytos.";
-					mes "He's in the left room.";
+					mes "[梅图斯·希尔菲]";
+					mes "请去拜访柯瑞土斯教授。";
+					mes "他在左边的房间。";
 					close;
 				}
-				mes "[Metheus Sylphe]";
-				mes "Will you pay the registration fee with 70,000 zeny?";
-				mes "Or will you give me ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000?";
+				mes "[梅图斯·希尔菲]";
+				mes "你要用70,000 Zeny支付报名费吗？";
+				mes "还是要给我^3355FF古魔法书^000000和^3355FF慧眼^000000？";
 				next;
-				if (select("Pay 70,000 zeny.:Give him Old Magicbook and Necklace of Wisdom.") == 1) {
+				if (select("支付70,000 Zeny。:给他古魔法书和慧眼。") == 1) {
 					if (Zeny > 69999) {
 						set Zeny, Zeny-70000;
-						mes "[Metheus Sylphe]";
-						mes "Thank you, your application has been accepted.";
-						mes "Next, you will take an entrance test.";
+						mes "[梅图斯·希尔菲]";
+						mes "谢谢，你的申请已被受理。";
+						mes "接下来，你将参加入学考试。";
 						set SAGE_Q,4;
 						setquest 2041;
 						next;
-						mes "[Metheus Sylphe]";
-						mes "Please visit Professor Claytos.";
-						mes "He's in the left room.";
+						mes "[梅图斯·希尔菲]";
+						mes "请去拜访柯瑞土斯教授。";
+						mes "他在左边的房间。";
 						close;
 					}
-					mes "[Metheus Sylphe]";
-					mes "What a shame! It seems you didn't bring enough money for tuition.";
-					mes "Please make sure you have at least 70,000 zeny to enroll in classes.";
+					mes "[梅图斯·希尔菲]";
+					mes "真遗憾！看来你没有带够学费。";
+					mes "请确保你至少有70,000 Zeny来报名上课。";
 					close;
 				}
 				if (countitem(1006) > 0 && countitem(1007) > 0) {
 					delitem 1006,1; //Old_Magic_Book
 					delitem 1007,1; //Penetration
-					mes "[Metheus Sylphe]";
-					mes "Thank you, your application has been accepted.";
-					mes "Next, you will take the entrance test.";
+					mes "[梅图斯·希尔菲]";
+					mes "谢谢，你的申请已被受理。";
+					mes "接下来，你将参加入学考试。";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Please visit Professor Claytos.";
-					mes "He's in the left room.";
+					mes "[梅图斯·希尔菲]";
+					mes "请去拜访柯瑞土斯教授。";
+					mes "他在左边的房间。";
 					close;
 				}
-				mes "[Metheus Sylphe]";
-				mes "Umm...It seems you didn't bring any of those?";
-				mes "I suppose you left them somewhere behind. Please go get them, and then come back.";
+				mes "[梅图斯·希尔菲]";
+				mes "嗯……看来你没带那些东西？";
+				mes "我想你是把它们落在什么地方了。请去取回来，然后再来。";
 				close;
 			case 2:
 				if (JobLevel < 40) {
-					mes "[Metheus Sylphe]";
-					mes "Before we talk about the registration fee, it seems you haven't met the basic requirement yet, Mage job level 40.";
-					mes "Please go study more, and then come back to enroll.";
+					mes "[梅图斯·希尔菲]";
+					mes "在我们谈报名费之前，你似乎还没有满足基本条件，也就是魔法师职业等级40。";
+					mes "请再去多学习一些，然后回来报名。";
 					close;
 				}
 				if (JobLevel == 50) {
-					mes "[Metheus Sylphe]";
-					mes "Well, I can't help you with that issue. If you don't have the fee, you are not allowed to enter the academy.";
-					mes "Even if you might think it's absurdly expensive, it's a justifiable price to pay in order to become a Sage.";
+					mes "[梅图斯·希尔菲]";
+					mes "这个我可帮不了你。如果没有报名费，你就不能进入学院。";
+					mes "即使你可能觉得贵得离谱，但为了成为贤者，这是合理的代价。";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Anyway... oh! You mastered the Mage job! You're truly exemplary!! *Clap Clap Clap*.";
-					mes "As a reward for your great effort, you will be exempt from the registration fee!";
+					mes "[梅图斯·希尔菲]";
+					mes "总之……哦！你已经精通魔法师职业了！真是楷模！！*啪啪啪*。";
+					mes "作为对你努力的奖励，你将免交报名费！";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Okay, let's complete the application form.";
-					mes "Please put your signature here.";
+					mes "[梅图斯·希尔菲]";
+					mes "好，让我们把申请表填完吧。";
+					mes "请在这里签名。";
 					next;
 					select(strcharinfo(0));
-					mes "[Metheus Sylphe]";
-					mes "Your name is ... " + strcharinfo(0) + ". It's a very nice name.";
+					mes "[梅图斯·希尔菲]";
+					mes "你的名字是……" + strcharinfo(0) +"。真是个好名字。";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Yes, everything's ready.";
-					mes "Next, you will take the entrance test.";
+					mes "[梅图斯·希尔菲]";
+					mes "好，一切准备就绪。";
+					mes "接下来，你将参加入学考试。";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Please visit professor Claytos.";
-					mes "He's in the left room.";
+					mes "[梅图斯·希尔菲]";
+					mes "请去拜访柯瑞土斯教授。";
+					mes "他在左边的房间。";
 					close;
 				}
 				if (Zeny > 43210) {
-					mes "[Metheus Sylphe]";
-					mes "Well, I can't help you with that issue. If you don't have the fee, you are not allowed to enter the academy.";
-					mes "Even if you may think it's absurdly expensive, it's a justifiable price to pay in order to become a Sage.";
+					mes "[梅图斯·希尔菲]";
+					mes "这个我可帮不了你。如果没有报名费，你就不能进入学院。";
+					mes "即使你可能觉得贵得离谱，但为了成为贤者，这是合理的代价。";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Alternatively, you could try to find ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000.";
-					mes "If you don't wish to do that, you must save some money for the registration fee.";
+					mes "[梅图斯·希尔菲]";
+					mes "或者，你可以试着去找^3355FF古魔法书^000000和^3355FF慧眼^000000。";
+					mes "如果你不愿意那样做，就必须攒些钱来交报名费。";
 					next;
-					mes "[Metheus Sylphe]";
-					mes "Goodbye, and have a good day.";
+					mes "[梅图斯·希尔菲]";
+					mes "再见，祝你今天愉快。";
 					close;
 				}
 				else {
-					mes "[Metheus Sylphe]";
-					mes "Oh, I guess you don't have enough money?";
-					mes "Under the existing provisions, you must pay 70,000 zeny for the application...";
+					mes "[梅图斯·希尔菲]";
+					mes "哦，我猜你的钱不够？";
+					mes "根据现行规定，你必须支付70,000 Zeny作为申请费……";
 					next;
-					if (select("Please...is there any way?:Ok, I will come back later.") == 1) {
-						mes "[Metheus Sylphe]";
-						mes "Hmmm...then I shall offer a special option!";
-						mes "You will pay 30,000 zeny and bring some items as compensation for the tuition discount.";
+					if (select("求求您……有没有别的办法？:好吧，我晚点再来。") == 1) {
+						mes "[梅图斯·希尔菲]";
+						mes "嗯……那我就提供一个特别方案吧！";
+						mes "你只需支付30,000 Zeny，并带来一些物品，作为学费折扣的补偿。";
 						next;
 						switch(rand(1,3)) {
 						case 1:
 							set SAGE_Q,1;
 							setquest 2043;
-							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFFeather of Birds^000000";
-							mes "50 ^3355FFFluff^000000";
-							mes "25 ^3355FFIron Ore^000000";
+							mes "[梅图斯·希尔菲]";
+							mes "请收集以下物品。";
+							mes "50 ^3355FF羽毛^000000";
+							mes "50 ^3355FF柔毛^000000";
+							mes "25 ^3355FF铁矿石^000000";
 							next;
-							mes "[Metheus Sylphe]";
-							mes "If you bring those items, your tuition will be 30,000 zeny, in lieu of the original 70,000 zeny fee.";
+							mes "[梅图斯·希尔菲]";
+							mes "如果你带来这些物品，学费将改为30,000 Zeny，以替代原来的70,000 Zeny。";
 							break;
 						case 2:
 							set SAGE_Q,2;
 							setquest 2044;
-							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFClover^000000";
-							mes "50 ^3355FFFeather^000000";
-							mes "25 ^3355FFSquid Ink^000000";
+							mes "[梅图斯·希尔菲]";
+							mes "请收集以下物品。";
+							mes "50 ^3355FF四叶草^000000";
+							mes "50 ^3355FF柔毛^000000";
+							mes "25 ^3355FF墨汁^000000";
 							next;
-							mes "[Metheus Sylphe]";
-							mes "If you bring the aforementioned items, the tuition fee will be 30,000 zeny, rather than the original 70,000 zeny fee.";
+							mes "[梅图斯·希尔菲]";
+							mes "如果你带来上述物品，学费将是30,000 Zeny，而不是原来的70,000 Zeny。";
 							break;
 						case 3:
 							set SAGE_Q,3;
 							setquest 2045;
-							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFFeather of Birds^000000";
-							mes "50 ^3355FFFluff^000000";
-							mes "50 ^3355FFClover^000000";
-							mes "50 ^3355FFFeather^000000";
+							mes "[梅图斯·希尔菲]";
+							mes "请收集以下物品。";
+							mes "50 ^3355FF羽毛^000000";
+							mes "50 ^3355FF柔毛^000000";
+							mes "50 ^3355FF四叶草^000000";
+							mes "50 ^3355FF柔毛^000000";
 							next;
-							mes "[Metheus Sylphe]";
-							mes "If you bring those items, your tuition will only be 30,000 zeny, instead of the original 70,000 zeny fee.";
+							mes "[梅图斯·希尔菲]";
+							mes "如果你带来这些物品，学费只需30,000 Zeny，而不是原来的70,000 Zeny。";
 						}
-						mes "I am sure it's a very reasonable option for you.";
+						mes "我相信这对你来说是非常合理的选择。";
 						next;
-						mes "[Metheus Sylphe]";
-						mes "Ah yes, before gathering all of those items, if you happen to have 70,000 zeny, I will be more than happy to receive the full payment.";
-						mes "That is, after all, our original policy.";
+						mes "[梅图斯·希尔菲]";
+						mes "啊，对了，在收集那些物品之前，如果你正好有70,000 Zeny，我非常乐意收下全额付款。";
+						mes "毕竟，那是我们原本的规定。";
 						next;
-						mes "[Metheus Sylphe]";
-						mes "Alternatively, you can bring me ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000.";
-						mes "Goodbye, and have a good day.";
+						mes "[梅图斯·希尔菲]";
+						mes "或者，你可以把^3355FF古魔法书^000000和^3355FF慧眼^000000带来给我。";
+						mes "再见，祝你今天愉快。";
 						close;
 					}
-					mes "[Metheus Sylphe]";
-					mes "Ah yes, take your time...";
-					mes "Goodbye, and have a good day.";
+					mes "[梅图斯·希尔菲]";
+					mes "啊，好的，你慢慢来……";
+					mes "再见，祝你今天愉快。";
 					close;
 				}
 			case 3:
-				mes "[Metheus Sylphe]";
-				mes "Ah yes, take your time...";
-				mes "Goodbye, and have a good day.";
+				mes "[梅图斯·希尔菲]";
+				mes "啊，好的，你慢慢来……";
+				mes "再见，祝你今天愉快。";
 				close;
 			}
 		case 3:
-			mes "[Metheus Sylphe]";
-			mes "I see, take your time. You can also take a look around.";
-			mes "Goodbye, and have a good day.";
+			mes "[梅图斯·希尔菲]";
+			mes "原来如此，你慢慢来。也可以四处看看。";
+			mes "再见，祝你今天愉快。";
 			close;
 		}
 	}
 	else if (SAGE_Q >= 1 && SAGE_Q <= 3) {
-		mes "Welcome, once again.";
+		mes "再次欢迎你。";
 		next;
 		if (countitem(1006) > 0 && countitem(1007) > 0) {
 			delitem 1006,1; //Old_Magic_Book
 			delitem 1007,1; //Penetration
-			mes "[Metheus Sylphe]";
-			mes "Well done. Let me proceed with your application request.";
+			mes "[梅图斯·希尔菲]";
+			mes "干得好。我来处理你的申请。";
 			set SAGE_Q,4;
 			next;
 		}
 		else if (Zeny > 69999) {
 			set Zeny, Zeny-70000;
-			mes "[Metheus Sylphe]";
-			mes "Well done. Let me proceed with your application request.";
+			mes "[梅图斯·希尔菲]";
+			mes "干得好。我来处理你的申请。";
 			set SAGE_Q,4;
 			next;
 		}
@@ -541,61 +541,61 @@ yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
 				setarray .@count[0], 50,50,50,50;
 				break;
 			}
-			set .@size, (getarraysize(.@item)-1); 
+			set .@size, getarraysize(.@item); 
 			for( set .@i,0 ; .@i < .@size && countitem(.@item[.@i]) >= .@count[.@i] ; set .@i,.@i+1 );
 			if(.@i == .@size) {  
 				if (Zeny > 29999) {
 					for (set .@i, 0; .@i < .@size ; set .@i, .@i+1)
 						delitem .@item[.@i], .@count[.@i];  
 					set Zeny, Zeny-30000;
-					mes "[Metheus Sylphe]";
-					mes "Well done. Let me proceed with your application request.";
+					mes "[梅图斯·希尔菲]";
+					mes "干得好。我来处理你的申请。";
 					set .@SAGE_Q_T,SAGE_Q;
 					set SAGE_Q,4;
 					next;
 				}
-				mes "[Metheus Sylphe]";
-				mes "I am sorry to say that you are not ready yet.";
-				mes "Although you brought all of the items, the money you have now is less than 30,000 zeny.";
+				mes "[梅图斯·希尔菲]";
+				mes "很抱歉，你还没有准备好。";
+				mes "虽然你带来了所有物品，但你现在的钱不足30,000 Zeny。";
 				next;
-				mes "[Metheus Sylphe]";
-				mes "As I told you before, you must bring all of those items, as well as the 30,000 zeny together.";
-				mes "Please make sure that you have the required items and money.";
+				mes "[梅图斯·希尔菲]";
+				mes "正如我之前所说，你必须同时带来所有那些物品和30,000 Zeny。";
+				mes "请确认你备齐了所需物品和钱。";
 				close;
 			}
 			else {
-				mes "[Metheus Sylphe]";
-				mes "I am sorry to say that it seems you didn't bring all of the required items.";
-				mes "I shall remind you what to bring, in case you have forgotten.";
+				mes "[梅图斯·希尔菲]";
+				mes "很抱歉，看来你没有带齐所有必需的物品。";
+				mes "为防止你忘记，我再提醒你一次需要带什么。";
 				next;
-				mes "[Metheus Sylphe]";
-				mes "Please bring the following items to me.";
-				mes .@count[0]+" ^3355FF"+getitemname(.@item[0])+"^000000";
-				mes .@count[1]+" ^3355FF"+getitemname(.@item[1])+"^000000";
-				mes .@count[2]+" ^3355FF"+getitemname(.@item[2])+"^000000";
-				if (SAGE_Q == 3) mes .@count[3]+" ^3355FF"+getitemname(.@item[3])+"^000000";
+				mes "[梅图斯·希尔菲]";
+				mes "请把以下物品带来给我。";
+				mes .@count[0]+"^3355FF"+getitemname(.@item[0])+"^000000";
+				mes .@count[1]+"^3355FF"+getitemname(.@item[1])+"^000000";
+				mes .@count[2]+"^3355FF"+getitemname(.@item[2])+"^000000";
+				if (SAGE_Q == 3) mes .@count[3]+"^3355FF"+getitemname(.@item[3])+"^000000";
 				next;
-				mes "[Metheus Sylphe]";
-				mes "If you bring all of these items, your tuition fee will be reduced from 70,000 zeny to 30,000 zeny.";
-				mes "Good luck.";
+				mes "[梅图斯·希尔菲]";
+				mes "如果你带来所有这些物品，学费将从70,000 Zeny减为30,000 Zeny。";
+				mes "祝你好运。";
 				close;
 			}
 		}
-		mes "[Metheus Sylphe]";
-		mes "Let's complete the application form.";
-		mes "Please put your signature here.";
+		mes "[梅图斯·希尔菲]";
+		mes "让我们把申请表填完吧。";
+		mes "请在这里签名。";
 		next;
 		select(strcharinfo(0));
-		mes "[Metheus Sylphe]";
+		mes "[梅图斯·希尔菲]";
 		switch (.@SAGE_Q_T) {
-		case 1: mes "Your name is ... " + strcharinfo(0) + ". It's a very nice name."; break;
-		case 2: mes "Your name is ... " + strcharinfo(0) + ". It sounds very sagacious."; break;
-		case 3: mes "Your name is ... " + strcharinfo(0) + ". Interesting name."; break;
+		case 1: mes "你的名字是……" + strcharinfo(0) +"。真是个好名字。"; break;
+		case 2: mes "你的名字是……" + strcharinfo(0) +"。听起来很有贤者的气质。"; break;
+		case 3: mes "你的名字是……" + strcharinfo(0) +"。真是个有趣的名字。"; break;
 		}
 		next;
-		mes "[Metheus Sylphe]";
-		mes "Ah yes, everything is in readiness.";
-		mes "Next, you will take an entrance test.";
+		mes "[梅图斯·希尔菲]";
+		mes "啊，好的，一切都已准备就绪。";
+		mes "接下来，你将参加入学考试。";
 		set SAGE_Q,4;
 		if(checkquest(2043) != -1) {
 			changequest 2043,2041;
@@ -610,875 +610,875 @@ yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
 			setquest 2041;
 		}
 		next;
-		mes "[Metheus Sylphe]";
-		mes "Please visit Professor Claytos.";
-		mes "He's in the left room.";
+		mes "[梅图斯·希尔菲]";
+		mes "请去拜访柯瑞土斯教授。";
+		mes "他在左边的房间。";
 		close;
 	}
 	else if (SAGE_Q == 4) {
-		mes "Huh? What are you doing here? You're supposed to be taking the entrance test by now.";
-		mes "Please visit Professor Claytos in the left room.";
+		mes "咦？你在这里做什么？你现在应该去参加入学考试才对。";
+		mes "请去左边的房间拜访柯瑞土斯教授。";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "Oh, are you done with the dissertation?";
-		mes "Sure, you can submit it to Dean Kayron.";
+		mes "哦，你的论文写完了吗？";
+		mes "当然，你可以把它交给凯伦院长。";
 		next;
-		mes "[Metheus Sylphe]";
-		mes "So long as you make the effort, you should achieve good results.";
-		mes "Good luck.";
+		mes "[梅图斯·希尔菲]";
+		mes "只要你肯努力，就应该能取得好成绩。";
+		mes "祝你好运。";
 		close;
 	}
 	else {
-		mes "Oh sorry, this is a rather inconvenient time to converse.";
-		mes "Please come back later. I apologize for troubling you.";
+		mes "哦，抱歉，现在不太方便交谈。";
+		mes "请稍后再来。抱歉打扰你了。";
 		close;
 	}
 }
 
-yuno_in03,105,177,5	script	Written Test Professor#s	754,{
-	mes "[Claytos Verdo]";
+yuno_in03,105,177,5	script	笔试教授#s	754,{
+	mes "[柯瑞土斯·维尔多]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Eh? What? Why are you back here?";
-			mes "Do you want to enter the school again?";
+			mes "咦？什么？你怎么又回来了？";
+			mes "你还想再入学吗？";
 			next;
-			mes "[Claytos Verdo]";
-			mes "Now, I understand how you feel. Since you graduated, you have become a Sage. A Sage...until the end of your days.";
-			mes "So, be strong and independent. Try to explore some places where nobody else has ventured to go.";
+			mes "[柯瑞土斯·维尔多]";
+			mes "现在我明白你的感受了。自从毕业之后，你就成了贤者。贤者……直到生命的尽头。";
+			mes "所以，要坚强而独立。试着去探索一些无人涉足的地方。";
 			next;
-			mes "[Claytos Verdo]";
-			mes "Don't forget to record everything you've experienced.";
-			mes "You must share your knowledge with others by taking excellent notes.";
+			mes "[柯瑞土斯·维尔多]";
+			mes "别忘了记录下你经历的一切。";
+			mes "你必须通过做优秀的笔记，与他人分享你的知识。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "What are you doing here, kid?";
-			mes "This is a Magic Academy, not a day care center.";
+			mes "小家伙，你在这里做什么？";
+			mes "这里是魔法学院，不是托儿所。";
 			next;
-			mes "[Claytos Verdo]";
-			mes "Go outside and play with the Porings. That's your job.";
-			mes "Go out, chop chop!!";
+			mes "[柯瑞土斯·维尔多]";
+			mes "出去和波利玩吧。那才是你该做的事。";
+			mes "出去，快点！！";
 		}
 		else if (Class == Job_Wizard) {
-			mes "Well...look who came crawling back. Magic addict.";
-			mes "Yeah yeah, so it's not so bad to be devoted to magic.";
+			mes "哎呀……看看是谁又爬回来了。魔法瘾君子。";
+			mes "是是是，所以说沉迷魔法也不算坏事。";
 			next;
-			mes "[Claytos Verdo]";
-			mes "But I hope you remember, no one can live alone.";
-			mes "Although you're strong enough for solo play, you must cooperate and help other people. That's what a Wizard shoud stand for.";
+			mes "[柯瑞土斯·维尔多]";
+			mes "但我希望你能记住，没有人能独自活下去。";
+			mes "虽然你已经强到可以单独行动，但你必须与他人合作、帮助他人。这才是巫师应有的样子。";
 		}
 		else {
-			mes "Hmm... I understand that you want to enter our prestigious academy, but since you chose to live as a different class,";
-			mes "I don't think you can become a Sage.";
+			mes "嗯……我理解你想进入我们这所名校，但既然你选择了以其他职业身份生活，";
+			mes "我认为你无法成为贤者。";
 			next;
-			mes "[Claytos Verdo]";
-			mes "So, don't go around regretting why you chose a job other than Sage. You'd better go out and hunt, leveling up your current job.";
+			mes "[柯瑞土斯·维尔多]";
+			mes "所以，别四处后悔自己为何没选择贤者。你最好出去狩猎，提升当前职业的等级。";
 		}
 		close;
 	}
 	if (SAGE_Q == 0) {
-		mes "What, do you want to be a Sage?";
-		mes "I can tell by your eyes, hungering for wisdom.";
+		mes "怎么，你想成为贤者？";
+		mes "从你的眼神里就能看出，你渴望智慧。";
 		next;
-		mes "[Claytos Verdo]";
-		mes "Of course, if you want to be a Sage, you must first enter the academy.";
-		mes "Apply for enrollment, and then come again.";
+		mes "[柯瑞土斯·维尔多]";
+		mes "当然，若想成为贤者，你必须先进入学院。";
+		mes "先申请入学，然后再来。";
 		close;
 	}
 	else if (SAGE_Q == 1 || SAGE_Q == 2 || SAGE_Q == 3) {
-		mes "Hah! You didn't even finish the application process!?";
-		mes "I see...did Metheus tell you something?";
+		mes "哈！你连申请手续都没办完！？";
+		mes "原来如此……梅图斯跟你说了什么吗？";
 		next;
-		mes "[Claytos Verdo]";
-		mes "Do your best. It'll be a good experience for you.";
-		mes "Come again when you finish the application.";
+		mes "[柯瑞土斯·维尔多]";
+		mes "尽力而为吧。这对你来说会是不错的经历。";
+		mes "办完申请后再来。";
 		close;
 	}
 	else if (SAGE_Q == 4) {
-		mes "Welcome to the Schweicherbil Magic Academy.";
-		mes "You applied for this test already, didn't you?";
+		mes "欢迎来到朱诺魔法学院。";
+		mes "你已经申请过这项考试了吧？";
 		next;
-		mes "[Claytos Verdo]";
-		mes "Let's see, your name is " + strcharinfo(0) + "...";
-		mes "Okay, let's get started!";
+		mes "[柯瑞土斯·维尔多]";
+		mes "让我看看，你的名字是" + strcharinfo(0) + "...";
+		mes "好，我们开始吧！";
 		next;
-		mes "[Claytos Verdo]";
-		mes "The test that I am going to give you will test your knowledge on all of the academic subjects in the world.";
-		mes "I will give you 20 questions, with each question being worth 5 points. When you earn a grade of 80 points, you will pass the test.";
+		mes "[柯瑞土斯·维尔多]";
+		mes "我要给你的考试将考查你对世间所有学科的知识。";
+		mes "我会出20道题，每题5分。得到80分即可通过考试。";
 		next;
-		mes "[Claytos Verdo]";
-		mes "Okay, there's no need to wait. Let's start right away";
-		mes "Oh, and if you don't answer immediately, the test will be cancelled.";
+		mes "[柯瑞土斯·维尔多]";
+		mes "好，不必等了。我们马上开始";
+		mes "哦，还有，如果你不立刻作答，考试将被取消。";
 L_AskQuestions:
 		next;
 		switch(rand(1,3)) {
 		case 1:
-			mes "1. Choose an item that the Gift merchant in Prontera does not sell.";
+			mes "1. 请选出普隆德拉礼品商人没有出售的物品。";
 			next;
-			if (select("China:Red Frame:Bouquet:Glass Bead") == 3)
+			if (select("中国:红色相框:花束:玻璃珠") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose a city where you cannot purchase a Stiletto.";
+			mes "2. 请选出无法购买短剑的城市。";
 			next;
-			if (select("Prontera:Morocc:Geffen:Lutie") == 1)
+			if (select("普隆德拉:梦罗克:吉芬:姜饼城") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to Turtle Island.";
+			mes "3. 请选出距离乌龟岛最近的城市。";
 			next;
-			if (select("Al De Baran:Alberta:Comodo:Izlude") == 2)
+			if (select("艾尔帕兰:阿尔贝塔:克魔岛:伊斯鲁得") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. 请选出与其他魔物种类不同的魔物。";
 			next;
-			if (select("Raggler:Pest:Frilldora:Aster") == 4)
+			if (select("奈吉鸟:单眼虫:伞蜥:海星") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster that has a different attribute than the others.";
+			mes "5. 请选出与其他魔物属性不同的魔物。";
 			next;
-			if (select("Mantis:Metaller:Rocker:Horn") == 2)
+			if (select("螳螂:重金属蝗虫:摇滚蝗虫:硬角") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different sized than the others.";
+			mes "6. 请选出与其他魔物体型不同的魔物。";
 			next;
-			if (select("Raydric:Raydric Archer:Wanderer:Dark Frame") == 1)
+			if (select("幽灵剑士:幽灵弓箭手:流浪者:深渊镜妖") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster which doesn't drop 'Alcohol'.";
+			mes "7. 请选出不会掉落'酒精'的魔物。";
 			next;
-			if (select("Horong:Plankton:Poison Spore:Toad") == 3)
+			if (select("鬼火:漂浮虫:毒魔菇:蛙王") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Knight job change quest.";
+			mes "8. 请选出与骑士转职任务无关的NPC。";
 			next;
-			if (select("Sir Siracuse:Thomas Servantes:Sir Windsor:Lady Amy") == 2)
+			if (select("詹姆士喜拉吉斯:托马斯·塞万提斯:文强:艾咪女士") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Prontera.";
+			mes "9. 请选出不是普隆德拉居民的NPC。";
 			next;
-			if (select("Tono:Pina:YuPi:Hollgrehenn") == 2)
+			if (select("托诺:皮娜:尤皮:忽克连") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the right name for the Kafra lady who wears glasses.";
+			mes "10. 请选出戴眼镜的卡普拉小姐的正确名字。";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 3)
+			if (select("帕比安:萝克西:蕾拉:柯莉苏") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "11. How much SP is spent to use lvl 7 Thunderstorm?";
+			mes "11. 使用7级怒雷强击需要消耗多少SP？";
 			next;
 			if (select("49:59:69:74") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "12. Choose the right amount of damage reduction and SP consumption of the Energy Coat skill when the caster's remaining SP is 50%.";
+			mes "12. 请选出施法者剩余SP为50%时，能量外套正确的伤害减免量与SP消耗量。";
 			next;
-			if (select("Damage -24% SP1.5%:Damage -24% SP2%:Damage -18% SP1.5%:Damage -18% SP2%") == 4)
+			if (select("伤害-24% SP1.5%:伤害-24% SP2%:伤害-18% SP1.5%:伤害-18% SP2%") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "13. Choose the property that is irrelevant to 'Bolt' type skills for the Mage class.";
+			mes "13. 请选出与魔法师'箭'类技能无关的属性。";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 2)
+			if (select("水:地:火:风") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the right chance and attack strength for lvl 7 Double Attack, the Thief skill.";
+			mes "14. 请选出盗贼技能二刀连击7级的发动概率与攻击力。";
 			next;
 			if (select("35% / 120%:35% / 140%:40% / 120%:40% / 140%") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Magnus Exorcismus, the Priest skill.";
+			mes "15. 请选出与学习牧师技能十字驱魔攻击无关的技能。";
 			next;
-			if (select("Divine Protection:Heal:Ruwach:Aqua Benedicta") == 1)
+			if (select("天使之护:治愈术:光猎:天使之泪") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "16. Choose the correct defense and ability of the Bunny Band.";
+			mes "16. 请选出兔耳发圈正确的防御力与能力。";
 			next;
 			if (select("1 / LUK +2:1 / LUK +5:2 / LUK +2:2 / LUK +5") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Padded Armor.";
+			mes "17. 请选出无法装备棉甲的职业。";
 			next;
-			if (select("Swordman:Merchant:Thief:Archer") == 4)
+			if (select("剑士:商人:盗贼:弓箭手") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the item that cures all abnormal status and restores full HP and SP at the same time.";
+			mes "18. 请选出可解除所有异常状态，并同时恢复全部HP与SP的物品。";
 			next;
-			if (select("Royal Jelly:Yggdrasil Seed:Yggdrasilberry:Mastella Fruit") == 3)
+			if (select("蜂胶:天地树芽:天地树果实:玛丝黛拉果实") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "19. Who rules the Rune-Midgarts kingdom right now?";
+			mes "19. 目前统治卢恩-米德加尔特王国的是谁？";
 			next;
-			if (select("Tristun the 3rd:Tristram the 3rd:Tristar the 3rd:Trast the 3rd") == 2)
+			if (select("特里斯顿三世:特里斯塔姆三世:特里斯塔三世:特拉斯托三世") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the god of Crusaders.";
+			mes "20. 请选出十字军所信奉的神。";
 			next;
-			if (select("Odin:Loki:Thor:Venadin") == 1)
+			if (select("奥丁:洛奇:索尔:维纳丁") == 1)
 				set .@sage_t,.@sage_t+5;
 			break;
 		case 2:
-			mes "1. Choose the jewel that the Morocc Jewel Merchant does not sell.";
+			mes "1. 请选出梦罗克宝石商人没有出售的宝石。";
 			next;
-			if (select("Topaz:Garnet:Diamond:Sapphire") == 2)
+			if (select("黄玉:深红宝石:钻石:蓝宝石") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose the city where users cannot purchase Monster's Feed from an NPC.";
+			mes "2. 请选出无法向NPC购买魔物饲料的城市。";
 			next;
-			if (select("Prontera:Morocc:Al De Baran:Alberta") == 3)
+			if (select("普隆德拉:梦罗克:艾尔帕兰:阿尔贝塔") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to the Maze.";
+			mes "3. 请选出距离迷宫最近的城市。";
 			next;
-			if (select("Prontera:Morocc:Geffen:Payon") == 1)
+			if (select("普隆德拉:梦罗克:吉芬:裴扬") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. 请选出与其他魔物种类不同的魔物。";
 			next;
-			if (select("Muka:Drops:Plankton:Penomena") == 4)
+			if (select("摩卡:土波利:漂浮虫:梅纳海葵") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster with the different attribute.";
+			mes "5. 请选出属性不同的魔物。";
 			next;
-			if (select("Dokebi:Isis:Giearth:Deviruchi") == 3)
+			if (select("土人:蛇女伊丝:基尔瑟:小恶魔") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different in size.";
+			mes "6. 请选出体型不同的魔物。";
 			next;
-			if (select("Thiefbug (Aggressive):Horn:Metaller:Argos") == 4)
+			if (select("盗虫（主动）:硬角:重金属蝗虫:艾丝蜘蛛") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster which does not drop 'Yggdrasil Leaf'.";
+			mes "7. 请选出不会掉落'天地树叶子'的魔物。";
 			next;
-			if (select("Marduk:Baphomet Jr.:Angeling:Wanderer") == 1)
+			if (select("马尔杜克:小巴风特:天使波利:流浪者") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Priest job change quest.";
+			mes "8. 请选出与牧师转职任务无关的NPC。";
 			next;
-			if (select("Paul:Sir Windsor:Peter S. Alberto:Cecilia") == 2)
+			if (select("保罗:文强:彼得·S·阿尔贝托:塞西莉亚") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Morocc.";
+			mes "9. 请选出不是梦罗克居民的NPC。";
 			next;
-			if (select("Syvia:Akira:Antonio:Dmitrii") == 3)
+			if (select("西维亚:阿基拉:安东尼奥:德米特里") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the Kafra lady who has gorgeous blue hair.";
+			mes "10. 请选出发色是华丽蓝发的卡普拉小姐。";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 1)
+			if (select("帕比安:萝克西:蕾拉:柯莉苏") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "11. Choose the skill that is irrelevant to learning Fire Wall, the Mage skill.";
+			mes "11. 请选出与学习魔法师技能火焰之壁无关的技能。";
 			next;
-			if (select("lvl 4 Fire Bolt:lvl 4 Napalm Beat:lvl 5 Fire Ball:lvl 1 Sight") == 2)
+			if (select("4级火箭术:4级心灵爆破:5级火球术:1级火狩") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "12. How much SP can be restored when learning SP recovery at lvl 6 (without being affected by INT)?";
+			mes "12. 学习6级SP回复时（不受INT影响），可恢复多少SP？";
 			next;
 			if (select("14:16:18:21") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "13. How many INT points does a Mage receive as a bonus at job lvl 33?";
+			mes "13. 魔法师在职业等级33级时，可获得多少INT加成？";
 			next;
 			if (select("7:6:5:4") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the correct SP consumption and the skill duration for Improve Concentration lvl 5 (Archer skill).";
+			mes "14. 请选出弓箭手技能心神凝聚5级正确的SP消耗与技能持续时间。";
 			next;
-			if (select("45 / 80 sec:50 / 80 sec:45 / 90 sec:50 / 90 sec") == 1)
+			if (select("45 / 80秒:50 / 80秒:45 / 90秒:50 / 90秒") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Maximize Power, the Blacksmith skill.";
+			mes "15. 请选出与学习铁匠技能极限攻击无关的技能。";
 			next;
-			if (select("Hilt Binding:Skin Tempering:Hammer Fall:Weapon Perfection") == 2)
+			if (select("武器保有:强化火属性:锤击:无视体型攻击") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "16. What is the correct defense rate and ability of Cute Ribbon?";
+			mes "16. 可爱发带正确的防御力与能力是什么？";
 			next;
 			if (select("0 / SP +20:0 / SP +30:1 / SP +20:1 / SP +30") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Saint Robe.";
+			mes "17. 请选出无法装备圣职之衣的职业。";
 			next;
-			if (select("Swordman:Merchant:Thief:Acolyte") == 3)
+			if (select("剑士:商人:盗贼:服事") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the abnormal status that cannot be cured by Green Potion.";
+			mes "18. 请选出绿色药水无法解除的异常状态。";
 			next;
-			if (select("Silence:Chaos:Blind:Curse") == 4)
+			if (select("沉默:混乱:黑暗:诅咒") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "19. Choose the correct name for the ancient kingdom that disappeared somewhere in Geffen.";
+			mes "19. 请选出消失在吉芬某处的古代王国的正确名称。";
 			next;
-			if (select("Geffayon:Geffenia:Gefenn:Jaffen") == 2)
+			if (select("盖法翁:葛帔尼亚:盖芬:贾芬") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the correct name for the tree that has become the root of this world.";
+			mes "20. 请选出成为这个世界根源之树的正确名称。";
 			next;
-			if (select("Yggdrasil:Iggdrassil:Mastella:Dead Branch") == 1)
+			if (select("天地树:伊格德拉希尔:玛丝黛拉:枯树枝") == 1)
 				set .@sage_t,.@sage_t+5;
 			break;
 		case 3:
-			mes "1. Choose the item that the Magical Tool merchant in Geffen does not sell.";
+			mes "1. 请选出吉芬魔法道具商人没有出售的物品。";
 			next;
-			if (select("Mantle:Wand:Circlet:Silver Robe") == 1)
+			if (select("披风:法杖:头环:银色长袍") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose the city where users cannot purchase Blade from an NPC.";
+			mes "2. 请选出无法向NPC购买刀的城市。";
 			next;
-			if (select("Prontera:Izlude:Al De Baran:Payon") == 3)
+			if (select("普隆德拉:伊斯鲁得:艾尔帕兰:裴扬") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to Glast Heim.";
+			mes "3. 请选出距离克雷斯特汉姆古城最近的城市。";
 			next;
-			if (select("Prontera:Geffen:Morocc:Payon") == 2)
+			if (select("普隆德拉:吉芬:梦罗克:裴扬") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. 请选出与其他魔物种类不同的魔物。";
 			next;
-			if (select("Aster:Marc:Marse:Marin") == 4)
+			if (select("海星:马克:乌贼:冰波利") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster that has a different attribute.";
+			mes "5. 请选出属性不同的魔物。";
 			next;
-			if (select("Baby Desert Wolf:Smokie:Picky:Choco") == 2)
+			if (select("沙漠幼狼:狸猫:小鸡:巧克猴") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different sized.";
+			mes "6. 请选出体型不同的魔物。";
 			next;
-			if (select("Drake:Wraith:Evil Druid:Khalitzburg") == 1)
+			if (select("海盗之王:恶灵:暗神官:卡利斯格") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster that does not drop 'Phracon'.";
+			mes "7. 请选出不会掉落'强化武器金属'的魔物。";
 			next;
-			if (select("Pupa:Peco Peco Egg:Savage Bebe:Baby Desert Wolf") == 2)
+			if (select("虫蛹:大嘴鸟蛋:小野猪:沙漠幼狼") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Blacksmith job change quest.";
+			mes "8. 请选出与铁匠转职任务无关的NPC。";
 			next;
-			if (select("Altiregen:Geschupenschte:Barcadi:Baisulist") == 3)
+			if (select("阿尔提雷根:格什普恩斯彻:巴尔卡迪:拜斯利斯特") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Al De Baran.";
+			mes "9. 请选出不是艾尔帕兰居民的NPC。";
 			next;
-			if (select("RS125:GOD-POING:Stromme:Chemirre") == 2)
+			if (select("RS125:GOD-POING:斯特罗姆:凯米尔") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the Kafra lady who is the youngest among the staff.";
+			mes "10. 请选出员工中最年轻的卡普拉小姐。";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 4)
+			if (select("帕比安:萝克西:蕾拉:柯莉苏") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "11. Choose the correct SP consumption and the number of evasions when using Safety Wall lvl 6.";
+			mes "11. 请选出使用6级暗之障壁时正确的SP消耗与可回避次数。";
 			next;
-			if (select("SP 40, 6 times:SP 35, 6 times:SP 40, 7 times:SP 35, 7 times") == 3)
+			if (select("SP 40，6次:SP 35，6次:SP 40，7次:SP 35，7次") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "12. Choose the correct amount of magic attack for Napalm Beat lvl 6.";
+			mes "12. 请选出心灵爆破6级正确的魔法攻击量。";
 			next;
 			if (select("MATK * 1.2:MATK * 1.3:MATK * 1.4:MATK * 1.5") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "13. Choose the catalyst stone for Mage Solution no. 4 that is used for the Mage job change quest.";
+			mes "13. 请选出魔法师转职任务中使用的4号魔法师溶液所需的触媒石。";
 			next;
-			if (select("Blue Gemstone:Red Gemstone:Yellow Gemstone:1 carat Diamond") == 4)
+			if (select("蓝色魔力矿石:红色魔力矿石:黄色魔力矿石:1克拉钻石") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the correct attack strength and SP consumption for Bash lvl 6, the Swordman skill.";
+			mes "14. 请选出剑士技能狂击6级正确的攻击力与SP消耗。";
 			next;
 			if (select("250% / 8:280% / 8:280% / 15:310% / 15") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Claymore Trap, the Hunter skill.";
+			mes "15. 请选出与学习猎人技能爆散陷阱无关的技能。";
 			next;
-			if (select("Remove Trap:Land Mine:Ankle Snare:Flasher") == 1)
+			if (select("陷阱移除:地雷陷阱:定位陷阱:强光陷阱") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "16. Choose the correct defense and ability of Wedding Veil.";
+			mes "16. 请选出婚礼头纱正确的防御力与能力。";
 			next;
 			if (select("0 / MDEF +3:0 / MDEF +5:1 / MDEF +3:1 / MDEF +5") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Coat.";
+			mes "17. 请选出无法装备外套的职业。";
 			next;
-			if (select("Swordman:Merchant:Thief:Novice") == 4)
+			if (select("剑士:商人:盗贼:初心者") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the item that is not an ingredient for Blue Dyestuffs.";
+			mes "18. 请选出不是蓝色染料材料的物品。";
 			next;
-			if (select("Alcohol:Detrimindexta:Karvodailnirol:Blue Herb") == 3)
+			if (select("酒精:帝特立米药水:卡勒波迪药水:蓝色药草") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "19. When the world was created by the god Odin, what did he use for the material?";
+			mes "19. 奥丁神创造世界时，使用了什么作为材料？";
 			next;
-			if (select("The heart of Ymir:The nail of Ymir:The tooth of Ymir:The memento of Ymir") == 1)
+			if (select("伊米尔的心脏:伊米尔的指甲:伊米尔的牙齿:伊米尔的遗物") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the metal that has rumored to bring fortune and fame to a person with the destiny.";
+			mes "20. 请选出传说中能为命中注定之人带来财富与名声的金属。";
 			next;
-			if (select("Empelium Gold:Emperium:Emperor:Phracon") == 2)
+			if (select("黄金华丽金属:华丽金属:皇帝:强化武器金属") == 2)
 				set .@sage_t,.@sage_t+5;
 		}
-		mes "[Claytos Verdo]";
+		mes "[柯瑞土斯·贝尔多]";
 		if (SAGE_Q == 4) {
-			mes "Well, you answered all 20 of the questions.";
-			mes "Okay, let me check your answers and add up your score.";
+			mes "很好，20道题你都回答完了。";
+			mes "好，我来核对你的答案，计算一下总分。";
 		}
 		else {
-			mes "Well, we finished all 20 questions.";
-			mes "Now, let's check how many points you got.";
+			mes "很好，20道题都答完了。";
+			mes "现在来看看你得了多少分。";
 		}
 		next;
-		mes "[Claytos Verdo]";
-		mes "Let's see...";
-		mes "Hmm... hmm...";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "我看看……";
+		mes "嗯……嗯……";
 		next;
-		mes "[Claytos Verdo]";
-		mes "You got " + .@sage_t + " points.";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "你得到了" + .@sage_t + "分。";
 		if (.@sage_t == 100) {
 			if (SAGE_Q == 4)
-				mes "Excellent! You seem fully qualified to become a Sage!";
+				mes "太棒了！看来你完全有资格成为贤者！";
 			else
-				mes "Excellent! You must have studed really hard for this test!";
+				mes "太棒了！为了这次考试你一定下了不少苦功！";
 			set SAGE_Q,6;
 			changequest 2041,2046;
 			next;
-			mes "[Claytos Verdo]";
-			mes "You have passed the written test.";
-			mes "Go visit Professor Hermes for the practical examination.";
+			mes "[柯瑞土斯·贝尔多]";
+			mes "你通过了笔试。";
+			mes "去找海尔梅斯教授参加实战考试吧。";
 		}
 		else if (.@sage_t >= 80) {
 			set SAGE_Q,6;
 			changequest 2041,2046;
-			mes "Yeah, not bad. I assume that you will at least understand what you're going to learn in class.";
+			mes "嗯，还不错。我想你至少能听懂课堂上要学的内容。";
 			next;
-			mes "[Claytos Verdo]";
-			mes "You passed the written test.";
-			mes "Go visit Professor Hermes for the practical examination.";
+			mes "[柯瑞土斯·贝尔多]";
+			mes "你通过了笔试。";
+			mes "去找海尔梅斯教授参加实战考试吧。";
 		}
 		else {
 			if (SAGE_Q == 4) {
 				set SAGE_Q,5;
-				mes "Oh well...what a shame: You failed.";
+				mes "唉……真遗憾：你没有通过。";
 				next;
-				mes "[Claytos Verdo]";
-				mes "But I'll give you another chance to take the written test,";
-				mes "Go study harder and come back later.";
+				mes "[柯瑞土斯·贝尔多]";
+				mes "不过我会再给你一次参加笔试的机会，";
+				mes "再好好用功学习，之后再回来吧。";
 			}
 			else {
-				mes "Oh what a shame: You failed.";
+				mes "哎呀，真遗憾：你没有通过。";
 				next;
-				mes "[Claytos Verdo]";
-				mes "But I'll give you another chance,";
-				mes "Go study even harder and come back.";
+				mes "[柯瑞土斯·贝尔多]";
+				mes "不过我会再给你一次机会，";
+				mes "再更用功一些，然后回来吧。";
 			}
 		}
 		close;
 	}
 	else if (SAGE_Q == 5) {
-		mes "Welcome back.";
-		mes "So, did you study harder this time?";
+		mes "欢迎回来。";
+		mes "那么，这次有更用功学习吗？";
 		next;
-		mes "[Claytos Verdo]";
-		mes "You will take the written test under the same conditions as the test you took before. I'll give you 20 questions.";
-		mes "Each correct answer will give you 5 points. When your score reaches 80 points, you pass the test.";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "你将和上次一样，在相同条件下参加笔试。我会出20道题。";
+		mes "每答对一题得5分。总分达到80分即通过考试。";
 		next;
 		set sage_m2,rand(1,3);
-		mes "[Claytos Verdo]";
-		mes "Okay, there's no need to wait.";
-		mes "Answer immediately, or I'll fail you again.";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "好，不用再等了。";
+		mes "马上作答，否则我再次判你不合格。";
 		set SAGE_Q,5;
 		goto L_AskQuestions;
 		end;
 	}
 	else if (SAGE_Q == 6) {
-		mes "What else do you want?! Do you want to take this test again?";
-		mes "You've already passed!";
+		mes "你还想怎样？！想再考一次吗？";
+		mes "你已经通过了！";
 		next;
-		mes "[Claytos Verdo]";
-		mes "Go visit Professor Hermes for the practical examination.";
-		mes "Move!";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "去找海尔梅斯教授参加实战考试吧。";
+		mes "让开！";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "Heh heh, It seems you're done with your dissertation.";
-		mes "But I'm not the person handling that part of the test.";
+		mes "嘿嘿，看来你的论文已经完成了。";
+		mes "不过负责那部分考试的人不是我。";
 		next;
-		mes "[Claytos Verdo]";
-		mes "submit your thesis to Dean Kayron.";
-		mes "He will decide whether you are qualified to graduate or not.";
+		mes "[柯瑞土斯·贝尔多]";
+		mes "把论文交给凯伦院长吧。";
+		mes "他来决定你是否具备毕业资格。";
 		close;
 	}
 	else {
-		mes "I'm too busy to take care of written tests.";
-		mes "Come back later, and I'll spare some time to talk.";
+		mes "我太忙了，没空处理笔试的事。";
+		mes "之后再回来吧，我会抽点时间和你谈。";
 		close;
 	}
 }
 
 //Practical Examination Professer
-yuno_in03,169,180,3	script	Practical Examination P	755,{
-	mes "[Hermes Tris]";
+yuno_in03,169,180,3	script	实技考试教授	755,{
+	mes "[海尔梅斯·特里斯]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Welcome. How have you been?";
-			mes "I guess you've been through a lot of hard times...I can tell by your appearance.";
+			mes "欢迎。近来过得如何？";
+			mes "我想你经历了不少艰苦……从你的样子就能看出来。";
 			next;
-			mes "[Hermes Tris]";
-			mes "I know how hard it is to explore all those perilous areas, but it will help you to gain more knowledge.";
-			mes "Book smarts never can beat street smarts.";
+			mes "[海尔梅斯·特里斯]";
+			mes "我知道探索那些危险地区有多艰难，但那会帮助你获得更多知识。";
+			mes "书本上的知识永远比不上亲身历练的智慧。";
 			next;
-			mes "[Hermes Tris]";
-			mes "However, it's a very dangerous idea to go deep inside a dungeon alone. ";
-			mes "You'd better look for trustworthy comrades.";
+			mes "[海尔梅斯·特里斯]";
+			mes "不过，独自深入迷宫是非常危险的想法。";
+			mes "你最好找些值得信赖的伙伴。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Heh heh, now ain't that a cute little Novice?";
+			mes "嘿嘿，这不是个可爱的小初心者吗？";
 			next;
-			mes "[Hermes Tris]";
-			mes "In this continent of Rune-Midgarts, there are a lot of unknown places and objects that haven't been fully discovered.";
-			mes "The monsters, mysterious objects and heroes of myths...";
+			mes "[海尔梅斯·特里斯]";
+			mes "在卢恩-米德加尔特这片大陆上，还有许多尚未被完全发现的神秘地点与物品。";
+			mes "魔物、神秘之物以及神话中的英雄……";
 			next;
-			mes "[Hermes Tris]";
-			mes "Why don't you consider being a Sage in the future?";
-			mes "You will love studying the world.";
+			mes "[海尔梅斯·特里斯]";
+			mes "你何不考虑将来成为一名贤者呢？";
+			mes "你会喜欢上研究这个世界的。";
 			next;
-			mes "[Hermes Tris]";
-			mes "If by chance you do decide to do that, we'll meet again.";
-			mes "Take care, kiddy.";
+			mes "[海尔梅斯·特里斯]";
+			mes "如果你真的下定决心，我们还会再见面的。";
+			mes "保重，小鬼。";
 		}
 		else {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "欢迎来到施魏歇尔比尔魔法学院。";
 			next;
-			mes "[Hermes Tris]";
-			mes "We Sages are more like scholars than Mages.";
-			mes "We are very helpful and powerful as members of a party.";
+			mes "[海尔梅斯·特里斯]";
+			mes "我们贤者与其说是魔法师，不如说是学者。";
+			mes "作为队伍的一员，我们非常有用且强大。";
 			next;
-			mes "[Hermes Tris]";
-			mes "Try to make a party with a Sage next time.";
-			mes "The wisdom a Sage will bring will be more than helpful for your party...";
+			mes "[海尔梅斯·特里斯]";
+			mes "下次试着和贤者组队吧。";
+			mes "贤者带来的智慧对你的队伍将大有帮助……";
 		}
 		close;
 	}
 	if (SAGE_Q >= 0 && SAGE_Q <= 3) {
-		mes "I am Professor Hermes, in charge of practical examinations.";
-		mes "Are you a candidate for the Sage class?";
+		mes "我是负责实战考试的海尔梅斯教授。";
+		mes "你是志愿成为贤者的人吗？";
 		next;
-		mes "[Hermes Tris]";
-		mes "Register your application and take the written test first.";
+		mes "[海尔梅斯·特里斯]";
+		mes "先登记报名，然后参加笔试。";
 		close;
 	}
 	else if (SAGE_Q == 4 || SAGE_Q == 5) {
-		mes "I am professor Hermes, in charge of practical examinations.";
-		mes "Are you a candidate for the Sage class?";
+		mes "我是负责实战考试的海尔梅斯教授。";
+		mes "你是志愿成为贤者的人吗？";
 		next;
-		mes "[Hermes Tris]";
-		mes "Go pass the written test with Professor Claytos first.";
-		mes "Then I will take care of you.";
+		mes "[海尔梅斯·特里斯]";
+		mes "先去找柯瑞土斯教授通过笔试吧。";
+		mes "之后我会负责你的事。";
 		close;
 	}
 	else if (SAGE_Q == 6) {
-		mes "Welcome, you just passed the written test, didn't you?";
-		mes "Now it's time for the practical examination.";
+		mes "欢迎，你刚通过笔试，对吧？";
+		mes "接下来是实战考试。";
 		next;
-		mes "[Hermes Tris]";
-		mes "There is nothing difficult or special about this test.";
-		mes "All you have to do is kill all the monsters within the time limit.";
+		mes "[海尔梅斯·特里斯]";
+		mes "这次考试没什么困难或特别之处。";
+		mes "你要做的只是在时限内消灭所有魔物。";
 		next;
-		mes "[Hermes Tris]";
-		mes "It's better to experience this for yourself, rather than be told about this test 100 times.";
-		mes "How about it? Are you ready to take this test?";
+		mes "[海尔梅斯·特里斯]";
+		mes "与其听我说一百遍，不如你亲自体验一次。";
+		mes "怎么样？准备好接受考试了吗？";
 		next;
-		if (select("Yes, I am.:Sorry, give me some time.") == 1) {
+		if (select("是的，我准备好了。:抱歉，请给我一点时间。") == 1) {
 			set SAGE_Q,7;
-			mes "[Hermes Tris]";
-			mes "Good, let's start immediately.";
-			mes "Do your best and come back safely!";
+			mes "[海尔梅斯·特里斯]";
+			mes "好，那就马上开始吧。";
+			mes "全力以赴，平安回来！";
 			close2;
 			warp "job_sage",50,154;
 			end;
 		}
 		set SAGE_Q,7;
-		mes "[Hermes Tris]";
-		mes "Yes, you don't need to hurry... take your time and come back.";
+		mes "[海尔梅斯·特里斯]";
+		mes "好，不必着急……慢慢来，之后再回来。";
 		close;
 	}
 	else if (SAGE_Q == 7) {
-		mes "Welcome again! So, did you fully prepare yourself this time?";
-		mes "Oh well, it's not that hard. Give it your all, okay?";
+		mes "又见面了！那么，这次做好准备了吗？";
+		mes "哎呀，其实没那么难。全力以赴就好，明白吗？";
 		next;
-		mes "[Hermes Tris]";
-		mes "Are you ready?";
+		mes "[海尔梅斯·特里斯]";
+		mes "准备好了吗？";
 		next;
-		if (select("Yes, I am.:Sorry, give me some time.") == 1) {
-			mes "[Hermes Tris]";
-			mes "Good, let's start immediately.";
-			mes "Do your best and come back safely!";
+		if (select("是的，我准备好了。:抱歉，请给我一点时间。") == 1) {
+			mes "[海尔梅斯·特里斯]";
+			mes "好，那就马上开始吧。";
+			mes "全力以赴，平安回来！";
 			close2;
 			warp "job_sage",50,154;
 			end;
 		}
-		mes "[Hermes Tris]";
-		mes "Yes, you don't need to hurry... take your time and come back.";
+		mes "[海尔梅斯·特里斯]";
+		mes "好，不必着急……慢慢来，之后再回来。";
 		close;
 	}
 	else if (SAGE_Q == 8) {
-		mes "Good job~ Since you passed the practical examination as well...";
-		mes "I'll accept your admission.";
+		mes "干得好~既然你也通过了实战考试……";
+		mes "我接受你的入学。";
 		next;
-		mes "[Hermes Tris]";
-		mes "Now I need to decide what subject you will learn and study...";
-		mes "Let's see... let me check your written test grade and the time spent on the practical examination.";
+		mes "[海尔梅斯·特里斯]";
+		mes "现在我得决定你要学习研究的科目……";
+		mes "我看看……让我确认一下你的笔试成绩和实战考试所用时间。";
 		next;
-		mes "[Hermes Tris]";
-		mes "Hmm, hmm... I see.";
-		mes "Well... I think you're okay.";
+		mes "[海尔梅斯·特里斯]";
+		mes "嗯，嗯……我明白了。";
+		mes "这个嘛……我认为你还不错。";
 		next;
 		switch(rand(1,3)) {
 		case 1:
 			set SAGE_Q,9;
 			changequest 2046,2047;
-			mes "[Hermes Tris]";
-			mes "Now, you will study Yggdrasil.";
-			mes "Yggdrasil is the tree that was rumored to be the source of life for this world.";
+			mes "[海尔梅斯·特里斯]";
+			mes "接下来，你要研究天地树。";
+			mes "天地树据说是这个世界生命之源的那棵树。";
 			next;
-			mes "[Hermes Tris]";
-			mes "That is a good subject which helps us to recognize changes in the world, as well as the direction of its improvement.";
-			mes "Go ask for help from Professor Saphien. He's in the Lecture Room.";
+			mes "[海尔梅斯·特里斯]";
+			mes "那是个好课题，能帮助我们认识世界的变化，以及它发展的方向。";
+			mes "去找斯必安莱利斯教授帮忙吧。他在讲堂。";
 			next;
-			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "[海尔梅斯·特里斯]";
+			mes "祝你好运。";
 			close;
 		case 2:
 			set SAGE_Q,11;
 			changequest 2046,2048;
-			mes "[Hermes Tris]";
-			mes "Now, you will study monsters.";
-			mes "The purpose of this study is to learn and understand more about creatures existing all over the continent.";
+			mes "[海尔梅斯·特里斯]";
+			mes "接下来，你要研究魔物。";
+			mes "这项研究的目的，是了解并认识遍布大陆的各种生物。";
 			next;
-			mes "[Hermes Tris]";
-			mes "This is a good subject which will help you lead your life as a well-experienced Sage.";
-			mes "Go ask for help from Professor Lucius. He's in the Monster Museum.";
+			mes "[海尔梅斯·特里斯]";
+			mes "这是个好课题，能帮助你以经验丰富的贤者身份生活。";
+			mes "去找路齐乌斯教授帮忙吧。他在魔物博物馆。";
 			next;
-			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "[海尔梅斯·特里斯]";
+			mes "祝你好运。";
 			close;
 		case 3:
 			set SAGE_Q,13;
 			changequest 2046,2049;
-			mes "[Hermes Tris]";
-			mes "Now, you will study magic skills that have certain properties.";
-			mes "The purpose of this study is to better understand basic magic skills that we use in everyday life.";
+			mes "[海尔梅斯·特里斯]";
+			mes "接下来，你要研究具有特定属性的魔法技能。";
+			mes "这项研究的目的是更好地理解我们日常生活中使用的基础魔法技能。";
 			next;
-			mes "[Hermes Tris]";
-			mes "That is a good subject which helps you to deeply understand of the truth of magic.";
-			mes "Go ask Professor Aebecee for help...He's in the Somatology Laboratory.";
+			mes "[海尔梅斯·特里斯]";
+			mes "这是个好课题，能帮助你深入理解魔法的真理。";
+			mes "去找艾贝西教授帮忙吧……他在人体学实验室。";
 			next;
-			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "[海尔梅斯·特里斯]";
+			mes "祝你好运。";
 			close;
 		}
 	}
 	else if (SAGE_Q == 9) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study Yggdrasil.";
+		mes "嗯？你没听懂我说的话吗？";
+		mes "我不是让你去研究天地树吗。";
 		next;
-		mes "[Hermes Tris]";
-		mes "Go ask for help from Professor Saphien. He's in the Lecture Room.";
+		mes "[海尔梅斯·特里斯]";
+		mes "去找斯必安莱利斯教授帮忙吧。他在讲堂。";
 		close;
 	}
 	else if (SAGE_Q == 11) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study monsters.";
+		mes "嗯？你没听懂我说的话吗？";
+		mes "我不是让你去研究魔物吗。";
 		next;
-		mes "[Hermes Tris]";
-		mes "Go ask for help from Professor Lucius. He's in the Monster Museum.";
+		mes "[海尔梅斯·特里斯]";
+		mes "去找路齐乌斯教授帮忙吧。他在魔物博物馆。";
 		close;
 	}
 	else if (SAGE_Q == 13) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study magic spells that possess certain properties.";
+		mes "嗯？你没听懂我说的话吗？";
+		mes "我不是让你去研究具有特定属性的魔法吗。";
 		next;
-		mes "[Hermes Tris]";
-		mes "Go ask a help from Professor Aebecee. He's in the Somatology Laboratory.";
+		mes "[海尔梅斯·特里斯]";
+		mes "去找艾贝西教授帮忙吧。他在人体学实验室。";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here? Aren't you supposed to be with Dean Kayron?";
-		mes "Oh well, there's no harm in showing me your dissertation though...";
+		mes "你在这里做什么？不是该去找凯伦院长吗？";
+		mes "不过嘛，把你的论文给我看看也无妨……";
 		next;
-		mes "[Hermes Tris]";
-		mes "But then again, maybe there is. Go see Dean Kayron.";
+		mes "[海尔梅斯·特里斯]";
+		mes "不过再想想，也许还是不妥。去见凯伦院长吧。";
 		close;
 	}
 	else {
-		mes "Oh sorry, I'm quite busy at the moment...";
-		mes "If you have any questions, go visit the professor I've assigned to you.";
+		mes "抱歉，我现在很忙……";
+		mes "如果有问题，就去找我分配给你的教授。";
 		close;
 	}
 }
 
-yuno_in03,62,176,2	script	History Professor#sa	109,{
-	mes "[Saphien Layless]";
+yuno_in03,62,176,2	script	历史教授#sa	109,{
+	mes "[斯必安莱利斯·雷利斯]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Do I know you? Were you one of my students?";
-			mes "Oh, it doesn't matter anyway. You wouldn't be a Sage without graduating from this academy...";
+			mes "我认识你吗？你是我教过的学生之一吗？";
+			mes "算了，反正无所谓。不从这所学院毕业，是无法成为贤者的……";
 			next;
-			mes "[Saphien Layless]";
-			mes "In any case, you must study the past in order to better understand the present and to predict...the future.";
-			mes "This sentence contains all the truth of the world.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "无论如何，你必须研究过去，才能更好地理解现在，并预测……未来。";
+			mes "这句话包含了世界的全部真理。";
 			next;
-			mes "[Saphien Layless]";
-			mes "I guess you're treading the right path...";
-			mes "One of these days you'll look back to this moment and realize it changed your life.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "看来你正走在正确的道路上……";
+			mes "总有一天，你会回首这一刻，并发现它改变了你的人生。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "A Novice? Why is a novice here?";
+			mes "初心者？为什么这里会有初心者？";
 			next;
-			mes "[Saphien Layless]";
-			mes "One whose life has many possibilities... ";
-			mes "How do you wish to lead your life?";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "一个生命充满无限可能的人……";
+			mes "你希望怎样度过你的人生？";
 			next;
-			mes "[Saphien Layless]";
-			mes "No matter what you decide to be, everything depends on your choice.";
-			mes "May God bless you so that you can choose the path best for you...";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "无论你决定成为什么，一切都取决于你的选择。";
+			mes "愿神保佑你，让你能选出最适合自己的道路……";
 		}
 		else {
-			mes "Welcome, I am in charge of historical studies here in the academy.";
+			mes "欢迎，我在学院里负责历史研究。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The world as we know it is a result of events that described in the records of the ages. It is historical events that have shaped the world as it is today.";
-			mes "Therefore, knowing the past means you will better understand the present and...the future.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "我们所知的这个世界，是历代记录中所记载的事件的结果。正是历史事件塑造了今天的世界。";
+			mes "因此，了解过去意味着你能更好地理解现在……以及未来。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Reflect upon your past.";
-			mes "You will see your path in the future...";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "回想你的过去吧。";
+			mes "你就会看见自己未来的道路……";
 		}
 		close;
 	}
 	if (SAGE_Q == 9) {
 		if (SAGE_Q2 == 0) {
-			mes "Welcome, " + strcharinfo(0) + ". I am glad to meet you.";
-			mes "My name is Saphien Layless, I will be in charge of your class for a while.";
+			mes "欢迎，" + strcharinfo(0) +"。很高兴见到你。";
+			mes "我是斯必安莱利斯·雷利斯，接下来一段时间由我负责你的课程。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The subject you're studying is Yggdrasil.";
-			mes "So...do you even know what Yggdrasil is?";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "你正在研究的课题是天地树。";
+			mes "那么……你知道天地树究竟是什么吗？";
 			next;
-			switch(select("Yes, I know very well.:No, I don't.")) {
+			switch(select("是的，我很清楚。:不，我不知道。")) {
 			case 1:
-				mes "[Saphien Layless]";
-				mes "Okay then, what is Yggdrasil?";
-				mes "Please answer me.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "那好，天地树是什么？";
+				mes "请回答我。";
 				next;
-				switch(select("It's a name of a health item.:It's the source of life in the world.:Suckah, I lied.")) {
+				switch(select("那是一种恢复道具的名称。:那是这个世界的生命之源。:切，我说谎了。")) {
 				case 1:
-					mes "[Saphien Layless]";
-					mes "Wrong. " + strcharinfo(0) + ", you got - 10 points.";
-					mes "That's just one of the gifts from Yggdrasil.";
+					mes "[斯必安莱利斯·雷利斯]";
+					mes "错了。" + strcharinfo(0) + "，你被扣了10分。";
+					mes "那只是天地树赐予的礼物之一。";
 					next;
-					mes "[Saphien Layless]";
-					mes "Yggdrasil is the name of the tree that is the source of life in this world.";
+					mes "[斯必安莱利斯·雷利斯]";
+					mes "天地树就是这棵作为世界生命之源的树的名字。";
 					break;
 				case 2:
-					mes "[Saphien Layless]";
-					mes "That's right. Yggdrasil, the so-called 'World Tree', ";
-					mes "is the name of the tree that has been the source of life in this world.";
+					mes "[斯必安莱利斯·雷利斯]";
+					mes "没错。天地树，也就是所谓的'世界树'，";
+					mes "就是这棵一直作为世界生命之源的树的名字。";
 					break;
 				case 3:
-					mes "[Saphien Layless]";
-					mes "Great Schott...If you don't know, just say so.";
-					mes "By the way, " + strcharinfo(0) + ", you just got - 10 points for lying and for being wrong.";
+					mes "[斯必安莱利斯·雷利斯]";
+					mes "我的天……不知道就直说嘛。";
+					mes "对了，" + strcharinfo(0) + "，你因为撒谎和答错被扣了10分。";
 					break;
 				}
 				next;
 				break;
 			case 2:
-				mes "[Saphien Layless]";
-				mes "Ah well, I expected you would know at least a little bit about Yggdrasil...";
-				mes "Yggdrasil is the name of the tree that is the source of life in this world.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "唉，我还以为你至少对天地树有一点了解……";
+				mes "天地树就是这棵作为世界生命之源的树的名字。";
 				next;
 				break;
 			}
-			mes "[Saphien Layless]";
-			mes "Before we start the class, I'll need some reserve items.";
-			mes "It's for better understanding of Yggdrasil.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "在开始上课前，我需要一些备用物品。";
+			mes "那是为了更深入地了解天地树。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Anything is fine as long as it's related to the Yggdrasil tree.";
-			mes "Seeds or fruits of the tree would be good. I know it's difficult to find, but please try.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "只要是和天地树有关的，什么都可以。";
+			mes "这棵树的种子或果实最好。我知道很难找，但请试试看。";
 			next;
 			set SAGE_Q2,1;
 			changequest 2047,2050;
-			mes "[Saphien Layless]";
-			mes "When we have the reserve items, we will start the class.";
-			mes "Please come back.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "拿到备用物品后，我们就开始上课。";
+			mes "请回来吧。";
 			close;
 		}
 		else {
 			if (countitem(607) > 0) {
-				mes "[Saphien Layless]";
-				mes "Oh, did you bring them with you? Excellent!";
-				mes "You brought Yggdrasilberry!";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "哦，你带来了吗？太好了！";
+				mes "你带来了天地树果实！";
 				next;
-				mes "[Saphien Layless]";
-				mes "Okay, now I am starting the class.";
-				mes "Listen carefully, I will not accept dozing off in the middle of class.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "好，现在开始上课。";
+				mes "仔细听好，我不允许上课时打瞌睡。";
 				next;
 			}
 			else if (countitem(608) > 0) {
-				mes "[Saphien Layless]";
-				mes "Hmm, did you prepare for class? Let's see...";
-				mes "Oh! So you brought me the Yggdrasil Seed?";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "嗯，上课的准备做好了吗？我看看……";
+				mes "哦！你带来了天地树芽吗？";
 				next;
-				mes "[Saphien Layless]";
-				mes "Very well. Now I am starting the class..";
-				mes "Listen carefully, I will not accept dozing off in the middle of class.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "很好。现在开始上课……";
+				mes "仔细听好，我不允许上课时打瞌睡。";
 				next;
 			}
 			else if (countitem(610) > 0) {
-				mes "[Saphien Layless]";
-				mes "Hmm, did you prepare for class? Let's see...";
-				mes "Yggdrasil Leaf...";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "嗯，上课的准备做好了吗？我看看……";
+				mes "天地树叶子……";
 				next;
-				mes "[Saphien Layless]";
-				mes "You can purchase this item from the town of Al De Baran! You didn't show any effort.";
-				mes "So, I must give you - 10 points, " + strcharinfo(0) + ".";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "这个物品在艾尔帕兰就能买到！你根本没用心。";
+				mes "所以，我必须扣你10分，" + strcharinfo(0) + "。";
 				next;
-				mes "[Saphien Layless]";
-				mes "Okay, now I am starting the class.";
-				mes "Listen carefully, I will not accept you dozing off in the middle of class, or any more slacking.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "好，现在开始上课。";
+				mes "仔细听好，我不允许你上课打瞌睡，也不允许再有任何懈怠。";
 				next;
 			}
 			else {
-				mes "[Saphien Layless]";
-				mes "Huh? You're not ready to this class yet!";
-				mes "I told you to bring me any items related Yggdrasil.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "嗯？你还没准备好上这节课！";
+				mes "我不是让你带任何与天地树有关的物品来吗。";
 				next;
-				mes "[Saphien Layless]";
-				mes "Tell me when you're ready.";
-				mes "Don't worry about being late, we professors are paid to wait around.";
+				mes "[斯必安莱利斯·雷利斯]";
+				mes "准备好就告诉我。";
+				mes "不用担心迟到，我们教授的薪水就是用来等人的。";
 				close;
 			}
-			mes "[Saphien Layless]";
-			mes "The root of this world, Yggdrasil, is a gigantic tree.";
-			mes "It takes root all over the continent of Rune-Midgarts and its leaves reach the sky.";
+			mes "[斯必安莱利斯·雷利斯]";
+			mes "这个世界的根源——天地树，是一棵巨大的树。";
+			mes "它的根遍布卢恩-米德加尔特大陆，枝叶直抵天际。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Outside of this continent, there is a ocean where a giant snake named Yormungandr is coiled up.";
-			mes "The world as we know it consists of 3 places: Asgard, Midgard and Utgard.";
+			mes "[斯必安·莱利斯]";
+			mes "在这片大陆之外，有一条名为耶梦加得的巨蛇盘踞于海洋之中。";
+			mes "我们所知道的世界由三个地方组成：阿斯嘉特、米德加尔特与乌特加德。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Utgard is where all the titans live.";
+			mes "[斯必安·莱利斯]";
+			mes "乌特加德是所有巨人居住的地方。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Midgard is where all human beings live.";
+			mes "[斯必安·莱利斯]";
+			mes "米德加尔特是所有人类居住的地方。";
 			next;
-			mes "[Saphien Layless]";
-			mes "And Asgard is where the gods reside...";
-			mes "An ash tree taking root in the middle of the Rune-Midgarts continent, that is Yggdrasil.";
+			mes "[斯必安·莱利斯]";
+			mes "而阿斯嘉特则是众神居住之地……";
+			mes "扎根于卢恩-米德加尔特大陆正中央的一棵梣树，那便是天地树。";
 			next;
-			mes "[Saphien Layless]";
-			mes "This continent was born from the heart of Ymir, and Yggdrasil holds the continent together by grasping it with its 3 roots.";
-			mes "These roots stretch into 3 different places.";
+			mes "[斯必安·莱利斯]";
+			mes "这片大陆诞生于伊美乐的心脏，而天地树以三根树根紧紧抓住大陆，使其稳固不散。";
+			mes "这些树根延伸至三个不同的地方。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The first root reaches Asgard where the gods live and ";
-			mes "where we, mere humans, haven't yet explored or experienced.";
+			mes "[斯必安·莱利斯]";
+			mes "第一根树根抵达众神居住的阿斯嘉特，";
+			mes "那是我们这些渺小人类尚未探索、也未曾体验的地方。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The second root reaches Jotunnheim where all the giants live.";
-			mes "We've been told this name many times through myths and legends.";
+			mes "[斯必安·莱利斯]";
+			mes "第二根树根抵达约顿海姆，所有巨人居住的地方。";
+			mes "我们在神话与传说中已无数次听闻这个名字。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The third one reaches Niflheim.";
-			mes "That place is rumored to be covered with a thick, black fog.";
+			mes "[斯必安·莱利斯]";
+			mes "第三根则抵达尼芙菲姆。";
+			mes "据说那个地方被浓重的黑雾所笼罩。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Items, such as Seed of Yggdrasil, Yggdrasilbrry and Leaf of Yggdrasil are";
-			mes "considered a part of Yggdrasil tree.";
+			mes "[斯必安·莱利斯]";
+			mes "像天地树芽、天地树果实和天地树叶这样的物品，";
+			mes "都被视为天地树的一部分。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Yggdrasilberry has a fascinating scent that is rumored to";
-			mes "restore full HP and SP at once.";
+			mes "[斯必安·莱利斯]";
+			mes "天地树果实有着迷人的香气，据说";
+			mes "能瞬间恢复全部的 HP 与 SP。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The seed of Yggdrasil which has the fragrance of a blooming flower and the flavor of nut is rumored to";
-			mes "restore half of HP and SP at once.";
+			mes "[斯必安·莱利斯]";
+			mes "带着绽放花朵的芬芳与坚果风味的天地树芽，据说";
+			mes "能瞬间恢复一半的 HP 与 SP。";
 			next;
-			mes "[Saphien Layless]";
-			mes "The leaf of Yggdrasil which is filled with vital force is rumored to";
-			mes "revive the dead, bringing them back to this world.";
+			mes "[斯必安·莱利斯]";
+			mes "充满生命力的天地树叶，据说";
+			mes "能让死者复生，将其带回这个世界。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Lastly... if by some chance you discover a way into Asgard in the future, ";
-			mes "I hope you will find the Yggdrasil tree.";
+			mes "[斯必安·莱利斯]";
+			mes "最后……如果你将来有幸找到通往阿斯嘉特的方法，";
+			mes "我希望你能找到天地树。";
 			next;
-			mes "[Saphien Layless]";
-			mes "Even though the story of the Yggdrasil tree only exists in myths and legends, ";
-			mes "we Sages are obligated to discover the truth of the Yggdrasil tree.";
+			mes "[斯必安·莱利斯]";
+			mes "尽管天地树的故事只存在于神话与传说之中，";
+			mes "我们贤者有义务去探明天地树的真相。";
 			next;
-			mes "[Saphien Layless]";
-			mes "That is the end of today's class.";
-			mes "Please record the articles you've learned today, and try to remember as much as you can.";
+			mes "[斯必安·莱利斯]";
+			mes "今天的课就到这里。";
+			mes "请把今天学到的内容记录下来，尽量牢记在心。";
 			next;
-			mes "[Saphien Layless]";
-			mes "In the next class, you will write a thesis about Yggdrasil...";
-			mes "Please bring the following items to prepare for class.";
+			mes "[斯必安·莱利斯]";
+			mes "下一堂课，你要写一篇关于天地树的论文……";
+			mes "请准备好以下物品，为上课做准备。";
 			next;
-			mes "[Saphien Layless]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding the squid ink.";
+			mes "[斯必安·莱利斯]";
+			mes "1 个<ITEM>羽毛<INFO>916</INFO></ITEM>，用作笔，";
+			mes "1 张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用作纸张，";
+			mes "1 个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用于装订成书，";
+			mes "1 份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用作墨水，";
+			mes "1 个<ITEM>空瓶<INFO>713</INFO></ITEM>，用于盛装墨汁。";
 			next;
 			set SAGE_Q2,0;
 			set SAGE_Q,10;
 			changequest 2050,2051;
-			mes "[Saphien Layless]";
-			mes "I will help you to write your thesis when you're ready with all those items.";
-			mes "I am looking forward to the next class with you.";
+			mes "[斯必安·莱利斯]";
+			mes "等你备齐这些物品，我会帮你撰写论文。";
+			mes "我很期待与你的下一堂课。";
 			close;
 		}
 	}
@@ -1489,8 +1489,8 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Now, you're writing your thesis.";
-			mes "I will assist you with your writing.";
+			mes "现在，你正在撰写论文。";
+			mes "我会协助你完成写作。";
 			next;
 			mes "..........";
 			next;
@@ -1498,153 +1498,153 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			next;
 			mes ".................................";
 			next;
-			mes ".....There is a ocean around the continent,";
-			mes "The ocean is coiled up by";
-			switch(select("A giant ash tree.:A giant snake Yormungandr.:A giant turtle and elephants.:A giant dragon.")) {
+			mes "……大陆的四周是一片海洋，";
+			mes "盘踞在海洋之中的是";
+			switch(select("一棵巨大的梣树。:巨蛇耶梦加得。:一只巨大的乌龟与大象。:一条巨龙。")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "A giant ash tree.";
+				mes "一棵巨大的梣树。";
 				break;
 			case 2:
-				mes "A giant snake Yormungandr.";
+				mes "巨蛇耶梦加得。";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "A giant turtle and elephants.";
+				mes "一只巨大的乌龟与大象。";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "A giant dragon.";
+				mes "一条巨龙。";
 				break;
 			}
-			mes "The continent consists of three places such as,";
-			switch(select("Mt.Mjolnir, where spiders live,:Uranos, where titans live,:Utgard, where titans live,:Lutie, the winter land,")) {
+			mes "这片大陆由三个地方组成，它们分别是，";
+			switch(select("妙勒尼山，蜘蛛栖息之地，:乌拉诺斯，巨人居住之地，:乌特加德，巨人居住之地，:姜饼城，冬季之地，")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "Mt.Mjolnir where spiders live,";
+				mes "妙勒尼山，蜘蛛栖息之地，";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "Uranos where titans live,";
+				mes "乌拉诺斯，巨人居住之地，";
 				break;
 			case 3:
-				mes "Utgard where titans live,";
+				mes "乌特加德，巨人居住之地，";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Lutie, the winter land,";
+				mes "姜饼城，冬季之地，";
 				break;
 			}
-			switch(select("Midgard, where humans live,:Rune-Midgarts where humans live,:Tritonia, where mermaids live,:Morocc, the desert city,")) {
+			switch(select("米德加尔特，人类居住之地，:卢恩-米德加尔特，人类居住之地，:特里托尼亚，人鱼居住之地，:梦罗克，沙漠之城，")) {
 			case 1:
-				mes "Midgard, where humans live in,";
+				mes "米德加尔特，人类居住之地，";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "Rune-Midgarts, where humans live,";
+				mes "卢恩-米德加尔特，人类居住之地，";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "Tritonia, where mermaids live,";
+				mes "特里托尼亚，人鱼居住之地，";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Morocc, the desert city,";
+				mes "梦罗克，沙漠之城，";
 				break;
 			}
-			switch(select("Abguard, where gods live.:Asgard, where gods live.:Schwarzwald, where citizens live.:Prontera, the capital of Rune-Midgarts.")) {
+			switch(select("阿布加德，众神居住之地。:阿斯嘉特，众神居住之地。:黑森林，市民居住之地。:普隆德拉，卢恩-米德加尔特的都城。")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "Abguard where gods live.";
+				mes "阿布加德，众神居住之地。";
 				break;
 			case 2:
-				mes "Asgard, where gods live.";
+				mes "阿斯嘉特，众神居住之地。";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "Schwarzwald, where citizens live.";
+				mes "黑森林，市民居住之地。";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Prontera, the capital of Rune-Midgarts.";
+				mes "普隆德拉，卢恩-米德加尔特的都城。";
 				break;
 			}
-			mes "The continent consists of the three places stated above.";
+			mes "这片大陆由上述三个地方组成。";
 			next;
 			if (.@w_point > 0) {
-				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", have you lost your mind?";
-				mes "Your work is too poor to be considered as a thesis!";
+				mes "[斯必安·莱利斯]";
+				mes "..." + strcharinfo(0) + "，你疯了吗？";
+				mes "你的作品太拙劣了，根本称不上论文！";
 				next;
-				mes "[Saphien Layless]";
-				mes "I don't think you can submit your work to the dean.";
-				mes "Go study harder and try again!";
+				mes "[斯必安·莱利斯]";
+				mes "我认为你无法把这份作品交给校长。";
+				mes "回去好好用功，再来一次吧！";
 				close;
 			}
-			mes ".....as we studied from the last class,";
-			mes "Yggdrasil is...";
-			switch(select("A giant ash tree.:A fabulous Mastella tree.:A giant willow.:A giant dead branch.")) {
+			mes "……正如上节课所学，";
+			mes "天地树是……";
+			switch(select("一棵巨大的梣树。:一棵绝美的玛斯特拉树。:一棵巨大的柳树。:一根巨大的枯枝。")) {
 			case 1:
-				mes "A giant ash tree.";
+				mes "一棵巨大的梣树。";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "A fabulous Mastella tree.";
+				mes "一棵绝美的玛斯特拉树。";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "A giant willow.";
+				mes "一棵巨大的柳树。";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "A giant dead branch.";
+				mes "一根巨大的枯枝。";
 				break;
 			}
-			mes "The root of Yggdrasil is divided into 3 parts. Those parts reach to 3 places...";
-			switch(select("Schwarzwald, Jotunnheim, Niflheim.:Midgard, Jotunnheim, Naffleheim.:Asgard, Jotunnheim, Naffleheim.:Asgard, Jotunnheim, Niflheim.")) {
+			mes "天地树的树根分为三部分。这些部分延伸至三个地方……";
+			switch(select("黑森林、约顿海姆、尼芙菲姆。:米德加尔特、约顿海姆、纳弗尔海姆。:阿斯嘉特、约顿海姆、纳弗尔海姆。:阿斯嘉特、约顿海姆、尼芙菲姆。")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "Schwarzwald, Jotunnheim, Niflheim.";
+				mes "黑森林、约顿海姆、尼芙菲姆。";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "Midgard, Jotunnheim, Naffleheim.";
+				mes "米德加尔特、约顿海姆、纳弗尔海姆。";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "Asgard, Jotunnheim, Naffleheim.";
+				mes "阿斯嘉特、约顿海姆、纳弗尔海姆。";
 				break;
 			case 4:
-				mes "Asgard, Jotunnheim, Niflheim.";
+				mes "阿斯嘉特、约顿海姆、尼芙菲姆。";
 				break;
 			}
-			mes "One who has a Seed of Yggdrasil,";
-			switch(select("can be cured from all the abnormal statuses.:can restore full HP and SP at once.:can restore half of total HP and SP.:can be cured from Silence, Curse and Chaos.")) {
+			mes "持有天地树芽的人，";
+			switch(select("可以治愈所有异常状态。:能瞬间恢复全部的 HP 与 SP。:能恢复一半的最大 HP 与 SP。:可以治愈沉默、诅咒与混乱。")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "can be cured from all the abnormal statuses.";
+				mes "可以治愈所有异常状态。";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "can restore full HP and SP at once.";
+				mes "能瞬间恢复全部的 HP 与 SP。";
 				break;
 			case 3:
-				mes "can restore half of total HP and SP.";
+				mes "能恢复一半的最大 HP 与 SP。";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "can be cured from Silence, Curse and Chaos.";
+				mes "可以治愈沉默、诅咒与混乱。";
 				break;
 			}
 			next;
 			if (.@w_point > 0) {
-				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", have you lost your mind?";
-				mes "Your work is too poor to be considered as a thesis!";
+				mes "[斯必安·莱利斯]";
+				mes "..." + strcharinfo(0) + "，你疯了吗？";
+				mes "你的作品太拙劣了，根本称不上论文！";
 				next;
-				mes "[Saphien Layless]";
-				mes "I don't think you can submit your work to the dean.";
-				mes "Go study harder and try again!";
+				mes "[斯必安·莱利斯]";
+				mes "我认为你无法把这份作品交给校长。";
+				mes "回去好好用功，再来一次吧！";
 				close;
 			}
 			mes "..........";
@@ -1655,147 +1655,147 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			next;
 			set SAGE_Q,15;
 			changequest 2051,2052;
-			mes "[Saphien Layless]";
-			mes "Oh, did you finish already? Well done.";
-			mes "Please handle this with care, because you won't be able to do this ever again.";
+			mes "[斯必安·莱利斯]";
+			mes "哦，你已经完成了？做得不错。";
+			mes "请小心保管，因为你再也不可能重写一次了。";
 			getitem 1550,1; //Book
 			next;
-			mes "[Saphien Layless]";
-			mes "I assume you're ready to submit your work to the dean.";
-			mes "Whether you will pass the test or not is his decision.";
+			mes "[斯必安·莱利斯]";
+			mes "我想你已经准备好把作品交给校长了。";
+			mes "你能否通过考试，由他决定。";
 			close;
 		}
 		else {
-			mes "I am not sure that you're ready to write a thesis.";
-			mes "I am afraid to say I already informed you of what you need.";
+			mes "我不确定你是否已准备好撰写论文。";
+			mes "恕我直言，我已告知过你需要什么。";
 			next;
-			mes "[Saphien Layless]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "[斯必安·莱利斯]";
+			mes "1 个<ITEM>羽毛<INFO>916</INFO></ITEM>，用作笔，";
+			mes "1 张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用作纸张，";
+			mes "1 个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用于装订成书，";
+			mes "1 份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用作墨水，";
+			mes "1 个<ITEM>空瓶<INFO>713</INFO></ITEM>，用于盛装墨汁。";
 			next;
-			mes "[Saphien Layless]";
-			mes "I will assist you in writing your thesis.";
-			mes "Please bring all those items with you.";
+			mes "[斯必安·莱利斯]";
+			mes "我会协助你撰写论文。";
+			mes "请把这些物品都带在身上。";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "Huh? Aren't you supposed to head over to the dean?";
-		mes "If you've finished writing your thesis, please bring it to the dean.";
+		mes "咦？你不是应该去找校长了吗？";
+		mes "如果论文已经写好，请把它带去给校长。";
 		next;
-		mes "[Saphien Layless]";
-		mes "You can have only one chance to write your thesis before you become a Sage.";
-		mes "So please move on.";
+		mes "[斯必安·莱利斯]";
+		mes "在成为贤者之前，撰写论文的机会只有一次。";
+		mes "所以，请继续前进吧。";
 		close;
 	}
 	else {
-		mes "I am not sure if you have business with me, but please come back later.";
-		mes "I have some issues to think about..";
+		mes "我不确定你找我有什么事，但请稍后再来。";
+		mes "我还有些问题需要思考……";
 		close;
 	}
 }
 
-yuno_in03,32,102,1	script	Biology Professor#sa	755,{
-	mes "[Lucius Celsus]";
+yuno_in03,32,102,1	script	生物教授#sa	755,{
+	mes "[路西伍司·凯莎斯]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "What is your business with me?";
-			mes "You must make a reservation a week in advance if you have any questions.";
+			mes "你找我有什么事？";
+			mes "若有问题，必须提前一周预约。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You don't know how busy person I am...don't you?";
-			mes "If you're a Sage, you're supposed to know about me by now.";
+			mes "[路西伍司·凯莎斯]";
+			mes "你难道不知道我有多忙吗……";
+			mes "身为贤者，你到现在总该知道我了吧。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You have too much time on your hands. Go explore some dungeons.";
-			mes "I think it will be more helpful than wasting your time on me.";
+			mes "[路西伍司·凯莎斯]";
+			mes "你闲得没事做吧。去探索几个地下城吧。";
+			mes "我想那比把时间浪费在我身上更有用。";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "What brings you to me, kid?";
+			mes "孩子，你来找我有什么事？";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You'd better go out and play with your pals. ";
-			mes "This is not a place where you can fool around.";
+			mes "[路西伍司·凯莎斯]";
+			mes "你还是出去和伙伴们玩吧。";
+			mes "这里不是你随意胡闹的地方。";
 		}
 		else {
-			mes "Hmm? What brings you to me? Are you interested in watching monsters?";
+			mes "嗯？你来找我有什么事？对观察魔物感兴趣吗？";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You're allowed to watch. However, do not disturb them by making any fuss.";
-			mes "And keep your hands off, some of these guys are way too dangerous to touch.";
+			mes "[路西伍司·凯莎斯]";
+			mes "你可以看。不过，不要大吵大闹惊扰它们。";
+			mes "还有，别伸手碰，这里面有些家伙危险得很。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "By the way, if you catch any rare monsters in future, let me know.";
-			mes "I am willing to purchase those at any cost.";
+			mes "[路西伍司·凯莎斯]";
+			mes "顺便说一句，今后若你遇到稀有的魔物，记得告诉我。";
+			mes "我愿意不惜代价收购。";
 		}
 		close;
 	}
 	if (SAGE_Q == 11) {
 		if (SAGE_Q2 == 0) {
-			mes "Welcome to my class, did you earn good results in the practical exam?";
-			mes "My name is Lucius Celsus, the expert of Biology.";
+			mes "欢迎来到我的课堂，实操考试取得好成绩了吗？";
+			mes "我是路西伍司·凯莎斯，生物学方面的权威。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "Huh...how rude of you! You're expected to introduce yourself to me as soon as I greet you!";
-			mes "What is your name, young one?";
+			mes "[路西伍司·凯莎斯]";
+			mes "哼……真是无礼！我一打招呼，你就该立刻向我自我介绍！";
+			mes "年轻人，你叫什么名字？";
 			next;
 			select(strcharinfo(0));
-			mes "[Lucius Celsus]";
-			mes "A fine name. It's nice to meet you.";
-			mes "So, are you aware of the subject you're studying?";
+			mes "[路西伍司·凯莎斯]";
+			mes "好名字。很高兴认识你。";
+			mes "那么，你知道自己在学什么科目吗？";
 			next;
-			mes "[Lucius Celsus]";
-			mes "As you know, your topic of study is monsters.";
-			mes "How many times have you fought with monsters?";
+			mes "[路西伍司·凯莎斯]";
+			mes "如你所知，你的研究主题是魔物。";
+			mes "你与魔物战斗过多少次？";
 			next;
-			if (select("Well, I can't even count.:A few times, I guess...") == 1) {
-				mes "[Lucius Celsus]";
-				mes "Oh shut up, you brat. Don't be so sure about yourself.";
-				mes "Even if you have much experience with monsters, you will have a hard time comprehending my lecture.";
+			if (select("多到根本数不清。:大概也就几次吧……") == 1) {
+				mes "[路西伍司·凯莎斯]";
+				mes "哼，少吹牛了，小鬼。别太自以为是。";
+				mes "就算你有丰富的对魔物经验，要理解我的课也很吃力。";
 			}
-			mes "[Lucius Celsus]";
-			mes "Yes, that's what I guessed about you. You're just book smart.";
-			mes "However, I am sure you will encounter most of the monsters mentioned in my lecture.";
+			mes "[路西伍司·凯莎斯]";
+			mes "果然如我所料。你不过是纸上谈兵罢了。";
+			mes "不过，我相信我课上提到的大多数魔物你都会遇到。";
 			next;
 			set sage_m4,rand(1,3);
-			mes "[Lucius Celsus]";
-			mes "Let's get started.";
-			mes "Make sure you're ready for the practical examination during my lecture.";
+			mes "[路西伍司·凯莎斯]";
+			mes "那么，开始吧。";
+			mes "听我授课时，务必做好实操考试的准备。";
 			next;
 			if (sage_m4 == 1) {
 				set SAGE_Q2,1;
 				changequest 2048,2053;
-				mes "[Lucius Celsus]";
-				mes "Go bring the following items to me.";
-				mes "5 ^3355FFTentacle^000000,";
-				mes "5 ^3355FFSingle Cell^000000,";
-				mes "5 ^3355FFFish Tail^000000.";
+				mes "[路西伍司·凯莎斯]";
+				mes "去把以下物品带给我。";
+				mes "5 <ITEM>触须<INFO>962</INFO></ITEM>，";
+				mes "5 <ITEM>单细胞<INFO>1052</INFO></ITEM>，";
+				mes "5 <ITEM>鱼尾<INFO>1023</INFO></ITEM>。";
 			}
 			else if (sage_m4 == 2) {
 				set SAGE_Q2,2;
 				changequest 2048,2054;
-				mes "[Lucius Celsus]";
-				mes "Go bring the following items to me.";
-				mes "5 ^3355FFNipper^000000,";
-				mes "5 ^3355FFClam Flesh^000000,";
-				mes "5 ^3355FFHeart of Mermaid^000000.";
+				mes "[路西伍司·凯莎斯]";
+				mes "去把以下物品带给我。";
+				mes "5 <ITEM>钳子<INFO>960</INFO></ITEM>，";
+				mes "5 <ITEM>蛤蜊肉<INFO>966</INFO></ITEM>，";
+				mes "5 <ITEM>人鱼之心<INFO>950</INFO></ITEM>。";
 			}
 			else {
 				set SAGE_Q2,3;
 				changequest 2048,2054;
-				mes "[Lucius Celsus]";
-				mes "Go bring following items to me.";
-				mes "5 ^3355FFTendon^000000,";
-				mes "5 ^3355FFNipper^000000,";
-				mes "5 ^3355FFSharp Scale^000000.";
+				mes "[路西伍司·凯莎斯]";
+				mes "去把以下物品带给我。";
+				mes "5 <ITEM>血管<INFO>1050</INFO></ITEM>，";
+				mes "5 <ITEM>钳子<INFO>960</INFO></ITEM>，";
+				mes "5 <ITEM>锐利麟片<INFO>963</INFO></ITEM>。";
 			}
 			next;
-			mes "[Lucius Celsus]";
-			mes "I will proceed with the class when you bring those to me.";
-			mes "Have fun.";
+			mes "[路西伍司·凯莎斯]";
+			mes "等你把那些东西带来，我就继续上课。";
+			mes "祝你玩得开心。";
 			close;
 		}
 		else if (SAGE_Q2 >= 1 && SAGE_Q2 <=3) {
@@ -1807,78 +1807,78 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			case 3: setarray .@items[0],1050,960,963; break;
 			}
 			if (countitem(.@items[0]) > 4 && countitem(.@items[1]) > 4 && countitem(.@items[2]) > 4) {
-				mes "You showed great effort to gather all of those.";
-				mes "Well, I am not sure if you gathered them by yourself or bought them from shops...";
+				mes "为了凑齐这些东西，你倒是费了不少功夫。";
+				mes "不过，我不知道这些是你自己收集的，还是从店里买来的……";
 				next;
-				mes "[Lucius Celsus]";
-				mes "Somehow the monsters that drop those items have something in common.";
-				mes "Can you tell me what that similarity is?";
+				mes "[路西伍司·凯莎斯]";
+				mes "掉落这些物品的魔物，似乎有某个共同点。";
+				mes "你能说出那个共同点是什么吗？";
 				next;
-				switch(select("They possess water property.:They are fishes.:They are aggressive.:Um...they monsters.")) {
+				switch(select("它们具有水属性。:它们是鱼类。:它们具有攻击性。:呃……它们是魔物。")) {
 				case 1:
-					mes "[Lucius Celsus]";
-					mes "Yes, they possess water property and at the same time they are fishes.";
-					mes "Most fish class monsters live underwater, so they are attributed with the water property.";
+					mes "[路西伍司·凯莎斯]";
+					mes "没错，它们具有水属性，同时它们都是鱼类。";
+					mes "大多数鱼类魔物生活在水下，因此被赋予水属性。";
 					break;
 				case 2:
-					mes "[Lucius Celsus]";
-					mes "Yes, they possess water property and at the same time they are fishes.";
-					mes "Most fish class monsters live underwater, so they are attributed with the water property.";
+					mes "[路西伍司·凯莎斯]";
+					mes "没错，它们具有水属性，同时它们都是鱼类。";
+					mes "大多数鱼类魔物生活在水下，因此被赋予水属性。";
 					break;
 				case 3:
 					set sage_m4,4;
-					mes "[Lucius Celsus]";
-					mes "...I didn't know Phens were aggressive nowadays?";
-					mes "Or do Marina and Plankton team up to start a fight with you?";
+					mes "[路西伍司·凯莎斯]";
+					mes "……我不知道现在的水母居然会主动攻击人？";
+					mes "还是说水母和漂浮虫会联手找你打架？";
 					next;
-					mes "[Lucius Celsus]";
-					mes "All the monsters from which you obtained these items are not agressive... get a grip.";
-					mes "They are all fishes and possess water property.";
+					mes "[路西伍司·凯莎斯]";
+					mes "你取得这些物品的魔物全都不具攻击性……清醒一点。";
+					mes "它们全都是鱼类，并且具有水属性。";
 					break;
 				case 4:
 					set sage_m4,4;
-					mes "[Lucius Celsus]";
-					mes "What...! What are you here for!? You are here to study about specific monsters, microcephalic moron!";
-					mes "Sigh...they are all fishes and possess water property.";
+					mes "[路西伍司·凯莎斯]";
+					mes "什么……！你来这里到底做什么！？你是来研究特定魔物的，你这个脑子缩水的蠢货！";
+					mes "唉……它们全都是鱼类，并且具有水属性。";
 					break;
 				}
 				next;
-				mes "[Lucius Celsus]";
-				mes "Not all fish class monsters possess water property, but most of them do.";
-				mes "So which kind of magic would work best on most fish class monsters?";
+				mes "[路西伍司·凯莎斯]";
+				mes "并非所有鱼类魔物都具有水属性，但大多数都是如此。";
+				mes "那么，对付大多数鱼类魔物，哪种魔法最有效？";
 				next;
-				switch(select("Lightening Bolt.:Fire Bolt.:Thunder Storm.:Frost Diver.")) {
+				switch(select("雷击术。:火箭术。:雷暴术。:冰冻术。")) {
 				case 1:
-					mes "[Lucius Celsus]";
-					mes "That's right, Lightening Bolt, which possesses the wind property, works best on water property monsters.";
-					mes "Although you might want to be careful of monsters that recognize magic casting.";
+					mes "[路西伍司·凯莎斯]";
+					mes "答对了，具有风属性的雷击术对付水属性魔物最为有效。";
+					mes "不过，对能察觉施法的魔物可要多加小心。";
 					break;
 				case 2:
 					set sage_m4,4;
-					mes "[Lucius Celsus]";
-					mes "What? Fire Bolt! Fire cannot beat water, you imbecile!";
-					mes "Most fishes are attributed with the water property. Therefore, they are weak to wind property magic spells. Don't you get it?";
+					mes "[路西伍司·凯莎斯]";
+					mes "什么？火箭术！火怎么可能胜过水，你这蠢材！";
+					mes "大多数鱼类具有水属性。因此，它们对风属性魔法很弱。你还不明白吗？";
 					break;
 				case 3:
-					mes "[Lucius Celsus]";
-					mes "Yeah, Thunder Storm spell is fine... it's a wind property spell.";
-					mes "However, you will be in trouble if you use the spell in a poorly chosen spot.";
+					mes "[路西伍司·凯莎斯]";
+					mes "嗯，雷暴术也可以……那是风属性魔法。";
+					mes "不过，若在选错的地点施放这招，你会有麻烦。";
 					break;
 				case 4:
 					set sage_m4,4;
-					mes "[Lucius Celsus]";
-					mes "I can't fathom such stupidity! This question asks you to choose a property that counters water! Don't you get it?";
-					mes "Logically, any magic spell possessing the water property cannot overcome the water atrribute monsters!";
+					mes "[路西伍司·凯莎斯]";
+					mes "我实在无法理解这种愚蠢！这道题是要你选出能克制水的属性！你懂不懂？";
+					mes "从道理上讲，具有水属性的魔法绝不可能打败水属性魔物！";
 					break;
 				}
 				next;
-				mes "[Lucius Celsus]";
-				mes "By the way, although some monsters such as Penomena or Aster are considered to be fish class monsters, ";
-				mes "they have a different property than the others. You'd better be careful with them.";
+				mes "[路西伍司·凯莎斯]";
+				mes "顺便一提，像梅纳海葵或海星这样的魔物虽然被归为鱼类，";
+				mes "它们的属性却与其他鱼类不同。你最好对它们多加小心。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "Okay, let me teach you about insect monsters.";
-				mes "Let's see... hmm... hmm...";
+				mes "[路西伍司·凯莎斯]";
+				mes "好，接下来教你关于昆虫系魔物的知识。";
+				mes "让我想想……嗯……嗯……";
 				next;
 				switch(rand(1,4)) {
 				case 1:
@@ -1892,9 +1892,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2056;
 					}
-					mes "5 ^3355FFCobweb^000000,";
-					mes "5 ^3355FFShell^000000,";
-					mes "5 ^3355FFInsect Feeler^000000.";
+					mes "5 <ITEM>蜘蛛丝<INFO>1025</INFO></ITEM>，";
+					mes "5 <ITEM>坚硬外壳<INFO>935</INFO></ITEM>，";
+					mes "5 <ITEM>昆虫触角<INFO>928</INFO></ITEM>。";
 					break;
 				case 2:
 					set SAGE_Q2,5;
@@ -1907,9 +1907,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2057;
 					}
-					mes "5 ^3355FFHorn^000000,";
-					mes "5 ^3355FFSnail's Shell^000000,";
-					mes "5 ^3355FFMoth Dust^000000.";
+					mes "5 <ITEM>硬角<INFO>947</INFO></ITEM>，";
+					mes "5 <ITEM>蜗牛壳<INFO>946</INFO></ITEM>，";
+					mes "5 <ITEM>蛾蝶翅膀粉末<INFO>1057</INFO></ITEM>。";
 					break;
 				case 3:
 					set SAGE_Q2,6;
@@ -1922,9 +1922,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2058;
 					}
-					mes "5 ^3355FFMantis Scythe^000000,";
-					mes "5 ^3355FFWorm Peeling^000000,";
-					mes "5 ^3355FFRainbow Shell^000000.";
+					mes "5 <ITEM>螳螂臂<INFO>1031</INFO></ITEM>，";
+					mes "5 <ITEM>昆虫外壳<INFO>955</INFO></ITEM>，";
+					mes "5 <ITEM>彩色昆虫外壳<INFO>1013</INFO></ITEM>。";
 					break;
 				case 4:
 					set SAGE_Q2,7;
@@ -1937,23 +1937,23 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2059;
 					}
-					mes "5 ^3355FFCobweb^000000,";
-					mes "5 ^3355FFMantis Scythe^000000,";
-					mes "5 ^3355FFSolid Shell^000000.";
+					mes "5 <ITEM>蜘蛛丝<INFO>1025</INFO></ITEM>，";
+					mes "5 <ITEM>螳螂臂<INFO>1031</INFO></ITEM>，";
+					mes "5 <ITEM>坚硬外皮<INFO>943</INFO></ITEM>。";
 				}
 				next;
-				mes "[Lucius Celsus]";
-				mes "I will proceed with the class when you bring those to me.";
-				mes "Have fun.";
+				mes "[路西伍司·凯莎斯]";
+				mes "等你把那些东西带来，我就继续上课。";
+				mes "祝你玩得开心。";
 				close;
 			}
-			mes "What, you already forgot what I told you just a minute before?";
-			mes "What a nusance... listen carefully this time.";
+			mes "什么，刚才才跟你说的话，你这么快就忘了？";
+			mes "真是麻烦……这次给我听仔细了。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "5 ^3355FF"+getitemname(.@items[0])+"^000000,";
-			mes "5 ^3355FF"+getitemname(.@items[1])+"^000000,";
-			mes "5 ^3355FF"+getitemname(.@items[2])+"^000000,";
+			mes "[路西伍司·凯莎斯]";
+			mes "5 <ITEM>"+getitemname(.@items[0])+"<INFO>"+.@items[0]+"</INFO></ITEM>，";
+			mes "5 <ITEM>"+getitemname(.@items[1])+"<INFO>"+.@items[1]+"</INFO></ITEM>，";
+			mes "5 <ITEM>"+getitemname(.@items[2])+"<INFO>"+.@items[2]+"</INFO></ITEM>，";
 			close;
 		}
 		else if (SAGE_Q2 >= 4  && SAGE_Q2 <= 7) {
@@ -1967,40 +1967,40 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			case 7: setarray .@items[0],1025,1031,943; break;
 			}
 			if (countitem(.@items[0]) > 4 && countitem(.@items[1]) > 4 && countitem(.@items[2]) > 4) {
-				mes "Well done. So, did you watch insects while gathering those items?";
-				mes "Oh well, I believe you did a good job with the task.";
+				mes "做得不错。那么，收集这些东西时，你观察过昆虫吗？";
+				mes "算了，我想这任务你完成得还不错。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "Insect class monsters do not share the same property most of the time, ";
-				mes "You must think twice before you cast a magic spell on an insect.";
+				mes "[路西伍司·凯莎斯]";
+				mes "昆虫系魔物大多没有统一的属性，";
+				mes "对昆虫施放魔法之前，你必须三思。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "It's remarkable that insects can detect hidden objects.";
-				mes "Therefore, any hiding skill such as the Hiding skill or Cloaking skill will not work on insect monsters.";
+				mes "[路西伍司·凯莎斯]";
+				mes "昆虫能察觉隐藏的事物，这一点相当惊人。";
+				mes "因此，隐匿、伪装之类的隐藏技能对昆虫系魔物都不起作用。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "Some insects form a group and live together.";
-				mes "They are controlled by the head of the group...";
+				mes "[路西伍司·凯莎斯]";
+				mes "有些昆虫会成群结队地生活在一起。";
+				mes "它们受群体首领的支配……";
 				next;
-				mes "[Lucius Celsus]";
-				mes "For instance, Maya the queen ant...";
-				mes "Mistress, the queen of hornets,";
-				mes "or Golden Thiefbug, the king of thiefbugs...";
+				mes "[路西伍司·凯莎斯]";
+				mes "例如，蚁后玛雅……";
+				mes "蜂后米丝特雷斯，胡蜂们的女王，";
+				mes "或是黄金虫，盗虫们的王者……";
 				next;
-				mes "[Lucius Celsus]";
-				mes "You cannot beat those boss monsters alone, ";
-				mes "you'd better form a party if you want to fight with them.";
+				mes "[路西伍司·凯莎斯]";
+				mes "你一个人打不过那些首领魔物，";
+				mes "想和它们交手，最好组队前往。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "That's the end of my class...it's time for you to write a thesis.";
-				mes "Bring me following items for writing the thesis.";
+				mes "[路西伍司·凯莎斯]";
+				mes "我的课就到这里……接下来轮到你写论文了。";
+				mes "把写论文所需的以下物品带来给我。";
 				next;
-				mes "[Lucius Celsus]";
-				mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-				mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-				mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-				mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-				mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+				mes "[路西伍司·凯莎斯]";
+				mes "1 个<ITEM>羽毛<INFO>916</INFO></ITEM>，用作笔，";
+				mes "1 张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用作纸张，";
+				mes "1 个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用于装订成书，";
+				mes "1 份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用作墨水，";
+				mes "1 个<ITEM>空瓶<INFO>713</INFO></ITEM>，用于盛装墨汁。";
 				next;
 				set SAGE_Q2,0;
 				set SAGE_Q,12;
@@ -2016,21 +2016,21 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 				else {
 					changequest 2059,2051;
 				}
-				mes "[Lucius Celsus]";
-				mes "I will help you in writing the thesis when you bring all of those items.";
-				mes "You're almost there. Isn't learning easy?";
+				mes "[路西伍司·凯莎斯]";
+				mes "等你把这些物品都带来，我会帮你撰写论文。";
+				mes "你就快成了。学习是不是很简单？";
 				close;
 			}
-			mes "What, you already forgot what I told you?";
-			mes "What a nuisance...listen carefully this time.";
+			mes "什么，我跟你说的你已经忘了？";
+			mes "真是麻烦……这次给我听仔细了。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "5 ^3355FF"+getitemname(.@items[0])+"^000000,";
-			mes "5 ^3355FF"+getitemname(.@items[1])+"^000000,";
-			mes "5 ^3355FF"+getitemname(.@items[2])+"^000000,";
+			mes "[路西伍司·凯莎斯]";
+			mes "5 <ITEM>"+getitemname(.@items[0])+"<INFO>"+.@items[0]+"</INFO></ITEM>，";
+			mes "5 <ITEM>"+getitemname(.@items[1])+"<INFO>"+.@items[1]+"</INFO></ITEM>，";
+			mes "5 <ITEM>"+getitemname(.@items[2])+"<INFO>"+.@items[2]+"</INFO></ITEM>，";
 			close;
 		}
-		mes "Zzz...Zzz...";
+		mes "呼……呼……";
 		close;
 	}
 	else if (SAGE_Q == 12) {
@@ -2040,16 +2040,16 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Hmph. Lucky brat brought all of the items.";
-			mes "Well, I don't expect you to write an outrageously great thesis though...";
+			mes "哼，这走运的小鬼居然把东西都带来了。";
+			mes "不过，我可没指望你能写出什么惊天动地的好论文……";
 			next;
-			mes "[Lucius Celsus]";
-			mes "Well, if you really want to write it by yourself, I can let you handle it but...";
-			mes "I will give you a work of staggering genius. Just make a copy of it under your name.";
+			mes "[路西伍司·凯莎斯]";
+			mes "好吧，如果你真想自己写，我也可以让你自己来，不过……";
+			mes "我会给你一篇惊世之作。你只要照着抄一份，署上自己的名字就行。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You got a problem with that? Tough, that's my style.";
-			mes "Just do what I say.";
+			mes "[路西伍司·凯莎斯]";
+			mes "有意见吗？忍着吧，这就是我的作风。";
+			mes "照我说的做就对了。";
 			next;
 			mes "..........";
 			next;
@@ -2057,18 +2057,18 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			next;
 			mes ".................................";
 			next;
-			select(".....Monsters vary by physical appearance,");
-			mes ".....Monsters vary by physical appearance,";
-			select("...and possess various elemental properties.");
-			mes "...and possess various elemental properties.";
-			select("You must be aware of each monster's properties,");
-			mes "You must be aware of each monster's properties,";
-			select("...and be aware that certain spells work differently on different monsters.");
-			mes "...and be aware that certain spells work differently on different monsters.";
-			select("You must be especially careful of holy property and shadow property monsters.");
-			mes "You must be especially careful of holy property and shadow property monsters.";
-			select("These monsters are most dangerous, though occasionally cute.");
-			mes "These monsters are most dangerous.";
+			select("……魔物在外观上各不相同，");
+			mes "……魔物在外观上各不相同，";
+			select("……并且拥有不同的属性。");
+			mes "……并且拥有不同的属性。";
+			select("你必须了解每种魔物的属性，");
+			mes "你必须了解每种魔物的属性，";
+			select("……还要注意，不同魔法对不同魔物的效果也不同。");
+			mes "……还要注意，不同魔法对不同魔物的效果也不同。";
+			select("对圣属性与暗属性魔物尤其要小心。");
+			mes "对圣属性与暗属性魔物尤其要小心。";
+			select("这些魔物最为危险，不过偶尔也很可爱。");
+			mes "这些魔物最为危险。";
 			next;
 			mes "..........";
 			next;
@@ -2078,281 +2078,281 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			next;
 			set SAGE_Q,15;
 			changequest 2051,2052;
-			mes "[Lucius Celsus]";
-			mes "Are you done? Okay, then it's over.";
-			mes "You won't be able to write another thesis again, handle this with care.";
+			mes "[路西伍司·凯莎斯]";
+			mes "写完了吗？好，那就到此为止。";
+			mes "你再也写不出第二篇论文了，请小心保管。";
 			getitem 1550,1; //Book
 			next;
-			mes "[Lucius Celsus]";
-			mes "Show this masterpiece to the dean.";
-			mes "Then, he will let you graduate from the academy. See you.";
+			mes "[路西伍司·凯莎斯]";
+			mes "把这篇杰作拿去给校长看。";
+			mes "然后他就会让你从学院毕业。再见。";
 			close;
 		}
 		else {
-			mes "What, are you sure that you're ready? No, I don't think so.";
-			mes "Oh well... listen carefully this time.";
+			mes "什么，你确定自己准备好了？不，我看未必。";
+			mes "算了……这次给我听仔细了。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "[路西伍司·凯莎斯]";
+			mes "1 个<ITEM>羽毛<INFO>916</INFO></ITEM>，用作笔，";
+			mes "1 张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用作纸张，";
+			mes "1 个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用于装订成书，";
+			mes "1 份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用作墨水，";
+			mes "1 个<ITEM>空瓶<INFO>713</INFO></ITEM>，用于盛装墨汁。";
 			next;
-			mes "[Lucius Celsus]";
-			mes "You have been doing fine, I guess you can do this without a problem.";
-			mes "Go get them. Hurry up.";
+			mes "[路西伍司·凯莎斯]";
+			mes "你一直表现得不错，我想这事你应该没问题。";
+			mes "去把它们弄来吧。快点。";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here, Go show your thesis to the dean!";
-		mes "Don't wasn't any more time here.";
+		mes "你还在这里做什么，快把论文拿去给校长看！";
+		mes "别再在这里浪费时间了。";
 		next;
-		mes "[Lucius Celsus]";
-		mes "It seems you have too much time on your hands. Okay, I will assign you some tasks.";
-		mes "Hahaha, did you say no? Alright then, fine. Scram.";
+		mes "[路西伍司·凯莎斯]";
+		mes "看来你闲得很。好吧，我就派些差事给你。";
+		mes "哈哈哈，你说不要？那好吧，随你。滚吧。";
 		close;
 	}
 	else {
-		mes "Wah~! My brain is gonna blow up soon! Why must I have to prepare all of these things?!";
-		mes "Who are you?! Don't disturb me, I'm busy!!";
+		mes "哇～！我的脑袋快要炸开了！为什么这些东西都得由我来准备啊？！";
+		mes "你是谁？！别打扰我，我正忙着呢！！";
 		next;
-		mes "[Lucius Celsus]";
-		mes "If you just want to watch monsters here, fine with me...";
-		mes "Just don't ask me any questions.";
+		mes "[路西伍司·凯莎斯]";
+		mes "如果你只是想在这里看看魔物，那随你便……";
+		mes "只是别来问我任何问题。";
 		close;
 	}
 }
 
-yuno_in03,244,31,3	script	Physics Professor#sa	120,{
-	mes "[Aebecee George]";
+yuno_in03,244,31,3	script	物理教授#sa	120,{
+	mes "[艾贝西·乔治]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Tee hee, hello there! What brings you here again, sweetie?";
-			mes "Oh, I see... you're just excited because you finally became a Sage? Tee hee~";
+			mes "嘻嘻，你好呀！小甜心，你又来这儿做什么呢？";
+			mes "哦，我明白了……你只是终于成为贤者，所以兴奋得不得了吧？嘻嘻～";
 			next;
-			mes "[Aebecee George]";
-			mes "Oh well, although you have become a Sage, you're just doing the same thing, tee hee...we're mages down to the core!";
-			mes "We're way better than any other class because we're pretty good with our heads, you know?";
+			mes "[艾贝西·乔治]";
+			mes "不过呀，就算成了贤者，你做的事也还是一样，嘻嘻……我们骨子里都是魔法师！";
+			mes "我们比其他任何职业都强得多，因为我们脑袋好使，你懂吧？";
 			next;
-			mes "[Aebecee George]";
-			mes "Okay, is there anything you want to talk about?";
-			mes "Oh dearie, don't be nervous...where's your sense of adventure?";
+			mes "[艾贝西·乔治]";
+			mes "好啦，你有什么想聊的吗？";
+			mes "哎呀，小宝贝，别紧张……你的冒险精神跑哪儿去了？";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Well, aren't you the cutest little Novice~";
+			mes "哎呀，你真是最可爱的初心者呢～";
 			next;
-			mes "[Aebecee George]";
-			mes "What are you doing here, sweetcakes? Do you just come over to see what's in here?";
-			mes "Do you want some candy? Candy, my precious? Tee hee.";
+			mes "[艾贝西·乔治]";
+			mes "小甜饼，你在这里做什么呀？只是过来看看这里面有什么吗？";
+			mes "想吃糖果吗？糖果哦，我的宝贝？嘻嘻。";
 			next;
-			mes "[Aebecee George]";
-			mes "Oh gosh...Sorry, I thought I had some...";
-			mes "But I've got other treats, you catch my drift?";
+			mes "[艾贝西·乔治]";
+			mes "哎呀……抱歉，我以为我带着一些的……";
+			mes "不过我还有别的甜头给你，你懂我的意思吧？";
 		}
 		else {
-			mes "Hey there, tee hee, how's it going sailor?";
+			mes "嗨，嘻嘻，水手小哥，最近如何呀？";
 			next;
-			mes "[Aebecee George]";
-			mes "Did you come here to look around? Huh...?";
-			mes "Well, if you're not here for business, you must be here...";
+			mes "[艾贝西·乔治]";
+			mes "你是来这里参观的吗？嗯……？";
+			mes "那么，如果你不是来办事的，那你一定是来……";
 			next;
-			mes "[Aebecee George]";
-			mes "...for PLEASURE.";
-			mes "Hey wait! Come back~!";
+			mes "[艾贝西·乔治]";
+			mes "……为了找乐子。";
+			mes "哎，等等！回来呀～！";
 		}
 		close;
 	}
 	if (SAGE_Q == 13) {
 		if (SAGE_Q2 == 0) {
-			mes "Hello~? Nice to meet you, tee hee.";
-			mes "Did you come to see me? Oh, you're a student!";
+			mes "你好～？很高兴见到你，嘻嘻。";
+			mes "你是来见我的吗？哦，你是学生呀！";
 			next;
-			mes "[Aebecee George]";
-			mes "Tee hee, I am the Professor in charge of you, Abecee George.";
-			mes "So...aren't you happy to be with me, dearie? Aren't you gay? Tee hee~";
+			mes "[艾贝西·乔治]";
+			mes "嘻嘻，我就是负责指导你的教授，艾贝西·乔治。";
+			mes "那么……跟我在一起你不开心吗，小宝贝？是不是很愉快？嘻嘻～";
 			next;
-			mes "[Aebecee George]";
-			mes "However, before we get start class, I need you to do me...a favor.";
-			mes "Don't be scared, its just an eensy weensy favor. Tee hee~";
+			mes "[艾贝西·乔治]";
+			mes "不过，在开始上课之前，我需要你帮我……一个忙。";
+			mes "别害怕，只是一个小小的忙而已。嘻嘻～";
 			next;
-			mes "[Aebecee George]";
-			mes "Please bring me ^3355FF30 Stone^000000, that's all.";
-			mes "It's not so hard, isn't it?";
+			mes "[艾贝西·乔治]";
+			mes "请带30个<ITEM>石头<INFO>7049</INFO></ITEM>给我，就这样。";
+			mes "这不难吧？";
 			next;
 			set SAGE_Q2,1;
 			changequest 2049,2060;
-			mes "[Aebecee George]";
-			mes "Why don't you ask a thief pal for help?";
-			mes "We'll start the class when you bring me those stones~ Tee hee~";
+			mes "[艾贝西·乔治]";
+			mes "为什么不找盗贼朋友帮帮忙呢？";
+			mes "等你把那些石头带来，我们就开始上课～嘻嘻～";
 			close;
 		}
 		else if (SAGE_Q2 == 1) {
 			if (countitem(7049) > 29) {
-				mes "Oh~ how sweet! You brought them all~ thank you~";
-				mes "Oh, can you wait a little bit? I need to do something before we start. Tee hee~";
+				mes "哦～真乖！你把它们全带来了～谢谢～";
+				mes "哦，你能等一下吗？开始之前我得先做点事。嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "Hocus-focus!!";
+				mes "[艾贝西·乔治]";
+				mes "呼库斯·波库斯！！";
 				next;
-				mes "[Aebecee George]";
-				mes "Hocus~focus!!";
+				mes "[艾贝西·乔治]";
+				mes "呼库斯～波库斯！！";
 				next;
-				mes "[Aebecee George]";
-				mes "Ho~cus~fo~cus!!";
+				mes "[艾贝西·乔治]";
+				mes "呼～库～斯～波库斯！！";
 				next;
 				delitem 7049,30; //Stone
-				mes "[Aebecee George]";
-				mes "Tee hee, you naughty stone~";
-				mes "Only 3 of them worked for me. Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "嘻嘻，你这调皮的石头～";
+				mes "只有3个对我有用。嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "Here's my other favor to ask of you. Oh, are those tears of...joy?";
-				mes "Oh, I'm sooo excited too! Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "我还有另一个忙要请你帮。哦，那是……喜悦的眼泪吗？";
+				mes "哦，我也好～兴奋！嘻嘻～";
 				next;
 				getitem 991,1; //Crystal_Blue
 				getitem 993,1; //Yellow_Live
 				getitem 992,1; //Wind_Of_Verdure
-				mes "[Aebecee George]";
-				mes "I will give you these elemental ores...but...they are not for free.";
-				mes "Whoa there cowboy! Don't pull out so soon~ Listen, tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "我会把这些属性矿石给你……不过……可不是白给的。";
+				mes "慢着，牛仔！别这么快就抽身嘛～听我说，嘻嘻～";
 				set SAGE_Q2,2;
 				changequest 2060,2061;
 				next;
-				mes "[Aebecee George]";
-				mes "Please make arrows using these items and bring them to me, pretty please~";
-				mes "50 ^3355FFCrystal Arrow^000000,";
-				mes "50 ^3355FFStone Arrow^000000,";
-				mes "50 ^3355FFWind Arrow^000000.";
+				mes "[艾贝西·乔治]";
+				mes "请用这些材料制作箭矢，然后带来给我，求求你啦～";
+				mes "50支<ITEM>水灵箭矢<INFO>1754</INFO></ITEM>，";
+				mes "50支<ITEM>地灵箭矢<INFO>1756</INFO></ITEM>，";
+				mes "50支<ITEM>风灵箭矢<INFO>1755</INFO></ITEM>。";
 				next;
-				mes "[Aebecee George]";
-				mes "Ask any of your Archer friends if you know any.";
-				mes "I am looking forward to seeing you again, tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "如果你认识弓箭手朋友，就去问问他们吧。";
+				mes "我很期待再见到你，嘻嘻～";
 				close;
 			}
 			else {
-				mes "You don't have all the items? And here I was, getting all hot and bothered.";
-				mes "Go on, sweetheart, and hurry baaack~";
+				mes "你还没集齐所有物品？亏我还兴奋了一场。";
+				mes "去吧，小甜心，快点回来～";
 				next;
-				mes "[Aebecee George]";
-				mes "I asked you to bring ^3355FF30 Stone^000000.";
-				mes "There are many out there, so you won't have too hard a time getting them~ tee hee.";
+				mes "[艾贝西·乔治]";
+				mes "我要你带来的是30个<ITEM>石头<INFO>7049</INFO></ITEM>。";
+				mes "外面多得是，所以你弄到它们不会太费劲～嘻嘻。";
 				close;
 			}
 		}
 		else if (SAGE_Q2 == 2) {
 			if (countitem(1754) > 49 && countitem(1756) > 49 && countitem(1755) > 49) {
-				mes "Oh~ how sweet! You brought them all~ Oh thank you~";
-				mes "Well now, let's get down to business. Tee hee~";
+				mes "哦～真乖！你全带来了～哦，谢谢你～";
+				mes "那么，我们开始正事吧。嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "I'll say something, and you just write everything down.";
-				mes "Don't forget to underline the important sentences~";
+				mes "[艾贝西·乔治]";
+				mes "我来说，你只管把全部内容记下来。";
+				mes "别忘了给重要的句子画下划线～";
 				next;
-				mes "[Aebecee George]";
-				mes "Water property magic is sooo strong against the fire property.";
-				mes "Just remember those burly, sexay fire fighters, shall we say, putting out that fire with water. Ooh, wet!";
+				mes "[艾贝西·乔治]";
+				mes "水属性魔法对火属性可是非常～有效的。";
+				mes "只要想想那些魁梧又性感的消防员，怎么说呢，用水扑灭那团火。哦，湿透了！";
 				next;
-				mes "[Aebecee George]";
-				mes "Wind property magic totally dominates the water property! Oh, yes~";
-				mes "Think of a hot flash, and by that I mean ligntening, striking a lake. Oh, I'm bad!";
+				mes "[艾贝西·乔治]";
+				mes "风属性魔法完全压制水属性！哦，没错～";
+				mes "想象一道热闪，我是说，一道闪电击中湖面。哦，我真坏！";
 				next;
-				mes "[Aebecee George]";
-				mes "In terms of strength, magic with earth property goes on top of wind property magic! Ho~~";
-				mes "Just think of how the wind passionately beats against the cliffside near the Lookout Point or Lover's Lane. Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "论威力，地属性魔法凌驾于风属性魔法之上！嚯～～";
+				mes "只要想想风如何热烈地拍打着瞭望台或情侣小径旁的崖壁。嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "Magic with fire property is strong against earth property! Tee hee~";
-				mes "Just think of burning wood, sprung from the earth, in a cozy fireplace. On the bearskin, in the dark~";
+				mes "[艾贝西·乔治]";
+				mes "火属性魔法对地属性很有效！嘻嘻～";
+				mes "只要想想从土里长出的木头，在温暖的壁炉里燃烧。在熊皮上，在黑暗中～";
 				next;
-				mes "[Aebecee George]";
-				mes "...Oh my gosh! Time flies sooo fast!";
-				mes "Let's call it a day, dear, tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "……天哪！时间过得真快！";
+				mes "今天就到这里吧，亲爱的，嘻嘻～";
 				next;
 				delitem 1754,50; //Crystal_Arrow
 				delitem 1756,50; //Stone_Arrow
 				delitem 1755,50; //Arrow_Of_Wind
-				mes "[Aebecee George]";
-				mes "When you come to the next class, bring ^3355FF1 Holy Water^000000~";
-				mes "I hope you have at least one Priest friend. Oh, you don't? Well, it couldn't hurt to get friendly with one.";
+				mes "[艾贝西·乔治]";
+				mes "下次来上课时，带1瓶<ITEM>圣水<INFO>523</INFO></ITEM>来～";
+				mes "我希望你至少有一个牧师朋友。哦，没有吗？那么，跟牧师交个朋友也没坏处。";
 				set SAGE_Q2,3;
 				changequest 2061,2062;
 				close;
 			}
 			else {
-				mes "What are you doing here, precious...are you trying to fool me? Tee hee~";
-				mes "I hope you didn't sell the elemental ores I gave you? Naughty naughty~ Don't you know diamonds are a girl's best friend? Tee hee~";
+				mes "你来这里做什么，小宝贝……想耍我吗？嘻嘻～";
+				mes "我希望你没把我给你的属性矿石卖掉吧？真不乖～你不知道钻石是女孩最好的朋友吗？嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "50 ^3355FFCrystal Arrow^000000,";
-				mes "50 ^3355FFStone Arrow^000000,";
-				mes "50 ^3355FFWind Arrow^000000.";
-				mes "Ask your Archer friend if you have one~ tee hee.";
+				mes "[艾贝西·乔治]";
+				mes "50支<ITEM>水灵箭矢<INFO>1754</INFO></ITEM>，";
+				mes "50支<ITEM>地灵箭矢<INFO>1756</INFO></ITEM>，";
+				mes "50支<ITEM>风灵箭矢<INFO>1755</INFO></ITEM>。";
+				mes "如果你有弓箭手朋友，就去问问吧～嘻嘻。";
 				close;
 			}
 		}
 		else if (SAGE_Q2 == 3) {
 			if (countitem(523) > 0) {
-				mes "Oh~ how sweet! You brought some Holy Water~ thanks honey~";
-				mes "Oh righty, we should start class. Tee hee~";
+				mes "哦～真乖！你带来了圣水～谢谢你，亲爱的～";
+				mes "好了，我们该开始上课了。嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "Just Like last time, I will speak and you just write down everything I say.";
-				mes "Even if you don't understand, just pretend and go with the flow, alright? Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "和上次一样，我来说，你把我说的全部记下来。";
+				mes "就算听不懂，也装装样子顺着来，好吗？嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "Water Magic is weak against wind property! Yes, that's right~";
-				mes "Just remember why you don't keep the electric fan around when you're taking a hot bubble bath. Ooh! So electric!";
+				mes "[艾贝西·乔治]";
+				mes "水属性魔法怕风属性！对，就是这样～";
+				mes "只要想想，为什么泡热水泡泡浴时不能把电风扇放在旁边。哦！电得好麻！";
 				next;
-				mes "[Aebecee George]";
-				mes "Magic with the wind property is weak against earth property!";
-				mes "Think of how the wind can't, shall we say, penetrate a mud facial mask~";
+				mes "[艾贝西·乔治]";
+				mes "风属性魔法怕地属性！";
+				mes "想想风是怎么……怎么说呢，穿不透泥面膜的～";
 				next;
-				mes "[Aebecee George]";
-				mes "Magic with earth property is weak against fire property! Tee hee~";
-				mes "Just think of burning wood, sprung from the earth, in a cozy fireplace. On the be--oh? I said that already? Oh poopy.";
+				mes "[艾贝西·乔治]";
+				mes "地属性魔法怕火属性！嘻嘻～";
+				mes "只要想想从土里长出的木头，在温暖的壁炉里燃烧。在熊——哦？我说过了？哦，真讨厌。";
 				next;
-				mes "[Aebecee George]";
-				mes "Magic with fire property is weak against water property! Yes~";
-				mes "When things get flaming hot, it's best to splash things in cold water. Don't you agree~?";
+				mes "[艾贝西·乔治]";
+				mes "火属性魔法怕水属性！没错～";
+				mes "事情变得火热时，最好浇上冷水。你不觉得吗～？";
 				next;
-				mes "[Aebecee George]";
-				mes "Oh, it's the end of the class~ tee hee.";
-				mes "So? Do you think you've learned a lot? You can thank me, honey!";
+				mes "[艾贝西·乔治]";
+				mes "哦，课到这里就结束了～嘻嘻。";
+				mes "怎么样？觉得自己学了很多吧？你可以好好感谢我，亲爱的！";
 				next;
 				delitem 523,1; //Holy_Water
-				mes "[Aebecee George]";
-				mes "Well, that's it. You can write your thesis with what I've taught you!";
-				mes "Tee hee~ yes! Yes! I am the best teacher in the world! Oh, I am on fire! Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "好了，就是这样。你可以用我教你的东西写论文了！";
+				mes "嘻嘻～对！对！我是世界上最棒的老师！哦，我火力全开！嘻嘻～";
 				set SAGE_Q2,0;
 				set SAGE_Q,14;
 				changequest 2062,2051;
 				next;
-				mes "[Aebecee George]";
-				mes "Okay, please gather these items so you can write the thesis, dear~ Tee hee~";
-				mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-				mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-				mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-				mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-				mes "^3355FF1 Empty Bottle^000000 to keep that Squid Ink from splashing.";
+				mes "[艾贝西·乔治]";
+				mes "好，请把这些物品收集齐，这样你才能写论文，亲爱的～嘻嘻～";
+				mes "1根<ITEM>羽毛<INFO>916</INFO></ITEM>，用来当笔，";
+				mes "1张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用来当纸，";
+				mes "1个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用来装订成书，";
+				mes "1份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用来当墨水，";
+				mes "1个<ITEM>空瓶<INFO>713</INFO></ITEM>，免得墨汁溅出来。";
 				next;
-				mes "[Aebecee George]";
-				mes "So get on out there cowboy and hurry back~ Tee hee~";
+				mes "[艾贝西·乔治]";
+				mes "那就出发吧，牛仔，快点回来～嘻嘻～";
 				close;
 			}
 			else {
-				mes "What are you doing here, precious...are you playing games? Tee hee.";
-				mes "Oh, poor dear. Did you already forget what I told you? Do you want me to remind you? Tee hee~";
+				mes "你来这里做什么，小宝贝……在玩游戏吗？嘻嘻。";
+				mes "哦，可怜的孩子。你已经把我说的忘了吗？要我提醒你一下吗？嘻嘻～";
 				next;
-				mes "[Aebecee George]";
-				mes "^3355FF1 Holy Water^000000,";
-				mes "It couldn't hurt to get friendly with an Aco or Priest...tee hee.";
+				mes "[艾贝西·乔治]";
+				mes "1 瓶<ITEM>圣水<INFO>523</INFO></ITEM>，";
+				mes "跟服事或牧师交个朋友也没坏处……嘻嘻。";
 				close;
 			}
 		}
 		else {
-			mes "So...do you have the time? I'm kidding, girlfriend!";
+			mes "那么……你有时间吗？开玩笑的，小妹妹！";
 			close;
 		}
 	}
@@ -2363,8 +2363,8 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Okay~ so its now or never~ tee hee~";
-			mes "I taught you everything I know. Don't be nervous, you'll be okay~";
+			mes "好～机会就这一次～嘻嘻～";
+			mes "我把我会的全教给你了。别紧张，你不会有问题的～";
 			next;
 			mes "..........";
 			next;
@@ -2372,118 +2372,118 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			next;
 			mes ".................................";
 			next;
-			mes ".....Magic spells are varied into 4 elements such as";
-			switch(select("Water, Earth, Fire and Wind.:Earth, Water, Fire and Wind.:Water, Wind, Earth and Fire.")) {
+			mes "……魔法分为四种属性，例如";
+			switch(select("水、地、火、风。:地、水、火、风。:水、风、地、火。")) {
 			case 1:
-				mes "Water, Earth, Fire and Wind.";
+				mes "水、地、火、风。";
 				break;
 			case 2:
-				mes "Earth, Water, Fire and Wind.";
+				mes "地、水、火、风。";
 				break;
 			case 3:
-				mes "Water, Wind, Earth and Fire.";
+				mes "水、风、地、火。";
 				break;
 			}
-			mes "Each property has an opposing property,";
-			switch(select("Magic with wind property is strong against water:Magic with water property is strong against fire:Magic with fire property is strong against earth")) {
+			mes "每种属性都有与之相克的属性，";
+			switch(select("风属性魔法对水属性有效:水属性魔法对火属性有效:火属性魔法对地属性有效")) {
 			case 1:
-				mes "Magic with wind property is strong against water";
+				mes "风属性魔法对水属性有效";
 				break;
 			case 2:
-				mes "Magic with water property is strong against fire";
+				mes "水属性魔法对火属性有效";
 				break;
 			case 3:
-				mes "Magic with fire property is strong against earth";
+				mes "火属性魔法对地属性有效";
 				break;
 			}
-			mes "Magic with earth property is strong against wind.";
-			switch(select("However, that does not work on the opposite case :This theory works the same for earth property weapons:Elemental properties are varied by monster types")) {
+			mes "地属性魔法对风属性有效。";
+			switch(select("不过，反过来就不成立:这个理论对地属性武器同样适用:属性会因魔物种类而异")) {
 			case 1:
-				mes "However, that does not work on the opposite case ";
+				mes "不过，反过来就不成立";
 				break;
 			case 2:
-				mes "This theory works the same for earth property weapons";
+				mes "这个理论对地属性武器同样适用";
 				break;
 			case 3:
-				mes "Elemental properties are varied by monster types";
+				mes "属性会因魔物种类而异";
 				break;
 			}
-			switch(select("You must be aware of the limit of your ability.:You must apply different types of property by the situation or place.:Red Potion is rumored to taste like strawberries.")) {
+			switch(select("你必须清楚自己能力的极限。:你必须根据情况和地点运用不同的属性。:据说红色药水尝起来像草莓。")) {
 			case 1:
-				mes "You must be aware of the limit of your ability.";
+				mes "你必须清楚自己能力的极限。";
 				break;
 			case 2:
-				mes "You must apply different types of property by the situation or place.";
+				mes "你必须根据情况和地点运用不同的属性。";
 				break;
 			case 3:
-				mes "Red Potion is rumored to taste like strawberries.";
+				mes "据说红色药水尝起来像草莓。";
 				break;
 			}
 			next;
-			switch(select("The most adorable NPC is YuPi in Prontera:Red Potion is rumored to be made out of Porings:You never know the limits of magic")) {
+			switch(select("普隆德拉最可爱的NPC是尤皮:据说红色药水是用波利做的:魔法的极限无人知晓")) {
 			case 1:
-				mes "The most adorable NPC is YuPi in Prontera";
+				mes "普隆德拉最可爱的NPC是尤皮";
 				break;
 			case 2:
-				mes "Red Potion is rumored to be made out of Porings";
+				mes "据说红色药水是用波利做的";
 				break;
 			case 3:
-				mes "You never know the limits of magic";
+				mes "魔法的极限无人知晓";
 				break;
 			}
-			switch(select("Merchant Lady in Morocc is also as cute as YuPi.:Nobody knows why Red Potion tastes like strawberries.:It is not suggested to be too addicted to magic spells.")) {
+			switch(select("梦罗克的商人小姐也和尤皮一样可爱。:没人知道红色药水为什么尝起来像草莓。:不建议过度沉迷于魔法。")) {
 			case 1:
-				mes "Merchant Lady in Morocc is also as cute as YuPi.";
+				mes "梦罗克的商人小姐也和尤皮一样可爱。";
 				break;
 			case 2:
-				mes "Nobody knows why Red Potion tastes like strawberries.";
+				mes "没人知道红色药水为什么尝起来像草莓。";
 				break;
 			case 3:
-				mes "It is not suggested to be too addicted to magic spells.";
+				mes "不建议过度沉迷于魔法。";
 				break;
 			}
-			switch(select("If I had a Bunny Band,:If so, what about the taste of White Potion?:Only pertinent uses of magic, as well as rest")) {
+			switch(select("如果我有兔耳发圈，:那么，白色药水是什么味道呢？:恰当地使用魔法，也要好好休息")) {
 			case 1:
-				mes "If I had a Bunny Band,";
+				mes "如果我有兔耳发圈，";
 				break;
 			case 2:
-				mes "If so, what about the taste of White Potion?";
+				mes "那么，白色药水是什么味道呢？";
 				break;
 			case 3:
-				mes "Only pertinent uses of magic, as well as rest";
+				mes "恰当地使用魔法，也要好好休息";
 				break;
 			}
-			switch(select("I would want to give it to her as a present.:I can't even imagine the taste.:will guarantee you a safe battle.")) {
+			switch(select("我想把它当作礼物送给她。:我连那味道都想象不出来。:能保证你战斗安全。")) {
 			case 1:
-				mes "I would want to give it to her as a present.";
+				mes "我想把它当作礼物送给她。";
 				break;
 			case 2:
-				mes "I can't even imagine the taste.";
+				mes "我连那味道都想象不出来。";
 				break;
 			case 3:
-				mes "will guarantee you a safe battle.";
+				mes "能保证你战斗安全。";
 				break;
 			}
-			switch(select("Although the Bunny Band best fits the Acolyte class:I love this thrilling feeling:Forming a party with people of different classes")) {
+			switch(select("虽然兔耳发圈最适合服事职业:我喜欢这种刺激的感觉:和不同职业的人组队")) {
 			case 1:
-				mes "Although the Bunny Band best fits the Acolyte class";
+				mes "虽然兔耳发圈最适合服事职业";
 				break;
 			case 2:
-				mes "I love this thrilling feeling";
+				mes "我喜欢这种刺激的感觉";
 				break;
 			case 3:
-				mes "Forming a party with people of different classes";
+				mes "和不同职业的人组队";
 				break;
 			}
-			switch(select("I still wonder if the Bunny Band would be perfect for GOD-POING.:I won't be able to drink it even if my HP is less than 1.:is considered the best way to ready for battle.")) {
+			switch(select("我还是想知道兔耳发圈是不是最适合GOD-POING。:就算我的HP少于1，我也喝不下去。:被认为是备战的最佳方式。")) {
 			case 1:
-				mes "I still wonder if the Bunny Band would be perfect for GOD-POING.";
+				mes "我还是想知道兔耳发圈是不是最适合GOD-POING。";
 				break;
 			case 2:
-				mes "I won't be able to drink it even if my HP is less than 1.";
+				mes "就算我的HP少于1，我也喝不下去。";
 				break;
 			case 3:
-				mes "is considered the best way to ready for battle.";
+				mes "被认为是备战的最佳方式。";
 				break;
 			}
 			next;
@@ -2495,77 +2495,77 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			next;
 			set SAGE_Q,15;
 			changequest 2051,2052;
-			mes "[Aebecee George]";
-			mes "Tee hee, so... are you done with your thesis? What do you think of your work? I think you did fine~";
-			mes "Don't forget, this is the first and the last time you'll write a thesis, okay? Tee hee~";
+			mes "[艾贝西·乔治]";
+			mes "嘻嘻，那么……你的论文写完了吗？你觉得自己的作品怎么样？我觉得你做得不错～";
+			mes "别忘了，这是你第一次也是最后一次写论文，好吗？嘻嘻～";
 			getitem 1550,1; //Book
 			next;
-			mes "[Aebecee George]";
-			mes "Okay, now you can show the dean your thesis~";
-			mes "You're almost there~ tee hee.";
+			mes "[艾贝西·乔治]";
+			mes "好，现在你可以把论文拿去给院长看了～";
+			mes "你就快成功了～嘻嘻。";
 			close;
 		}
 		else {
-			mes "What are you still doing here, sweet cheeks? Tee hee~";
-			mes "Oh, poor dear. Did you already forget what I told you? Do you want me to remind you? Not a problem, tee hee.";
+			mes "你还在这里做什么，小甜心？嘻嘻～";
+			mes "哦，可怜的孩子。你已经把我说的忘了吗？要我提醒你一下吗？没问题，嘻嘻。";
 			next;
-			mes "[Aebecee George]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "[艾贝西·乔治]";
+			mes "1根<ITEM>羽毛<INFO>916</INFO></ITEM>，用来当笔，";
+			mes "1张<ITEM>动物外皮<INFO>919</INFO></ITEM>，用来当纸，";
+			mes "1个<ITEM>玛哪树枝<INFO>1019</INFO></ITEM>，用来装订成书，";
+			mes "1份<ITEM>墨汁<INFO>1024</INFO></ITEM>，用来当墨水，";
+			mes "1 个<ITEM>空瓶<INFO>713</INFO></ITEM>，用来装墨汁。";
 			next;
-			mes "[Aebecee George]";
-			mes "You are supposed to prepare all of those items, aren't you?";
-			mes "Hurry baaack~! Tee hee~";
+			mes "[艾贝西·乔治]";
+			mes "这些物品你都得准备好，不是吗？";
+			mes "快点回～来～！嘻嘻～";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here, dearie? Don't you want to meet the dean and show him your stuff?";
-		mes "Take it from me, boys like him won't wait for you forever, tee hee~";
+		mes "你在这里做什么，亲爱的？你不想去见院长，给他看看你的成果吗？";
+		mes "听我一句，像他那样的男人可不会永远等你，嘻嘻～";
 		next;
-		mes "[Aebecee George]";
-		mes "I know, I know...you wanna play with little ol' me. But you should become a Sage first.";
-		mes "Please hurry up, tee hee.";
+		mes "[艾贝西·乔治]";
+		mes "我知道，我知道……你想和我这个小女子玩玩。不过你得先成为贤者。";
+		mes "请快点吧，嘻嘻。";
 		close;
 	}
 	else {
-		mes "Well well...what do we have here?";
+		mes "哎呀呀……看看这是谁？";
 		next;
-		mes "[Aebecee George]";
-		mes "You're not a Sage. Pity, sweet thang like yourself...";
-		mes "But seeing as you're not here for business, you must be here for...";
+		mes "[艾贝西·乔治]";
+		mes "你还不是贤者。真可惜，像你这样的小甜心……";
+		mes "既然你不是来办事的，那你一定是来……";
 		next;
-		mes "[Aebecee George]";
-		mes "...PLEASURE. Wait, where are you going, hon?";
+		mes "[艾贝西·乔治]";
+		mes "……为了找乐子。等等，亲爱的，你要去哪儿？";
 		close;
 	}
 }
 
-job_sage,50,165,4	script	Test Helper#talk	700,{
-	mes "[Test Helper]";
-	mes "Welcome to the Sage practical examination hall.";
-	mes "If you wish to take the test right now, please enter the waiting room.";
+job_sage,50,165,4	script	考试助手#talk	700,{
+	mes "[考试助手]";
+	mes "欢迎来到贤者实技考试会场。";
+	mes "如果你想立刻参加考试，请进入等候室。";
 	next;
-	mes "[Test Helper]";
-	mes "If someone is currently taking the test, please wait until that person finishes.";
-	mes "The progression of the test is announced on the entire map. An announcement will be made when the next person is ready to leave the waiting room.";
+	mes "[考试助手]";
+	mes "如果有人正在考试，请等那个人结束后再进入。";
+	mes "考试进程会在地图全域公告。下一位准备离开等候室时也会发出公告。";
 	next;
-	mes "[Test Helper]";
-	mes "The Test takes 5 ~ 10 minutes per each person.";
-	mes "If you wish to leave the arena, please log out from the game.";
+	mes "[考试助手]";
+	mes "考试每人约需5～10分钟。";
+	mes "如果你想离开考场，请登出游戏。";
 	close;
 }
 
-job_sage,50,165,4	script	Waiting Room#sg	700,{
+job_sage,50,165,4	script	等候室#sg	700,{
 	end;
 
 OnInit:
-	//disablenpc  "Waiting Room#sg";
-	hideonnpc "Waiting Room#sg";
-	waitingroom "Waiting Room",20,"Waiting Room#sg::OnStartArena",1;
+	//disablenpc  "等候室#sg";
+	hideonnpc "等候室#sg";
+	waitingroom "考试等候室",20,"等候室#sg::OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
@@ -2588,22 +2588,22 @@ OnInit:
 OnEnable:
 	enablenpc "Arena#1";
 	set .MyMobs,16;
-	monster "job_sage",111,102,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",120,102,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",111,93,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",120,93,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",107,98,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",124,98,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",115,106,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",115,90,"Grade F",1183,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",103,110,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",128,110,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",103,85,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",128,85,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",107,106,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",124,106,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",107,89,"Grade D",1184,1,"Arena#1::OnMyMobDead";
-	monster "job_sage",124,89,"Grade D",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",111,102,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",120,102,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",111,93,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",120,93,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",107,98,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",124,98,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",115,106,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",115,90,"F级",1183,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",103,110,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",128,110,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",103,85,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",128,85,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",107,106,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",124,106,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",107,89,"D级",1184,1,"Arena#1::OnMyMobDead";
+	monster "job_sage",124,89,"D级",1184,1,"Arena#1::OnMyMobDead";
 	initnpctimer;
 	end;
 
@@ -2614,50 +2614,50 @@ OnReset:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage"," " + strcharinfo(0) + ", successfully defeat all the monsters.",bc_map;
+		mapannounce "job_sage"," " + strcharinfo(0) + "，成功击败了所有魔物。",bc_map;
 		donpcevent "Arena#2::OnEnable";
 		stopnpctimer;
 	}
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","The practical examination has started.",bc_map;
+	mapannounce "job_sage","实技考试开始了。",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","1st test - time limit 3 minutes.",bc_map;
+	mapannounce "job_sage","第一场考试——限时3分钟。",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_sage","Please defeat all the monsters within the time limit.",bc_map;
+	mapannounce "job_sage","请在限时内击败所有魔物。",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_sage","2 minutes 30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余2分30秒。",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_sage","2 minutes remaining.",bc_map;
+	mapannounce "job_sage","剩余2分钟。",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_sage","1 minute 30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余1分30秒。",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_sage","1 min remaining.",bc_map;
+	mapannounce "job_sage","剩余1分钟。",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余30秒。",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余10秒。",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job_sage","时间到。",bc_map;
 	donpcevent "Arena#1::OnReset";
 	end;
 
@@ -2666,12 +2666,12 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_sage","Next candidate, enter.",bc_map;
+	mapannounce "job_sage","下一位考生，请进入。",bc_map;
 	end;
 
 OnTimer186000:
 	disablenpc "Arena#1";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "等候室#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2686,30 +2686,30 @@ OnEnable:
 	donpcevent "Arena#1::OnReset";
 	disablenpc "Arena#1";
 	set .MyMobs,24;
-	monster "job_sage",111,102,"Numerical Value",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,102,"Physics",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,102,"History",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Geography",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Astronomy",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Meteorology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Architecture",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Control",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Instrumentology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Statistics;",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Graphic Method",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,102,"Language",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Sitology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Dietetics",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",111,93,"Landscape Architecture",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,93,"Anthropology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,93,"Biology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",120,93,"Ethics",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",107,98,"Economy",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",107,98,"Politics",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",107,98,"Photography",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",124,98,"Dendrology",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",124,98,"Hygiene",1063,1,"Arena#2::OnMyMobDead";
-	monster "job_sage",124,98,"Sociology",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,102,"数值",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,102,"物理",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,102,"历史",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"地理",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"天文",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"气象",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"建筑",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"控制",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"乐器学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"统计学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"制图",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,102,"语言",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"饮食学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"营养学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",111,93,"景观建筑",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,93,"人类学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,93,"生物学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",120,93,"伦理学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",107,98,"经济学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",107,98,"政治学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",107,98,"摄影",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",124,98,"树木学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",124,98,"卫生学",1063,1,"Arena#2::OnMyMobDead";
+	monster "job_sage",124,98,"社会学",1063,1,"Arena#2::OnMyMobDead";
 	initnpctimer;
 	end;
 
@@ -2720,7 +2720,7 @@ OnReset:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage"," " + strcharinfo(0) + ", successfully defeat all the monsters.",bc_map;
+		mapannounce "job_sage"," " + strcharinfo(0) + "，成功击败了所有魔物。",bc_map;
 		donpcevent "Arena#Doorkeeper::OnEnable";
 		donpcevent "Arena#3::OnEnable";
 		stopnpctimer;
@@ -2728,39 +2728,39 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","Second test - time limit 3 minutes.",bc_map;
+	mapannounce "job_sage","第二场考试——限时3分钟。",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","Please defeat all the monsters within the time limit.",bc_map;
+	mapannounce "job_sage","请在限时内击败所有魔物。",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_sage","2 minutes 30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余2分30秒。",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_sage","2 minutes remaining.",bc_map;
+	mapannounce "job_sage","剩余2分钟。",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_sage","1 minute 30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余1分30秒。",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_sage","1 min remaining.",bc_map;
+	mapannounce "job_sage","剩余1分钟。",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余30秒。",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余10秒。",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job_sage","时间到。",bc_map;
 	donpcevent "Arena#2::OnReset";
 	end;
 
@@ -2769,12 +2769,12 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job_sage","下一位考生，请进入。",bc_map;
 	end;
 
 OnTimer186000:
 	disablenpc "Arena#2";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "等候室#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2789,7 +2789,7 @@ OnEnable:
 	donpcevent "Arena#2::OnReset";
 	disablenpc "Arena#2";
 	set .MyMobs,1;
-	monster "job_sage",116,97,"Academic Probation",1179,1,"Arena#Doorkeeper::OnMyMobDead";
+	monster "job_sage",116,97,"学业警告",1179,1,"Arena#Doorkeeper::OnMyMobDead";
 	initnpctimer;
 	end;
 
@@ -2805,7 +2805,7 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage","Congratulations, " + strcharinfo(0) + ". You passed the test.",bc_map;
+		mapannounce "job_sage","恭喜，" + strcharinfo(0) + ". You passed the test.",bc_map;
 		set SAGE_Q,8;
 		donpcevent "Test Helper#sg::OnEnable";
 		disablenpc "Arena#Doorkeeper";
@@ -2814,19 +2814,19 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","3rd test - Time limit 1 minute.",bc_map;
+	mapannounce "job_sage","第三场考试——限时1分钟。",bc_map;
 	end;
 
 OnTimer30000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余30秒。",bc_map;
 	end;
 
 OnTimer50000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job_sage","剩余10秒。",bc_map;
 	end;
 
 OnTimer60000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job_sage","时间到。",bc_map;
 	donpcevent "Arena#Doorkeeper::OnReset";
 	end;
 
@@ -2835,12 +2835,12 @@ OnTimer61000:
 	end;
 
 OnTimer62000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job_sage","下一位考生，请进入。",bc_map;
 	end;
 
 OnTimer63000:
 	disablenpc "Arena#Doorkeeper";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "等候室#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2851,10 +2851,10 @@ OnInit:
 	end;
 
 OnEnable:
-	monster "job_sage",107,106,"Absent 3 times",1185,1;
-	monster "job_sage",124,106,"Being Late 5 times",1185,1;
-	monster "job_sage",107,89,"Cheating 2 times",1185,1;
-	monster "job_sage",124,89,"Cheating 4 times",1185,1;
+	monster "job_sage",107,106,"缺席3次",1185,1;
+	monster "job_sage",124,106,"迟到5次",1185,1;
+	monster "job_sage",107,89,"作弊2次",1185,1;
+	monster "job_sage",124,89,"作弊4次",1185,1;
 	end;
 
 OnDisable:
@@ -2872,11 +2872,11 @@ OnEnable:
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","Please go back to where you came from and finish the rest of your job change quest.",bc_map;
+	mapannounce "job_sage","请回到原来的地方，完成转职任务的剩余部分。",bc_map;
 	end;
 
 OnTimer4000:
-	mapannounce "job_sage","This is the end of practical examination. Next candidate, please get ready.",bc_map;
+	mapannounce "job_sage","实技考试到此结束。下一位考生，请做好准备。",bc_map;
 	end;
 
 OnTimer5000:
@@ -2884,12 +2884,12 @@ OnTimer5000:
 	end;
 
 OnTimer7000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job_sage","下一位考生，请进入。",bc_map;
 	end;
 
 OnTimer9000:
 	disablenpc "Test Helper#sg";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "等候室#sg::OnEnable";
 	stopnpctimer;
 	end;
 }

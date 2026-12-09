@@ -8,42 +8,88 @@
 
 -	script	ZondaTeleportationServices	HIDDEN_NPC,{
 	cutin "zonda_do01", 2;
-	mes "[Zonda Employee]";
-	mes "Welcome.";
-	mes "Our team is always working to exceed your expectations regarding quality of service.";
-	mes "Please choose your destination.";
+	mes "[炫酷传送员]";
+	mes "欢迎光临。";
+	mes "我们始终努力提供超越期待的服务。";
+	mes "请选择目的地。";
 	next;
-	switch( select( "North Bifrost", "Eclage", "Splendide", "Midgard Expedition Camp", "Manuk", "Outskirts of Kamidal Mountain", "Cancel.") ) {
-	case 1:
-		callsub( S_Zone, "North Bifrost", 17000,850, 7213 ); // Teleport value not confirmed
-		warp "bif_fild02",160,230; // Unverified Coordinates
-		end;
-	case 2:
-		callsub( S_Zone, "Eclage", 17000,850, 11311 );
-		warp "eclage",111,39;
-		end;
-	case 3:
-		callsub( S_Zone, "Splendide", 17000,850, 10078 );
-		warp "splendide",171,115;
-		end;
-	case 4:
-		callsub( S_Zone, "Midgard Expedition Camp", 19000,950, 10078 );
-		warp "mid_camp",210,288;
-		end;
-	case 5:
-		callsub( S_Zone, "Manuk", 22000,1100, 10078 );
-		warp "manuk",263,177;
-		end;
-	case 6:
-		callsub( S_Zone, "Outskirts of Kamidal Mountain", 24000,1200, 7184 );
-		warp "dic_fild01",188,187;
-		end;
-	case 7:
-		mes "[Zonda Employee]";
-		mes "We are always striving to ensure the best services for our customers.";
-		mes "Thank you for using our services.";
+	.@page = select( "收费传送目的地", "章节/地区传送目的地", "取消" );
+	if (.@page == 3) {
+		mes "[炫酷传送员]";
+		mes "感谢使用我们的服务。";
 		close3;
 	}
+	if (.@page == 1) {
+		.@sel = select( "彩虹桥北部:埃克拉珠:辉煌领域:米德加尔特联合驻地:马努克:卡米达山麓:取消" );
+		if (.@sel == 7) {
+			mes "[炫酷传送员]";
+			mes "感谢使用我们的服务。";
+			close3;
+		}
+		switch(.@sel) {
+		case 1:
+			callsub( S_Zone, "彩虹桥北部", 17000,850, 7213 );
+			warp "bif_fild02",160,230;
+			end;
+		case 2:
+			callsub( S_Zone, "埃克拉珠", 17000,850, 11311 );
+			warp "eclage",111,39;
+			end;
+		case 3:
+			callsub( S_Zone, "辉煌领域", 17000,850, 10078 );
+			warp "splendide",171,115;
+			end;
+		case 4:
+			callsub( S_Zone, "米德加尔特联合驻地", 19000,950, 10078 );
+			warp "mid_camp",210,288;
+			end;
+		case 5:
+			callsub( S_Zone, "马努克", 22000,1100, 10078 );
+			warp "manuk",263,177;
+			end;
+		case 6:
+			callsub( S_Zone, "卡米达山麓", 24000,1200, 7184 );
+			warp "dic_fild01",188,187;
+			end;
+		}
+	}
+	setarray .@free_map$[0], "lighthalzen", "rebel_in", "pub_cat", "sp_cor", "ba_maison", "verus04";
+	setarray .@free_x[0], 169, 74, 93, 107, 75, 115;
+	setarray .@free_y[0], 103, 67, 105, 129, 146, 243;
+	setarray .@free_label$[0], "里希塔乐镇", "反叛者总部", "喵星人酒吧", "柯尔特别警戒区", "霸肋门德大宅", "贝鲁兹城 考古地";
+	setarray .@free_req$[0], "通关EP16.1解锁", "通关EP16.1解锁", "通关EP16.2解锁", "通关EP17.1解锁", "通关EP17.2解锁", "注册考古队或完成EP15主线";
+	.@ok[0] = (PRT_1QUE >= 25 || ep16_royal >= 17);
+	.@ok[1] = (PRT_1QUE >= 25 || ep16_royal >= 17);
+	.@ok[2] = (terra_gloria_main >= 25);
+	.@ok[3] = (ep_illusion >= 47);
+	.@ok[4] = (ep17_2_main >= 200);
+	.@ok[5] = (checkquest(7610) == 2 || ep15_1_atnad >= 5);
+	.@menu$ = "";
+	for (.@i = 0; .@i < 6; .@i++) {
+		if (.@ok[.@i])
+			.@menu$ += .@free_label$[.@i] + ":";
+		else
+			.@menu$ += "^808080" + .@free_label$[.@i] + " [" + .@free_req$[.@i] + "]^000000:";
+	}
+	.@menu$ += "取消";
+	.@sel = select(.@menu$);
+	if (.@sel == 7) {
+		mes "[炫酷传送员]";
+		mes "感谢使用我们的服务。";
+		close3;
+	}
+	.@idx = .@sel - 1;
+	if (!.@ok[.@idx]) {
+		mes "[炫酷传送员]";
+		mes "你尚未满足该目的地的进入条件。";
+		mes "需要：" + .@free_req$[.@idx] + "。";
+		close3;
+	}
+	mes "[炫酷传送员]";
+	mes "正在为你传送。";
+	close2;
+	warp .@free_map$[.@idx], .@free_x[.@idx], .@free_y[.@idx];
+	end;
 
 S_Zone:
 	.@zeny_req = getarg(1);
@@ -51,15 +97,15 @@ S_Zone:
 	.@quest_req = getarg(3);
 	
 	if (isbegin_quest(.@quest_req) == 0) {
-		mes "[Zonda Employee]";
+		mes "[炫酷传送员]";
 		//mes getarg(0);
-		mes "You must complete the access mission to teleport to " + getarg(0) + " before using our Teleportation services.";
+		mes "在使用传送服务前，必须先完成前往" + getarg(0) + "的通行任务。";
 		close3;
 	}
-	mes "[Zonda Employee]";
-	mes getarg(0) + " is available for ^ff0000" + .@zeny_req + " Zenys^000000 or ^ff0000" + .@item_req + " Malang Sp Can^000000.";
+	mes "[炫酷传送员]";
+	mes getarg(0) + "的传送费用为 ^ff0000" + .@zeny_req + " Zeny^000000，或 ^ff0000" + .@item_req + " 个绵绵岛特制罐头^000000。";
 	next;
-	switch( select( .@zeny_req + " Zeny", .@item_req + " Malang Sp Can", "Cancel" ) ) {
+	switch( select( "支付 " + .@zeny_req + " Zeny", "使用 " + .@item_req + " 个绵绵岛特制罐头", "取消" ) ) {
 	case 1:
 		if (Zeny < .@zeny_req)
 			break;
@@ -71,24 +117,24 @@ S_Zone:
 		delitem 12636,.@item_req; // Malang_Sp_Can
 		return;
 	case 3:
-		mes "[Zonda Employee]";
-		mes "Can you tell me about other areas of service?";
+		mes "[炫酷传送员]";
+		mes "请选择其他服务区域。";
 		close3;
 	}
-	mes "[Zonda Employee]";
-	mes "Sir! You do not have enough value that we are asking for.";
-	mes "Please check back again.";
+	mes "[炫酷传送员]";
+	mes "客人，您的费用不足。";
+	mes "请准备好后再来。";
 	close3;
 }
 
-alberta,35,239,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#alberta	4_M_DRZONDA01
-aldebaran,138,122,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#aldebaran	4_M_DRZONDA01
-einbroch,248,205,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#einbroch	4_M_DRZONDA01
-geffen,117,66,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#geffen	4_M_DRZONDA01
-lighthalzen,169,103,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#lighthalzen	4_M_DRZONDA01
-morocc,157,257,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#morocc	4_M_DRZONDA01
-payon,178,104,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#payon	4_M_DRZONDA01
-prontera,145,87,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#prontera	4_M_DRZONDA01
-rachel,118,139,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#rachel	4_M_DRZONDA01
-veins,198,133,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#veins	4_M_DRZONDA01
-yuno,145,184,3	duplicate(ZondaTeleportationServices)	Zonda Teleportation#yuno	4_M_DRZONDA01
+alberta,35,239,3	duplicate(ZondaTeleportationServices)	炫酷传送员#alberta	4_M_DRZONDA01
+aldebaran,138,122,3	duplicate(ZondaTeleportationServices)	炫酷传送员#aldebaran	4_M_DRZONDA01
+einbroch,248,205,3	duplicate(ZondaTeleportationServices)	炫酷传送员#einbroch	4_M_DRZONDA01
+geffen,117,66,3	duplicate(ZondaTeleportationServices)	炫酷传送员#geffen	4_M_DRZONDA01
+lighthalzen,169,103,3	duplicate(ZondaTeleportationServices)	炫酷传送员#lighthalzen	4_M_DRZONDA01
+morocc,157,257,3	duplicate(ZondaTeleportationServices)	炫酷传送员#morocc	4_M_DRZONDA01
+payon,178,104,3	duplicate(ZondaTeleportationServices)	炫酷传送员#payon	4_M_DRZONDA01
+prontera,145,87,3	duplicate(ZondaTeleportationServices)	炫酷传送员#prontera	4_M_DRZONDA01
+rachel,118,139,3	duplicate(ZondaTeleportationServices)	炫酷传送员#rachel	4_M_DRZONDA01
+veins,198,133,3	duplicate(ZondaTeleportationServices)	炫酷传送员#veins	4_M_DRZONDA01
+yuno,145,184,3	duplicate(ZondaTeleportationServices)	炫酷传送员#yuno	4_M_DRZONDA01

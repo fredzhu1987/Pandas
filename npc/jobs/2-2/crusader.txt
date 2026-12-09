@@ -38,134 +38,134 @@
 // Senior Crusader: 1st Collect Items Test
 //============================================================
 -	script	Senior Crusader_	-1,{
-	mes "[Michael Halig]";
+	mes "[迈克尔·哈利格]";
 	if (Upper == 1) { //the baby classes were totally blocked... due to missing == 1
-		mes "Go and train yourself in preparation for the holy war that is coming. Victory will be in the hands of those who are most ready to receive it.";
+		mes "去锻炼自己，为即将到来的圣战做好准备吧。胜利将属于那些最充分准备迎接它的人。";
 		next;
-		mes "[Michael Halig]";
-		mes "You don't belong here, my friend.";
-		mes "Be advised to continue practicing yourself.";
+		mes "[迈克尔·哈利格]";
+		mes "你不属于这里，朋友。";
+		mes "劝你继续磨练自己。";
 		close;
 	} 
 	else if(BaseJob != Job_Swordman) {
 		if(BaseJob == Job_Crusader) {
-			mes "Go and train yourself in preparation for the holy war that is coming. Victory will be in the hands of those who are most ready to receive it.";
+			mes "去锻炼自己，为即将到来的圣战做好准备吧。胜利将属于那些最充分准备迎接它的人。";
 			next;
-			mes "[Michael Halig]";
-			mes "Chaos will one day arise to challenge our principles of peace, justice and order. Until we have eliminated evil and created our ideal world, we must not cease training.";
+			mes "[迈克尔·哈利格]";
+			mes "混沌终有一日会崛起，挑战我们和平、正义与秩序的信念。在消灭邪恶、创造理想世界之前，我们不能停止修炼。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "We are Crusaders,";
-			mes "warriors preparing";
-			mes "to fight in the Holy War.";
+			mes "我们是十字军，";
+			mes "是为圣战而";
+			mes "奋斗的战士。";
 			next;
-			mes "[Michael Halig]";
-			mes "If you wish to join us, you must first learn the Swordsman discipline and train yourself thoroughly...";
+			mes "[迈克尔·哈利格]";
+			mes "若你想加入我们，必须先学习剑士的技艺，并彻底磨练自己……";
 			close;
 		}
-		mes "We are Crusaders,";
-		mes "warriors preparing";
-		mes "to fight in the Holy War.";
+		mes "我们是十字军，";
+		mes "是为圣战而";
+		mes "奋斗的战士。";
 		next;
-		mes "[Michael Halig]";
-		mes "As it happened one thousand years ago, evil forces will one day attack in droves in an attempt to take over the world once again.";
+		mes "[迈克尔·哈利格]";
+		mes "正如一千年前那样，邪恶势力终有一日会成群来袭，企图再次夺取这个世界。";
 		close;
 	} 
 	else if(CRUS_Q <= 3 && countitem(1004) && countitem(1009)) {
 		mes "Ah...";
-		mes "I see that you have been called to become a Crusader. We are assured of your will, but now we must test your capabilities.";
+		mes "看来你已受到感召，将要成为十字军。你的意志我们并不怀疑，但现在必须测试你的能力。";
 		next;
-		mes "[Michael Halig]";
-		mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+		mes "[迈克尔·哈利格]";
+		mes "去与在普隆德拉城堡地下城中修行的穆尔纳克·米约尔见面。去吧，先与他谈谈。";
 		next;
 		delitem 1004, 1;
 		delitem 1009, 1;
 		set CRUS_Q,4;
-		mes "[Michael Halig]";
-		mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+		mes "[迈克尔·哈利格]";
+		mes "穆尔纳克等人会测试你能力的极限，助你找到自己的道路。完成他们的考验后，再回到我这里……";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "We are Crusaders, warriors preparing for the Holy War.";
-		mes "What brings you";
-		mes "to this place?";
+		mes "我们是十字军，是为圣战做准备的战士。";
+		mes "是什么让你";
+		mes "来到此地？";
 		next;
-		if (select("I want to prepare for the Holy War!:Nothing in particular.") == 1) {
-			mes "[Michael Halig]";
-			mes "You wish to become";
-			mes "a Crusader...?";
-			mes "Joining us is not as";
-			mes "easy as it sounds.";
+		if (select("我想为圣战做准备！:没什么特别的事。") == 1) {
+			mes "[迈克尔·哈利格]";
+			mes "你希望成为";
+			mes "十字军……？";
+			mes "加入我们并不像";
+			mes "听起来那么容易。";
 			next;
-			mes "[Michael Halig]";
-			mes "I am Michael Halig. I am one of but many Crusaders preparing for the Holy War. We continuously train ourselves with sincere faith and endless loyalty.";
+			mes "[迈克尔·哈利格]";
+			mes "我是迈克尔·哈利格，只是众多为圣战做准备的十字军之一。我们怀着诚挚的信仰与无尽的忠诚，不断修炼自身。";
 			next;
-			mes "[Michael Halig]";
-			mes "We recruit Swordsmen that express exceptional faith, or those who were born as warriors";
-			mes "by Odin's will.";
+			mes "[迈克尔·哈利格]";
+			mes "我们招募展现出非凡信仰的剑士，以及生来便注定成为战士之人";
+			mes "——这是奥丁的意志。";
 			next;
-			mes "[Michael Halig]";
-			mes "Possessing the ^3355FFChivalry Emblem^000000 and ^3355FFHand of God^000000 is seen as a sign that you have been called to become a Crusader.";
+			mes "[迈克尔·哈利格]";
+			mes "拥有^3355FF忠诚之证^000000与^3355FF神之手^000000，被视为你已受到感召、将要成为十字军的标志。";
 			next;
-			mes "[Michael Halig]";
-			mes "After obtaining those items and passing our tests, you too, can become a Crusader.";
+			mes "[迈克尔·哈利格]";
+			mes "取得那些物品并通过我们的考验后，你也能成为十字军。";
 			next;
-			mes "[Michael Halig]";
-			mes "I don't know what type of person you are right now though. But";
-			mes "I shall test you if you desire. Are you willing to endure these tests in preparation for the Holy War?";
+			mes "[迈克尔·哈利格]";
+			mes "不过我现在还不了解你是怎样的人。但";
+			mes "如果你愿意，我可以考验你。你愿意为准备圣战而接受这些考验吗？";
 			next;
-			if (select("Yes, I do.:I'd like to think about it.") == 1) {
+			if (select("我愿意。:让我再考虑一下。") == 1) {
 				if(JobLevel < 40) {
-					mes "[Michael Halig]";
+					mes "[迈克尔·哈利格]";
 					mes "Wait...";
-					mes "You're not ready yet.";
-					mes "You need to be at least";
-					mes "Job Level 40 to become";
-					mes "a Crusader.";
+					mes "你还未准备好。";
+					mes "你至少需要达到";
+					mes "职业等级 40 才能成为";
+					mes "十字军。";
 					next;
-					mes "[Michael Halig]";
-					mes "Train yourself more as a Swordsman and wait for your calling. I understand your intent, but as of now, you cannot join us.";
+					mes "[迈克尔·哈利格]";
+					mes "再多以剑士的身份磨练自己，等待你的感召吧。我明白你的心意，但现在你还不能加入我们。";
 					close;
 				} 
 				if (SkillPoint) {
-					mes "[Michael Halig]";
-					mes "You haven't finished learning everything as a Swordsman. Use all of your remaining skill points, and then return to me.";
+					mes "[迈克尔·哈利格]";
+					mes "你尚未学完剑士的全部技能。请用完剩余的技能点后再来找我。";
 					close;
 				}
-				mes "[Michael Halig]";
+				mes "[迈克尔·哈利格]";
 				mes "Then...";
-				mes "I shall test you to see if you are fit to become a Crusader.";
+				mes "我将考验你是否有资格成为十字军。";
 				next;
-				mes "[Michael Halig]";
-				mes "Your name is";
+				mes "[迈克尔·哈利格]";
+				mes "你的名字是";
 				mes "" + strcharinfo(0) + "...?";
-				mes "Let's see...";
+				mes "我看看……";
 				next;
 				if (countitem(1004) && countitem(1009)) {
-					mes "[Michael Halig]";
+					mes "[迈克尔·哈利格]";
 					mes "Ah...";
-					mes "I see that you have been called to become a Crusader. We are assured of your will, but now we must test your capabilities.";
+					mes "看来你已受到感召，将要成为十字军。你的意志我们并不怀疑，但现在必须测试你的能力。";
 					next;
-					mes "[Michael Halig]";
-					mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+					mes "[迈克尔·哈利格]";
+					mes "去与在普隆德拉城堡地下城中修行的穆尔纳克·米约尔见面。去吧，先与他谈谈。";
 					next;
 					delitem 1004, 1;
 					delitem 1009, 1;
 					set CRUS_Q,4;
 					setquest 3009;
-					mes "[Michael Halig]";
-					mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+					mes "[迈克尔·哈利格]";
+					mes "穆尔纳克等人会测试你能力的极限，助你找到自己的道路。完成他们的考验后，再回到我这里……";
 					close;
 				}
-				mes "[Michael Halig]";
-				mes "Mmm. I can't discern whether or not you have the heart to become a Crusader. However, if you have the will and put forth the effort, you may have what it takes.";
+				mes "[迈克尔·哈利格]";
+				mes "嗯。我无法看出你是否有成为十字军的心。不过，只要你有意志并肯付出努力，或许就具备这份资质。";
 				next;
-				mes "[Michael Halig]";
+				mes "[迈克尔·哈利格]";
 				mes "Now...";
-				mes "This is my test for you. Bring me the following items and prove your determination to me.";
+				mes "这是我的考验。把下列物品带来给我，向我证明你的决心。";
 				next;
-				mes "[Michael Halig]";
+				mes "[迈克尔·哈利格]";
 				set .@cru_m1,rand(1,3);
 				if(.@cru_m1 == 1) {
 					set CRUS_Q, 1;
@@ -194,26 +194,26 @@
 					mes "10 ^3355FF"+getitemname(1062)+"^000000";
 					next;
 				}
-				mes "[Michael Halig]";
-				mes "Show me the strength of your will by gathering these items. If you prove successful, you will progress to the next test. May Odin protect you.";
+				mes "[迈克尔·哈利格]";
+				mes "收集这些物品，让我看到你意志的力量。若能成功，你便可进入下一项考验。愿奥丁护佑你。";
 				close;
 			}
-			mes "[Michael Halig]";
-			mes "Nobody knows when the Holy War will come. We must prepare in advance and cannot afford to slacken";
-			mes "our training.";
+			mes "[迈克尔·哈利格]";
+			mes "无人知晓圣战何时到来。我们必须提前准备，不能松懈";
+			mes "我们的修炼。";
 			next;
-			mes "[Michael Halig]";
-			mes "If you feel that participating in the Holy War is your calling, please come back right away and take the test to become";
-			mes "a Crusader.";
+			mes "[迈克尔·哈利格]";
+			mes "若你觉得参与圣战是你的使命，请立刻回来接受成为";
+			mes "十字军的考验。";
 			close;
 		}
-		mes "[Michael Halig]";
-		if (Sex == SEX_MALE) mes "If you, too, are a man of the sword, constantly train and prepare yourself. No one knows when the Holy War may begin.";
-		else mes "As a woman of the sword, you must train diligently and constantly. Prepare yourself, for no one knows when the Holy War may be coming.";
+		mes "[迈克尔·哈利格]";
+		if (Sex == SEX_MALE) mes "若你也是持剑之人，就要不断修炼、做好准备。无人知晓圣战何时开始。";
+		else mes "身为持剑的女子，你必须勤勉不辍地修炼。做好准备吧，无人知晓圣战何时到来。";
 		close;
 	}
 	else if(CRUS_Q >= 1 && CRUS_Q <= 3) {
-		mes "Have you proven your determination with the task I have given you, or do you possess the items proving that you have received your calling?";
+		mes "你可曾用我交付的任务证明自己的决心？或是已持有能证明你受到感召的物品？";
 		next;
 		switch(CRUS_Q) {
 		case 1:
@@ -236,12 +236,12 @@
 			break;
 		}
 		if (countitem(.@item1) > 9 && countitem(.@item2) > 9 && countitem(.@item3) > 9 && countitem(.@item4) > 9) {
-			mes "[Michael Halig]";
-			mes "Ah, well done.";
-			mes "I must acknowledge your efforts and determination. You may now proceed to take the next test.";
+			mes "[迈克尔·哈利格]";
+			mes "啊，做得好。";
+			mes "我必须认可你的努力与决心。现在你可以去接受下一项考验了。";
 			next;
-			mes "[Michael Halig]";
-			mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+			mes "[迈克尔·哈利格]";
+			mes "去与在普隆德拉城堡地下城中修行的穆尔纳克·米约尔见面。去吧，先与他谈谈。";
 			next;
 			delitem .@item1, 10;
 			delitem .@item2, 10;
@@ -257,718 +257,718 @@
 			else {
 				changequest 3008,3009;
 			}
-			mes "[Michael Halig]";
-			mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+			mes "[迈克尔·哈利格]";
+			mes "穆尔纳克等人会测试你能力的极限，助你找到自己的道路。完成他们的考验后，再回到我这里……";
 			close;
 		}
-		mes "[Michael Halig]";
-		mes "Ah, you still have not completed the task I have given to you. Bring me the following items, and prove your will to become a Crusader to me...";
+		mes "[迈克尔·哈利格]";
+		mes "啊，你还没完成我交付的任务。把下列物品带来给我，向我证明你成为十字军的意志……";
 		next;
-		mes "[Michael Halig]";
+		mes "[迈克尔·哈利格]";
 		mes "10 ^3355FF"+getitemname(.@item1)+"^000000";
 		mes "10 ^3355FF"+getitemname(.@item2)+"^000000";
 		mes "10 ^3355FF"+getitemname(.@item3)+"^000000";
 		mes "10 ^3355FF"+getitemname(.@item4)+"^000000";
 		next;
-		mes "[Michael Halig]";
-		mes "If you put forth the effort, you'll be able to accomplish this task. May Odin protect you on your journeys.";
+		mes "[迈克尔·哈利格]";
+		mes "只要肯付出努力，你就能完成这项任务。愿奥丁在你的旅途中护佑你。";
 		close;
 	}
 	else if(CRUS_Q == 10) {
 		if(SkillPoint) {
-			mes "You haven't finished learning everything as a Swordsman. Use all of your remaining skill points, and then return to me.";
+			mes "你尚未学完剑士的全部技能。请用完剩余的技能点后再来找我。";
 			close;
 		}
-		mes "Congratulations on completing all of your tests. You are truly worthy of fighting alongside side us in the Holy War as a Crusader.";
+		mes "恭喜你完成所有考验。你确实有资格作为十字军，在圣战中与我们并肩作战。";
 		next;
-		mes "[Michael Halig]";
-		mes "Together, let us ready ourselves and be victorious over evil and tyranny!";
+		mes "[迈克尔·哈利格]";
+		mes "让我们一起做好准备，战胜邪恶与暴虐！";
 		next;
 		set .@Joblevel,JobLevel;
 		completequest 3015;
 		callfunc "Job_Change",Job_Crusader;
 		callfunc "F_ClearJobVar";		//clears all job variables for the current player
-		mes "[Michael Halig]";
-		mes "Behold...!";
-		mes "You are now a Crusader!";
-		mes "When the Holy War comes, we shall fight side by side against the forces of evil.";
+		mes "[迈克尔·哈利格]";
+		mes "看吧……！";
+		mes "你现在是十字军了！";
+		mes "当圣战来临时，我们将并肩对抗邪恶势力。";
 		next;
-		mes "[Michael Halig]";
-		mes "Now you are";
-		mes "one of us!";
+		mes "[迈克尔·哈利格]";
+		mes "现在你是";
+		mes "我们的一员了！";
 		if (Sex == SEX_MALE) mes "...Brother.";
 		else mes "...Comrade.";
 		next;
 		if(.@JobLevel != 50) getitem 504, 6;
 		else getitem 504, 12;
-		mes "[Michael Halig]";
-		mes "And use this in times of dire peril. It will give you strength when your wounds are most grievous.";
+		mes "[迈克尔·哈利格]";
+		mes "并在危急之时使用这个。当你身负重伤时，它会赐予你力量。";
 		next;
-		mes "[Michael Halig]";
-		mes "Never forget that the Holy War is approaching. We must be prepare for the inevitable tide of evil that will sweep this world. Now, go forth and fight for the principles of freedom and justice!";
+		mes "[迈克尔·哈利格]";
+		mes "永远不要忘记，圣战正在逼近。我们必须为必将席卷世界的邪恶狂潮做好准备。现在，出发吧，为自由与正义的信念而战！";
 		close;
 	}
-	mes "It seems that you have not yet completed all of the testing. You will not be ready to become a Crusader until you have completed the tests set before you.";
+	mes "看来你尚未完成全部考验。在完成摆在面前的考验之前，你还无法成为十字军。";
 	next;
-	mes "[Michael Halig]";
-	mes "Return to me when you have completed all of your tests. When you finally prove eligible, you will join the proud ranks of the mighty Crusaders.";
+	mes "[迈克尔·哈利格]";
+	mes "完成所有考验后再回到我这里。当你最终证明自己的资格时，就能加入强大十字军的光荣行列。";
 	close;
 }
 
 // Suffering Man: 2nd Endurance Test
 //============================================================
 -	script	Man in Anguish_	-1,{
-	mes "[Murnak Mijoul]";
+	mes "[穆尔纳克·米约尔]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
-			mes "Don't linger around in a place like this and forge your own path towards discovering your own strengths. The day that we will join hands in battle will come soon.";
+			mes "别在这种地方徘徊，去开辟自己的道路、发掘自身的力量吧。我们并肩作战的日子很快就会到来。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "A Novice...?";
-			mes "So green, and yet,";
-			mes "so much potential.";
+			mes "初心者……？";
+			mes "如此稚嫩，却";
+			mes "潜力无穷。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "Let me assure you that I'm no criminal. I'm here merely to train myself. Perhaps as you become stronger, you will understand.";
+			mes "[穆尔纳克·米约尔]";
+			mes "请放心，我不是罪犯。我来这里只为修炼。或许等你变得更强，就会明白。";
 			close;
 		}
-		mes "Hm. You have no business in a place like this. Please leave, and do not interrupt my training.";
+		mes "哼。这种地方不是你该来的。请离开，不要打扰我修炼。";
 		close;
 	}
 	else if(CRUS_Q >= 0 && CRUS_Q <= 3) {
-		mes "What do you want...?";
-		mes "If you have no business here,";
-		mes "then please leave. A tranquil state of mind is essential in self training...";
+		mes "你有什么事……？";
+		mes "若你在此无事，";
+		mes "就请离开吧。修行需要宁静的心境……";
 		next;
-		mes "[Murnak Mijoul]";
-		mes "I wish to improve the sense of serenity in my heart in preparation for the Holy War that is to come. So please, do not disturb me.";
+		mes "[穆尔纳克·米约尔]";
+		mes "我希望磨练心中的宁静，为即将到来的圣战做准备。所以，请不要打扰我。";
 		close;
 	}
 	else if(CRUS_Q == 4) {
-		mes "What is it...?";
-		mes "Do you have business";
-		if (Sex == SEX_MALE) mes "with me, man of the sword?";
-		else mes "with me, woman of the sword?";
+		mes "什么事……？";
+		mes "你找我有什么";
+		if (Sex == SEX_MALE) mes "事吗，持剑之人？";
+		else mes "事吗，持剑的女子？";
 		next;
-		if (select("I'd like to take the Crusader test.:Nothing.") == 1) {
-			mes "[Murnak Mijoul]";
-			mes "You wish to become a Crusader...? Hm, fighting in the Holy War is an admirable goal we may both share.";
+		if (select("我想接受十字军的考验。:没什么。") == 1) {
+			mes "[穆尔纳克·米约尔]";
+			mes "你想成为十字军……？嗯，在圣战中战斗是我们或许共同的崇高目标。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "Your name is";
+			mes "[穆尔纳克·米约尔]";
+			mes "你的名字是";
 			mes "" + strcharinfo(0) + "...?";
-			mes "Let me take";
-			mes "a look at your face.";
+			mes "让我看看";
+			mes "你的脸。";
 			next;
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
-				mes "[Murnak Mijoul]";
-				mes "Hmm. You wish to become a Crusader, but do not wear a Rosary? I have no business with you if you cannot uphold our customs.";
+				mes "[穆尔纳克·米约尔]";
+				mes "嗯。你想成为十字军，却不佩戴念珠？若不能遵守我们的规矩，我就与你无话可说。";
 				close;
 			}
-			mes "[Murnak Mijoul]";
+			mes "[穆尔纳克·米约尔]";
 			mes "Hmm...";
-			mes "You seem so-so, but also young and ambitious. Ambition may work against you if it is not tempered with patience.";
+			mes "你看起来马马虎虎，但也年轻而有抱负。若不加以耐心磨练，抱负反而可能害了你。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "Don't give me a reason to doubt you, and show me your patience. You must endure my test with your patience if you wish to become a Crusader.";
+			mes "[穆尔纳克·米约尔]";
+			mes "别给我怀疑你的理由，让我看到你的耐心。若想成为十字军，你必须以耐心通过我的考验。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "You may take my test right away. It's actually quite simple. All you must do is walk to the end of the corridor.";
+			mes "[穆尔纳克·米约尔]";
+			mes "你可以立刻接受我的考验。其实很简单，只需走到走廊的尽头。";
 			next;
-			mes "[Murnak Mijoul]";
+			mes "[穆尔纳克·米约尔]";
 			mes "But...";
-			mes "You must keep one thing in mind. Under no condition are you allowed to kill the monsters.";
+			mes "你必须记住一点：无论如何都不许杀死魔物。";
 			next;
 			set CRUS_Q,5;
 			changequest 3009,3010;
-			mes "[Murnak Mijoul]";
-			mes "Well then...";
-			mes "Good luck.";
+			mes "[穆尔纳克·米约尔]";
+			mes "那么……";
+			mes "祝你好运。";
 			close2;
 			warp "job_cru",98,40;
 			end;
 		}
-		mes "[Murnak Mijoul]";
-		mes "You seem to have a lot of time on your hands. Why don't you do something more productive, like pick Jellopy off the streets or something?";
+		mes "[穆尔纳克·米约尔]";
+		mes "你似乎很闲。何不做点更有用的事，比如去街上捡杰勒比结晶之类的？";
 		close;
 	}
 	else if(CRUS_Q == 5) {
-		mes "What is it...?";
-		mes "You're the Swordman from before. What happened, did you fail?";
+		mes "什么事……？";
+		mes "你是之前那个剑士。怎么了，失败了吗？";
 		next;
-		if (select("Let me retake the test.:What kind of test was that?!") == 1) {
-			mes "[Murnak Mijoul]";
-			mes "I'll let you retake the test as much as you like. But if you continuously fail, there's an inherent problem with your";
-			mes "state of mind.";
+		if (select("让我重考一次。:那算什么考验啊？！") == 1) {
+			mes "[穆尔纳克·米约尔]";
+			mes "你想重考多少次都可以。但若一再失败，那就是你的";
+			mes "心境本身有问题。";
 			next;
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
-				mes "[Murnak Mijoul]";
+				mes "[穆尔纳克·米约尔]";
 				mes "Wait...";
-				mes "Where have you left your Rosary? You can't let that lie around just anywhere. We are supposed to be warriors of holiness.";
+				mes "你把念珠丢在哪里了？不能随便乱放。我们可是圣洁的战士。";
 				next;
-				mes "[Murnak Mijoul]";
-				mes "Carelessly losing things is an attitude for mere Swordsmen. If you really want to retake the test, you must respect the Crusader traditions.";
+				mes "[穆尔纳克·米约尔]";
+				mes "粗心丢失东西，只是普通剑士的作风。若你真想重考，就必须尊重十字军的传统。";
 				close;
 			}
-			mes "[Murnak Mijoul]";
-			mes "Your problem is your habit of hitting monsters the moment you see one. You must develop your patience and endurance.";
+			mes "[穆尔纳克·米约尔]";
+			mes "你的问题是一见到魔物就动手。你必须培养耐心与忍耐力。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "Just focus...";
-			mes "Your only goal is to walk from one end of the corridor to the other. It's simple when you think";
-			mes "about it.";
+			mes "[穆尔纳克·米约尔]";
+			mes "专注就好……";
+			mes "你的唯一目标是从走廊的一端走到另一端。只要仔细想想，";
+			mes "其实很简单。";
 			next;
-			mes "[Murnak Mijoul]";
-			mes "No matter what you do, do not kill any of the monsters. This time, think carefully before you draw your sword.";
+			mes "[穆尔纳克·米约尔]";
+			mes "无论发生什么，都不要杀死任何魔物。这次拔剑之前先仔细想想。";
 			next;
 			set CRUS_Q,5;
-			mes "[Murnak Mijoul]";
-			mes "Well then...";
-			mes "Good luck.";
+			mes "[穆尔纳克·米约尔]";
+			mes "那么……";
+			mes "祝你好运。";
 			close2;
 			warp "job_cru",98,40;
 		}
-		mes "[Murnak Mijoul]";
-		mes "Who are you to say that you don't like my test? With that kind of attitude, you'll never become a Crusader.";
+		mes "[穆尔纳克·米约尔]";
+		mes "你凭什么说不喜欢我的考验？抱着这种态度，你永远成不了十字军。";
 		next;
-		mes "[Murnak Mijoul]";
-		mes "I can understand if you are easily frustrated, but you must overcome your frustration to pass this test.";
+		mes "[穆尔纳克·米约尔]";
+		mes "你若容易焦躁，我可以理解，但必须克服焦躁才能通过这项考验。";
 		close;
 	}
 	else if(CRUS_Q == 6) {
-		mes "Hmm, seems like you did well. It shouldn't have been too hard. You no longer have any business";
-		mes "with me.";
+		mes "嗯，看来你做得不错。应该不算太难。你和我已";
+		mes "无话可说了。";
 		next;
-		mes "[Murnak Mijoul]";
-		mes "For your next test, go look for Gabriel Valentine in the Prontera Sanctuary. Well then, I'll see you around.";
+		mes "[穆尔纳克·米约尔]";
+		mes "下一项考验，去普隆德拉圣堂找加布里埃尔·瓦伦丁。那么，后会有期。";
 		close;
 	}
 	mes "Hmmm...";
-	mes "You still have tests to complete if you want to become a Crusader, don't you?";
+	mes "若你想成为十字军，还有考验没完成吧？";
 	close;
 }
 
 // Gabriel Valentine: 3rd Knowledge Test
 //============================================================
-prt_church,95,127,3	script	Crusader	745,{
-	mes "[Gabriel Valentine]";
+prt_church,95,127,3	script	十字军	745,{
+	mes "[加布里埃尔·瓦伦丁]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
-			mes "Welcome, fellow Crusader.";
-			mes "How is your training";
-			mes "coming along?";
+			mes "欢迎你，十字军同道。";
+			mes "你的修炼";
+			mes "进展如何？";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "You must not forget to train everyday, and prepare for the day the Holy War will come upon us.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "切勿忘记每日修炼，为圣战降临之日做好准备。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "Welcome, I am a Crusader.";
-			mes "I am preparing for the";
-			mes "foretold Holy War";
-			mes "that is to come.";
+			mes "欢迎，我是一名十字军。";
+			mes "我正在为";
+			mes "预言中的圣战";
+			mes "做准备。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "If you are interested in becoming a Crusader, you must train first as a Swordman. Come and visit us again when you believe that you have learned enough as a Swordman...";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "若你有意成为十字军，必须先以剑士的身份修炼。等你认为自己已学有所成时，再来找我们……";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "We are located in the Prontera Central Palace, so if you have time, it wouldn't hurt to stop by.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "我们就在普隆德拉中央宫殿，若有时间，不妨来一趟。";
 			close;
 		}
-		mes "Welcome, we are Crusaders.";
-		mes "We are preparing for the";
-		mes "foretold Holy War";
-		mes "that is to come.";
+		mes "欢迎，我们是十字军。";
+		mes "我们正在为";
+		mes "预言中的圣战";
+		mes "做准备。";
 		next;
-		mes "[Gabriel Valentine]";
-		mes "I hope you will train yourself in preparation for the future as well.";
+		mes "[加布里埃尔·瓦伦丁]";
+		mes "希望你也能为将来而修炼自身。";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "Welcome. We are Crusaders.";
-		mes "We are preparing for the";
-		mes "foretold Holy War";
-		mes "that is to come.";
+		mes "欢迎。我们是十字军。";
+		mes "我们正在为";
+		mes "预言中的圣战";
+		mes "做准备。";
 		next;
-		mes "[Gabriel Valentine]";
-		mes "If you would like to become a Crusader, please speak with our leader in the Prontera Central Palace.";
+		mes "[加布里埃尔·瓦伦丁]";
+		mes "若你想成为十字军，请到普隆德拉中央宫殿与我们的领袖谈谈。";
 		close;
 	}
 	else if((CRUS_Q == 6) || (CRUS_Q == 7)) {
 		if(CRUS_Q == 6) {
 			mes "Welcome.";
-			mes "Did you do well";
-			mes "on those painful tests?";
-			mes "I will be conducting your next test.";
+			mes "那些艰苦的考验，";
+			mes "你通过了吗？";
+			mes "接下来由我来主持你的下一项考验。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "My name is Gabriel Valentine. I, too, am preparing for the Holy War. For the time being, I act as guard for this church.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "我叫加布里埃尔·瓦伦丁，同样在为圣战做准备。目前我担任这座教堂的守卫。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "I will test to see if you have acquired the knowledge that is necessary to become a Crusader.";
-			mes "We can't very well win the Holy War just by swinging a sword.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "我要测试你是否已掌握成为十字军所需的知识。";
+			mes "光靠挥剑是无法赢得圣战的。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "I will give";
-			mes "you 10 questions.";
-			mes "Answer them correctly.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "我会向你";
+			mes "提出 10 个问题。";
+			mes "请正确作答。";
 			next;
 		}
 		else if(CRUS_Q == 7) {
-			mes "Welcome back~";
-			mes "Did you prepare";
-			mes "well for this test?";
-			mes "Let's try again,";
-			mes "shall we...?";
+			mes "欢迎回来~";
+			mes "这次的考验，";
+			mes "你准备好了吗？";
+			mes "我们再试一次，";
+			mes "好吗……？";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "Once again, I'm going";
-			mes "to give you 10 questions";
-			mes "Listen carefully, and";
-			mes "choose the correct answer.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "我再一次";
+			mes "向你提出 10 个问题";
+			mes "仔细听，并";
+			mes "选出正确答案。";
 			next;
 		}
 		set .@cru_m,rand(1,3);
 		if (.@cru_m == 1) {
-			mes "[Gabriel Valentine]";
-			mes "1. Which attribute is the most effective in atttacking the Undead?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "1. 攻击不死系魔物时，哪种属性最有效？";
 			next;
-			if (select("Neutral:Earth:Undead:Holy") == 4)
+			if (select("无属性:地属性:不死属性:圣属性") == 4)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "2. If the monster is a Level 2 Undead, how much more damage does a Holy attack do compared to Fire?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "2. 若魔物为 2 级不死属性，圣属性攻击比火属性攻击多造成多少伤害？";
 			next;
 			if (select("25 %:50 %:75 %:100 %") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "3. What item can you not get from an Evil Druid?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "3. 以下哪种物品无法从暗神官身上取得？";
 			next;
-			if (select("Monk Hat:Yggdrasil leaf:White Herb:Amulet ") == 1)
+			if (select("修士帽:世界树之叶:白色药草:护身符") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "4. Which Undead monster";
-			mes "has the highest HP?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "4. 哪种不死系魔物";
+			mes "的 HP 最高？";
 			next;
-			if (select("Ghoul:Skeleton Prisoner:Wraith:Zombie Prisoner") == 4) 
+			if (select("绿腐尸:邪骸战俘:恶灵:腐尸战俘") == 4) 
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "5. Which of the following monsters is a different size than the others?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "5. 下列魔物中，哪一只的体型与其他不同？";
 			next;
-			if (select("Wraith:Khalitzburg:Drake:Evil Druid") == 3)
+			if (select("恶灵:卡利斯格:海盗之王:暗神官") == 3)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "6. Which card grants you tolerance to Undead property attacks?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "6. 哪张卡片能提升对不死属性攻击的抗性？";
 			next;
-			if (select("Orc Skeleton Card:Orc Zombie Card:Ghoul Card:Skel Worker Card") == 2)
+			if (select("邪骸兽人卡片:兽人腐尸卡片:绿腐尸卡片:邪骸矿工卡片") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "7. What was the relationship between Munak and Bongun before they passed away?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "7. 僵尸与妖道生前是什么关系？";
 			next;
-			if (select("Big Brother and Little Sister:Childhood friends in the same village:Stepbrother and sister:Complete strangers") == 2)
+			if (select("兄妹:同村的青梅竹马:同父异母的兄妹:完全陌生的人") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "8. Which of the following monsters is not aggressive?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "8. 下列魔物中，哪一只不会主动攻击？";
 			next;
-			if (select("Soldier Skeleton:Orc Skeleton:Skeleton:Skel Worker") == 3)
+			if (select("邪骸士兵:邪骸兽人:邪骸战士:邪骸矿工") == 3)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "9. What is the name of the shield in which a Munak Card has been inserted?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "9. 镶有僵尸卡片的盾牌叫什么名字？";
 			next;
-			if (select("Atomic Shield:Amulet Shield:Hypnotic Shield:Homeroth Shield") == 2)
+			if (select("原子盾:护身符盾:催眠盾:霍梅罗斯盾") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "10. Which of the following monsters does not drop Memento?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "10. 下列魔物中，哪一只不会掉落纪念品？";
 			next;
-			if (select("Munak:Ghoul:Mummy:Soldier Skeleton") == 1)
+			if (select("僵尸:绿腐尸:木乃伊:邪骸士兵") == 1)
 				set .@cru_t,.@cru_t+10;
 		}
 		else if (.@cru_m == 2) {
-			mes "[Gabriel Valentine]";
-			mes "1. Which of the following monsters is a different attribute than the others?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "1. 下列魔物中，哪一只的属性与其他不同？";
 			next;
-			if (select("Carat:Wind Ghost:Isis:Wanderer") == 3)
+			if (select("卡拉特小丑:风灵巫师:蛇女伊丝:漫游舞者") == 3)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "2. Which sword is effective in attacking Demon monsters?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "2. 哪把剑对恶魔系魔物有效？";
 			next;
-			if (select("Decussate Tsurugi:Hollowed Tsurugi:Damned Tsurugi:Drowsy Tsurugi") == 1)
+			if (select("交叉之剑:空洞之剑:诅咒之剑:昏沉之剑") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "3. Which item is NOT dropped by Dokebi?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "3. 以下哪种物品不是土人掉落？";
 			next;
-			if (select("Rough Elunium:Golden Hammer:Sword Mace:Mighty Staff") == 2)
+			if (select("星钢原石:黄金锤子:剑锤:强力魔杖") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "4. Which Demon monster has the most HP?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "4. 哪种恶魔系魔物的 HP 最多？";
 			next;
-			if (select("Giearth:Magnolia:Dokebi:Marionette") == 4)
+			if (select("基尔瑟:魔锅蛋:土人:傀儡娃娃") == 4)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "5. Which Demon monster is a different size than the others?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "5. 哪种恶魔系魔物的体型与其他不同？";
 			next;
-			if (select("Ghostring:Whisper:Deviruchi:Baphomet Junior") == 1)
+			if (select("幽灵波利:白幽灵:小恶魔:小巴风特") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "6. Which shield reduces damage inflicted by Demon monsters?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "6. 哪面盾牌能减少恶魔系魔物造成的伤害？";
 			next;
-			if (select("Satanic Shield:Shield from Hell:Amulet Shield:Excellent Shield") == 2)
+			if (select("恶魔之盾:地狱之盾:护身符盾:卓越之盾") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "7. Which attribute is the most effective on the Wind Ghost?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "7. 对风灵巫师最有效的属性是哪种？";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 2)
+			if (select("水属性:地属性:火属性:风属性") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "8. Which monster is different from the other Demon monsters?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "8. 哪只魔物与其他恶魔系魔物不同？";
 			next;
-			if (select("Sohee:Isis:Dokebi:Whisper") == 4)
+			if (select("鬼女:蛇女伊丝:土人:白幽灵") == 4)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "9. What effect does the Marionette Card have?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "9. 傀儡娃娃卡片有什么效果？";
 			next;
-			if (select("Increase defense against Shadow attacks by 30 %:Increase defense against poison attacks by 30 %:Increase defense against Ghost attacks by 30 %:Increase defense against Neutral attacks by 30 %") == 3)
+			if (select("对暗属性攻击的防御力增加 30 %:对毒属性攻击的防御力增加 30 %:对念属性攻击的防御力增加 30 %:对无属性攻击的防御力增加 30 %") == 3)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "10. Which of the following is an effective way to react when encountering a demon monster?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "10. 遇到恶魔系魔物时，下列哪种应对方式有效？";
 			next;
-			if (select("Scream, 'Evil one, go away!':Offer your soul and get a deal.:Put Holy Water on a weapon and attack.:Put on a Deviruchi hat.") == 3)
+			if (select("大喊‘邪恶之物，快滚开！’:献出灵魂换取交易。:在武器上涂抹圣水后攻击。:戴上小恶魔帽子。") == 3)
 				set .@cru_t,.@cru_t+10;
 		}
 		else {
-			mes "[Gabriel Valentine]";
-			mes "1. What level of 'Divine Protection' do you need to learn 'Demon Bane?'";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "1. 学习‘天使之击’需要‘天使之护’达到几级？";
 			next;
-			if (select("Level 1:Level 2:Level 3:Level 4") == 3)
+			if (select("1 级:2 级:3 级:4 级") == 3)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "2. If your INT is 30, including INT bonuses from quipment, at level 55, how much HP does Level 5 Heal recover?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "2. 若 INT 为 30（含装备加成），在等级 55 时，5 级治愈术可恢复多少 HP？";
 			next;
 			if (select("396:440:484:528") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "3. With Level 7 Divine Protection, by how much is your defense against the Undead increased?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "3. 天使之护达到 7 级时，对不死系的防御力增加多少？";
 			next;
 			if (select("21:22:23:24") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "4. Which of the following spears can attack Nightmare, which is endowed with the Ghost attribute?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "4. 下列哪把长矛能攻击具有念属性的恶梦？";
 			next;
-			if (select("Lance:Bill Guisarme:Cresent scythe:Zephyrus") == 4)
+			if (select("长枪:比尔战戟:新月之镰:西风之矛") == 4)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "5. What level of 'Heal' do you need to learn 'Cure?'";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "5. 学习‘治疗术’需要‘治愈术’达到几级？";
 			next;
-			if (select("Level 1:Level 2:Level 3:Level 4") == 2)
+			if (select("1 级:2 级:3 级:4 级") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "6. What is the attack speed when Level 3 Cavalier Mastery is learned?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "6. 学会 3 级骑兵修炼后，攻击速度是多少？";
 			next;
-			if (select("70 % of normal speed:80 % of normal speed:90 % of normal speed:100 % of normal speed") == 2)
+			if (select("正常速度的 70 %:正常速度的 80 %:正常速度的 90 %:正常速度的 100 %") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "7. Which of the following is not correct of the Demon Bane skill?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "7. 关于天使之击技能，下列哪项不正确？";
 			next;
-			if (select("Increase attack on Undead:Only Acolytes can learn the skill:When mastered, + 30 increase:Passive Skill") == 2)
+			if (select("提升对不死系的攻击力:只有服事能学习该技能:练至满级时增加 30:被动技能") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "8. How much SP does Level 7 Heal use?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "8. 7 级治愈术消耗多少 SP？";
 			next;
 			if (select("30:31:33:35") == 2)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "9. What status cannot be";
-			mes "cured with the Cure skill?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "9. 哪种状态无法";
+			mes "用治疗术解除？";
 			next;
-			if (select("Curse:Silence:Chaos:Blind") == 1)
+			if (select("诅咒:沉默:混乱:黑暗") == 1)
 				set .@cru_t,.@cru_t+10;
 
-			mes "[Gabriel Valentine]";
-			mes "10. What best describes a Crusader?";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "10. 下列哪项最能描述十字军？";
 			next;
-			if (select("One preparing for matrimony.:One preparing for the Holy War.:One preparing consummation.:One preparing potions.") == 2)
+			if (select("准备结婚的人。:准备圣战的人。:准备圆房的人。:准备药水的人。") == 2)
 				set .@cru_t,.@cru_t+10;
 
 		}
-		mes "[Gabriel Valentine]";
-		mes "Good work~";
-		mes "Well, first let me";
-		mes "look at your results.";
+		mes "[加布里埃尔·瓦伦丁]";
+		mes "干得好~";
+		mes "那么，先让我";
+		mes "看看你的成绩。";
 		next;
-		mes "[Gabriel Valentine]";
-		mes " " + strcharinfo(0) + "'s score";
-		mes "is " + .@cru_t + " points...";
+		mes "[加布里埃尔·瓦伦丁]";
+		mes " " + strcharinfo(0) + "的分数";
+		mes "成绩为" + .@cru_t + "点……";
 		if(.@cru_t == 100) {
 			set CRUS_Q, 8;
 			changequest 3011,3013;
-			mes "Superb! Now, it's time for";
-			mes "you to take the next test.";
+			mes "太棒了！现在，该";
+			mes "去接受下一项考验了。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "Go to Prontera Castle";
-			mes "and meet Bliant Piyord.";
-			mes "I will inform him that";
-			mes "he will be testing you next.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "去普隆德拉城堡";
+			mes "见布莱恩特·皮约尔。";
+			mes "我会通知他";
+			mes "由他来进行你的下一项考验。";
 			close;
 		}
 		else if(.@cru_t == 90) {
 			set CRUS_Q, 8;
 			changequest 3011,3013;
-			mes "Well done~ Now, it's time for";
-			mes "you to take the next test.";
+			mes "干得好~ 现在，该";
+			mes "去接受下一项考验了。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "Go to Prontera Castle";
-			mes "and meet Bliant Piyord.";
-			mes "I will inform him that";
-			mes "he will be testing you next.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "去普隆德拉城堡";
+			mes "见布莱恩特·皮约尔。";
+			mes "我会通知他";
+			mes "由他来进行你的下一项考验。";
 			close;
 		}
 		else if (.@cru_t == 80 && CRUS_Q == 7) {
 			set CRUS_Q,8;
 			changequest 3011,3013;
-			mes "Seems like you prepared a lot so I'll let you pass this time.";
-			mes "Hurry now and go take the next test.";
+			mes "看来你准备得很充分，这次我就让你通过。";
+			mes "快去吧，去接受下一项考验。";
 			next;
-			mes "[Gabriel Valentine]";
-			mes "Go to the Prontera Castle and meet Bliant Piyord.";
-			mes "I will inform him to prepare the next test.";
+			mes "[加布里埃尔·瓦伦丁]";
+			mes "去普隆德拉城堡见布利安特·皮约德吧。";
+			mes "我会通知他准备下一项考试。";
 			close;
 		}
 		set CRUS_Q,7;
 		if(checkquest(3011) != -1) {
 			changequest 3011,3012;
 		}
-		mes "Hmmm... What a pity.";
-		mes "Go study some more and";
-		mes "take this test again, okay?";
+		mes "嗯……真可惜。";
+		mes "再去多学习学习，";
+		mes "然后再来参加这项考试，好吗？";
 		next;
-		mes "[Gabriel Valentine]";
-		mes "Don't stress, you need to know a lot in order to pass this test. In any case, I'll be waiting right here. When you think you're ready, come back, alright?";
+		mes "[加百列·瓦伦丁]";
+		mes "别紧张，要通过这项考试，你需要掌握很多知识。总之，我会一直在这里等你。等你觉得自己准备好了，就回来吧，好吗？";
 		close;
 	} 
 	else if(CRUS_Q == 8 || CRUS_Q == 9) {
-		mes "Like I mentioned before, you should go to Prontera Castle and meet with Bliant Piyord to take your next test. Good luck, and become a Crusder soon, alright?";
+		mes "就像我之前说的，你应该去普隆德拉城堡找布利安特·皮约德参加下一项考试。祝你好运，早日成为十字军，好吗？";
 		close;
 	}
 	else if(CRUS_Q == 10) {
-		mes "What are you still doing here? You've already completed all the tests. Go talk to our leader, you're pretty much ready to become a Crusader now.";
+		mes "你怎么还在这里？你已经通过了所有考试。去找我们的首领吧，你现在差不多可以成为十字军了。";
 		next;
-		mes "[Gabriel Valentine]";
-		mes "You will soon join us in our preparations for the Holy War. Continue to live with faith after becoming a Crusader.";
+		mes "[加百列·瓦伦丁]";
+		mes "你很快就能和我们一起为圣战做准备了。成为十字军之后，也要继续怀着信仰生活。";
 		close;
 	}
-	mes "Mmm...?";
-	mes "It seems that you're";
-	mes "an aspiring Crusader...";
-	mes "But, it's not my turn";
-	mes "to test you quite yet.";
+	mes "嗯……？";
+	mes "看来你";
+	mes "是想成为十字军的人……";
+	mes "不过，现在还没轮到我";
+	mes "来考验你。";
 	next;
-	mes "[Gabriel Valentine]";
-	mes "Finish those other tests,";
-	mes "and come to me once you're";
-	mes "instructed. Until then,";
-	mes "I'll see you later~";
+	mes "[加百列·瓦伦丁]";
+	mes "先完成其他考试，";
+	mes "等你接到";
+	mes "指示后再来找我。在那之前，";
+	mes "回头见～";
 	close;
 }
 
 // Crusader: 4th Purification Test
 //============================================================
 -	script	Patron Knight_	-1,{
-	mes "[Bliant Piyord]";
+	mes "[布利安特·皮约德]";
 	mes "Welcome.";
 	if(BaseJob != Job_Swordman) {
 		if(BaseJob == Job_Crusader) {
-			mes "How goes";
-			mes "your training?";
+			mes "你的训练";
+			mes "进展如何？";
 			next;
-			mes "[Bliant Piyord]";
-			mes "Develop your faith. From faith springs strength and discipline. Day after day, train yourself and become a great Crusader.";
+			mes "[布利安特·皮约德]";
+			mes "培养你的信仰。力量与纪律皆源于信仰。日复一日地磨炼自己，成为一位伟大的十字军吧。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "We are Crusaders,";
-			mes "warriors of holiness preparing for the great Holy War that is to come.";
+			mes "我们是十字军，";
+			mes "是为即将到来的伟大圣战做准备的圣洁战士。";
 			next;
-			mes "[Bliant Piyord]";
-			mes "Are you interested";
-			mes "in becoming a Crusader?";
-			mes "We are always waiting";
-			mes "for more capable men and";
-			mes "women to join our ranks.";
+			mes "[布利安特·皮约德]";
+			mes "你有兴趣";
+			mes "成为十字军吗？";
+			mes "我们一直在等待";
+			mes "更多有能力的男男女女";
+			mes "加入我们的行列。";
 			next;
-			mes "[Bliant Piyord]";
-			mes "Train as a Swordsman and come to us when you think you are ready. If you have been called by Odin to become a Crusader, that would be even better.";
+			mes "[布利安特·皮约德]";
+			mes "先作为剑士好好锻炼，等你觉得自己准备好了再来找我们。如果你受到奥丁的召唤，注定要成为十字军，那就更好了。";
 			close;
 		}
-		mes "We are Crusaders,";
-		mes "warriors of holiness preparing for the great Holy War that is to come.";
+		mes "我们是十字军，";
+		mes "是为即将到来的伟大圣战做准备的圣洁战士。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "Even in these relatively peaceful times, our training is ceaseless. We must be ready for the day with the tides of darkness shall rush against mankind...";
+		mes "[布利安特·皮约德]";
+		mes "即使在这相对和平的年代，我们的训练也从未停歇。我们必须做好准备，迎接黑暗浪潮席卷人类的那一天……";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "We are Crusaders,";
-		mes "warriors of holiness preparing for the great Holy War that is to come.";
+		mes "我们是十字军，";
+		mes "是为即将到来的伟大圣战做准备的圣洁战士。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "Are you interested";
-		mes "in becoming a Crusader?";
-		mes "We are always waiting";
-		mes "for more capable men and";
-		mes "women to join our ranks.";
+		mes "[布利安特·皮约德]";
+		mes "你有兴趣";
+		mes "成为十字军吗？";
+		mes "我们一直在等待";
+		mes "更多有能力的男男女女";
+		mes "加入我们的行列。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "To become a Crusader, you must train until you are Job Level 40. For more details, please speak with our leader inside.";
+		mes "[布利安特·皮约德]";
+		mes "要成为十字军，你必须锻炼到Job等级40。想了解详情，请进去和我们的首领谈谈。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "May Odin";
-		mes "be with you...";
+		mes "[布利安特·皮约德]";
+		mes "愿奥丁";
+		mes "与你同在……";
 		close;
 	}
 	else if(CRUS_Q == 8 || CRUS_Q == 9) {
 		if (CRUS_Q == 8) {
-			mes "It's nice";
-			mes "to meet you.";
-			mes "It is now time";
-			mes "for your final test.";
+			mes "很高兴";
+			mes "见到你。";
+			mes "现在是时候";
+			mes "进行你的最终考试了。";
 			next;
-			mes "[Bliant Piyord]";
-			mes "My name is Bliant Piyord and I too, am preparing for the Holy War. It must've been quite a hassle to come all this way.";
+			mes "[布利安特·皮约德]";
+			mes "我叫布利安特·皮约德，我也在为圣战做准备。你大老远赶到这里，一定很辛苦吧。";
 			next;
-			mes "[Bliant Piyord]";
-			mes "This test will gauge your skills in battle. Only those with great fighting ability can become Crusaders.";
+			mes "[布利安特·皮约德]";
+			mes "这项考试会检验你的战斗技巧。只有具备出色战斗能力的人，才能成为十字军。";
 			next;
-			mes "[Bliant Piyord]";
-			mes "To take the battle test, bring";
-			mes "1 ^3355FFHoly Water^000000. This will be used to purify you prior to taking the test.";
+			mes "[布利安特·皮约德]";
+			mes "要参加战斗考试，请带上";
+			mes "1 ^3355FF圣水^000000。它会在考试前用来净化你。";
 			if(checkquest(3013) != -1) {
 				changequest 3013,3014;
 			}
 			next;
-			mes "[Bliant Piyord]";
-			mes "Well then...";
-			mes "Shall we";
-			mes "begin right away?";
-			mes "Or do you need time";
-			mes "to prepare yourself?";
+			mes "[布利安特·皮约德]";
+			mes "那么……";
+			mes "我们";
+			mes "现在就开始吗？";
+			mes "还是需要时间";
+			mes "做些准备？";
 		}
 		else {
-			mes "Are you prepared";
-			mes "for the test now?";
+			mes "你准备好";
+			mes "参加考试了吗？";
 			next;
-			mes "[Bliant Piyord]";
-			mes "Would you like to begin now, or do you still need time to make preparations?";
+			mes "[布利安特·皮约德]";
+			mes "你想现在开始，还是还需要时间准备？";
 		}
 		next;
-		if (select("I would like to begin.:Give me some time to prepare.") == 1) {
+		if (select("我想现在开始:请给我一些准备时间。") == 1) {
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
-				mes "[Bliant Piyord]";
-				mes "Just a second, you do not have a Rosary equipped. As a Crusader, you must always have a Rosary on your person.";
+				mes "[布利安特·皮约德]";
+				mes "等一下，你没有装备幸运珠链。身为十字军，你必须随身携带幸运珠链。";
 				next;
-				mes "[Bliant Piyord]";
-				mes "Come back and take";
-				mes "the test after you";
-				mes "have a Rosary.";
+				mes "[布利安特·皮约德]";
+				mes "等你有了";
+				mes "幸运珠链，";
+				mes "再回来参加考试。";
 				close;
 			}
 			else if(countitem(523) < 1) {
-				mes "[Bliant Piyord]";
-				mes "For the battle test, please prepare one ^3355FFHoly water^000000.";
-				mes "I told you just to purify the candidates.";
+				mes "[布利安特·皮约德]";
+				mes "参加战斗考试前，请准备1瓶^3355FF圣水^000000。";
+				mes "我告诉过你，这只是用来净化应试者的。";
 				next;
-				mes "[Bliant Piyord]";
-				mes "Get prepares and come back to here.";
-				mes "I will wait for you.";
+				mes "[布利安特·皮约德]";
+				mes "去做好准备，然后再回来这里。";
+				mes "我会等你。";
 				close;
 			}
 			delitem 523, 1; //Holy Water
-			mes "[Bliant Piyord]";
-			mes "Then, I'll start";
-			mes "the test. You will";
-			mes "be purified with the";
-			mes "Holy Water you prepared.";
+			mes "[布利安特·皮约德]";
+			mes "那么，我开始";
+			mes "考试了。你将";
+			mes "用你准备的";
+			mes "圣水接受净化。";
 			next;
-			mes "[Bliant Piyord]";
+			mes "[布利安特·皮约德]";
 			mes "...............";
 			next;
-			mes "[Bliant Piyord]";
-			mes "Let's begin.";
-			mes "Go and enter";
-			mes "the waiting room.";
-			mes "Defeat the monsters";
-			mes "that appear in";
-			mes "the 4 stages.";
+			mes "[布利安特·皮约德]";
+			mes "开始吧。";
+			mes "进去";
+			mes "等候室吧。";
+			mes "击败";
+			mes "出现在";
+			mes "4个关卡中的怪物。";
 			close2;
 			warp "job_cru",24,169;
 			end;
 		}
-		mes "[Bliant Piyord]";
-		mes "Prepare 1 ^3355FFHoly Water^000000 to take the battle test. As I've said, it will be used to purify you prior to taking the test.";
+		mes "[布利安特·皮约德]";
+		mes "要参加战斗考试，请准备1瓶^3355FF圣水^000000。正如我所说，它会在考试前用来净化你。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "Come back and take";
-		mes "the test after you";
-		mes "have prepared";
-		mes "1 Holy Water.";
-		mes "I shall be";
+		mes "[布利安特·皮约德]";
+		mes "准备好";
+		mes "1瓶圣水后，";
+		mes "再回来";
+		mes "参加考试。";
+		mes "我会等候。";
 		mes "waiting.";
 		close;
 	} 
 	else if(CRUS_Q == 10) {
 		mes "Congratulations.";
-		mes "You have completed";
-		mes "all the tests to";
-		mes "become a Crusader.";
+		mes "你已经完成了";
+		mes "成为十字军所需的";
+		mes "全部考试。";
 		next;
-		mes "[Bliant Piyord]";
-		mes "Go talk to our";
-		mes "leader inside.";
-		mes "We welcome you into";
-		mes "the ranks of those";
-		mes "preparing for the";
-		mes "coming Holy War.";
+		mes "[布利安特·皮约德]";
+		mes "进去和我们的";
+		mes "首领谈谈吧。";
+		mes "欢迎你加入";
+		mes "我们的行列，";
+		mes "与我们一起为";
+		mes "即将到来的圣战做准备。";
 		close;
 	}
-	mes "Are you not one of the ones in the process of becoming a Crusader?";
+	mes "你不就是正在努力成为十字军的人之一吗？";
 	next;
-	mes "[Bliant Piyord]";
-	mes "It's not your turn";
-	mes "to take my test yet.";
-	mes "Come back after taking";
-	mes "all the other tests.";
+	mes "[布利安特·皮约德]";
+	mes "现在还没轮到你";
+	mes "参加我的考试。";
+	mes "等完成其他";
+	mes "所有考试后再来吧。";
 	next;
-	mes "[Bliant Piyord]";
-	mes "I'll see you soon.";
-	mes "May Odin's blessings";
-	mes "be with you.";
+	mes "[布利安特·皮约德]";
+	mes "我们很快再见。";
+	mes "愿奥丁的祝福";
+	mes "与你同在。";
 	close;
 }
 
@@ -980,60 +980,60 @@ prt_church,95,127,3	script	Crusader	745,{
 //----------------------------------------------------------------------------
 // Endurance Test
 //----------------------------------------------------------------------------
-job_cru,1,1,1	script	Summoner#cr1	-1,{
+job_cru,1,1,1	script	召唤师#cr1	-1,{
 OnTimer300000:
-	donpcevent "Summoner#cr1::OnReset";
+	donpcevent "召唤师#cr1::OnReset";
 	end;
 
 OnTimer300500:
-	donpcevent "Summoner#cr1::OnEnd";
+	donpcevent "召唤师#cr1::OnEnd";
 	end;
 
 OnTimer301000:
-	donpcevent "Summoner#cr1::OnStart";
+	donpcevent "召唤师#cr1::OnStart";
 	stopnpctimer;
 	end;
 
 OnInit:
-	enablenpc "Summoner#cr1";
-	monster "job_cru",94,45,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,55,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,65,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,75,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,85,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,95,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,45,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,55,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,65,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,75,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,85,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,95,"Mandragora",1020,1,"Summoner#cr1::OnDead";
+	enablenpc "召唤师#cr1";
+	monster "job_cru",94,45,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,55,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,65,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,75,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,85,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,95,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,45,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,55,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,65,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,75,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,85,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,95,"Mandragora",1020,1,"召唤师#cr1::OnDead";
 	initnpctimer;
 	end;
 
 OnStart:
-	enablenpc "Summoner#cr1";
-	monster "job_cru",94,45,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,55,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,65,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,75,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,85,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",94,95,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,45,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,55,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,65,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,75,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,85,"Mandragora",1020,1,"Summoner#cr1::OnDead";
-	monster "job_cru",101,95,"Mandragora",1020,1,"Summoner#cr1::OnDead";
+	enablenpc "召唤师#cr1";
+	monster "job_cru",94,45,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,55,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,65,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,75,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,85,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",94,95,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,45,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,55,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,65,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,75,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,85,"Mandragora",1020,1,"召唤师#cr1::OnDead";
+	monster "job_cru",101,95,"Mandragora",1020,1,"召唤师#cr1::OnDead";
 	initnpctimer;
 	end;
 
 OnReset:
-	killmonster "job_cru","Summoner#cr1::OnDead";
+	killmonster "job_cru","召唤师#cr1::OnDead";
 	end;
 
 OnEnd:
-	disablenpc "Summoner#cr1";
+	disablenpc "召唤师#cr1";
 	end;
 
 OnDead:
@@ -1041,50 +1041,50 @@ OnDead:
 	end;
 }
 
-job_cru,1,2,1	script	Summoner#cr2	-1,{
+job_cru,1,2,1	script	召唤师#cr2	-1,{
 OnTimer345000:
-	donpcevent "Summoner#cr2::OnReset";
+	donpcevent "召唤师#cr2::OnReset";
 	end;
 
 OnTimer345500:
-	donpcevent "Summoner#cr2::OnEnd";
+	donpcevent "召唤师#cr2::OnEnd";
 	end;
 
 OnTimer346000:
-	donpcevent "Summoner#cr2::OnStart";
+	donpcevent "召唤师#cr2::OnStart";
 	stopnpctimer;
 	end;
 
 OnInit:
-	enablenpc "Summoner#cr2";
-	monster "job_cru",98,50,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",92,60,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",104,60,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",98,70,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",92,80,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",104,90,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",98,90,"Flora",1118,1,"Summoner#cr2::OnDead";
+	enablenpc "召唤师#cr2";
+	monster "job_cru",98,50,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",92,60,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",104,60,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",98,70,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",92,80,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",104,90,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",98,90,"Flora",1118,1,"召唤师#cr2::OnDead";
 	initnpctimer;
 	end;
 
 OnStart:
-	enablenpc "Summoner#cr2";
-	monster "job_cru",98,50,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",92,60,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",104,60,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",98,70,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",92,80,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",104,90,"Flora",1118,1,"Summoner#cr2::OnDead";
-	monster "job_cru",98,90,"Flora",1118,1,"Summoner#cr2::OnDead";
+	enablenpc "召唤师#cr2";
+	monster "job_cru",98,50,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",92,60,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",104,60,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",98,70,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",92,80,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",104,90,"Flora",1118,1,"召唤师#cr2::OnDead";
+	monster "job_cru",98,90,"Flora",1118,1,"召唤师#cr2::OnDead";
 	initnpctimer;
 	end;
 
 OnReset:
-	killmonster "job_cru","Summoner#cr2::OnDead";
+	killmonster "job_cru","召唤师#cr2::OnDead";
 	end;
 
 OnEnd:
-	disablenpc "Summoner#cr2";
+	disablenpc "召唤师#cr2";
 	end;
 
 OnDead:
@@ -1092,52 +1092,52 @@ OnDead:
 	end;
 }
 
-job_cru,1,3,1	script	Summoner#cr3	-1,{
+job_cru,1,3,1	script	召唤师#cr3	-1,{
 OnTimer345000:
-	donpcevent "Summoner#cr3::OnReset";
+	donpcevent "召唤师#cr3::OnReset";
 	end;
 
 OnTimer345500:
-	donpcevent "Summoner#cr3::OnEnd";
+	donpcevent "召唤师#cr3::OnEnd";
 	end;
 
 OnTimer346000:
-	donpcevent "Summoner#cr3::OnStart";
+	donpcevent "召唤师#cr3::OnStart";
 	stopnpctimer;
 	end;
 
 OnInit:
-	enablenpc "Summoner#cr3";
-	monster "job_cru",92,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",92,70,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,70,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,80,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",92,90,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,90,"Greatest General",1277,1,"Summoner#cr3::OnDead";
+	enablenpc "召唤师#cr3";
+	monster "job_cru",92,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",92,70,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,70,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,80,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",92,90,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,90,"Greatest General",1277,1,"召唤师#cr3::OnDead";
 	Initnpctimer;
 	end;
 
 OnStart:
-	enablenpc "Summoner#cr3";
-	monster "job_cru",92,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,50,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",92,70,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,70,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,80,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",92,90,"Greatest General",1277,1,"Summoner#cr3::OnDead";
-	monster "job_cru",104,90,"Greatest General",1277,1,"Summoner#cr3::OnDead";
+	enablenpc "召唤师#cr3";
+	monster "job_cru",92,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,50,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",92,70,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,70,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,80,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",92,90,"Greatest General",1277,1,"召唤师#cr3::OnDead";
+	monster "job_cru",104,90,"Greatest General",1277,1,"召唤师#cr3::OnDead";
 	Initnpctimer;
 	end;
 
 OnReset:
-	killmonster "job_cru","Summoner#cr3::OnDead";
+	killmonster "job_cru","召唤师#cr3::OnDead";
 	end;
 
 OnEnd:
-	disablenpc "Summoner#cr3";
+	disablenpc "召唤师#cr3";
 	end;
 
 OnDead:
@@ -1145,58 +1145,58 @@ OnDead:
 	end;
 }
 
-job_cru,1,4,1	script	Summoner#cr4	-1,{
+job_cru,1,4,1	script	召唤师#cr4	-1,{
 OnTimer345000:
-	donpcevent "Summoner#cr4::OnReset";
+	donpcevent "召唤师#cr4::OnReset";
 	end;
 
 OnTimer345500:
-	donpcevent "Summoner#cr4::OnEnd";
+	donpcevent "召唤师#cr4::OnEnd";
 	end;
 
 OnTimer346000:
-	donpcevent "Summoner#cr4::OnStart";
+	donpcevent "召唤师#cr4::OnStart";
 	stopnpctimer;
 	end;
 
 OnInit:
-	enablenpc "Summoner#cr4";
-	monster "job_cru",98,50,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,55,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,60,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,65,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,70,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,75,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,80,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,85,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,90,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",90,34,"Mushroom",1182,1,"Summoner#cr3::OnDead";
-	monster "job_cru",105,34,"Mushroom",1182,1,"Summoner#cr3::OnDead";
+	enablenpc "召唤师#cr4";
+	monster "job_cru",98,50,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,55,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,60,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,65,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,70,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,75,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,80,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,85,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,90,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",90,34,"Mushroom",1182,1,"召唤师#cr3::OnDead";
+	monster "job_cru",105,34,"Mushroom",1182,1,"召唤师#cr3::OnDead";
 	initnpctimer;
 	end;
 
 OnStart:
-	enablenpc "Summoner#cr4";
-	monster "job_cru",98,50,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,55,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,60,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,65,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,70,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,75,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,80,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,85,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",98,90,"Familiar",1005,1,"Summoner#cr3::OnDead";
-	monster "job_cru",90,34,"Mushroom",1182,1,"Summoner#cr3::OnDead";
-	monster "job_cru",105,34,"Mushroom",1182,1,"Summoner#cr3::OnDead";
+	enablenpc "召唤师#cr4";
+	monster "job_cru",98,50,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,55,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,60,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,65,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,70,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,75,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,80,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,85,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",98,90,"Familiar",1005,1,"召唤师#cr3::OnDead";
+	monster "job_cru",90,34,"Mushroom",1182,1,"召唤师#cr3::OnDead";
+	monster "job_cru",105,34,"Mushroom",1182,1,"召唤师#cr3::OnDead";
 	initnpctimer;
 	end;
 
 OnReset:
-	killmonster "job_cru","Summoner#cr4::OnDead";
+	killmonster "job_cru","召唤师#cr4::OnDead";
 	end;
 
 OnEnd:
-	disablenpc "Summoner#cr4";
+	disablenpc "召唤师#cr4";
 	end;
 
 OnDead:
@@ -1207,36 +1207,36 @@ OnDead:
 //----------------------------------------------------------------------------
 // Purification Test
 //----------------------------------------------------------------------------
-job_cru,24,187,4	script	Patron Knight#2	751,{
-	mes "[Bliant Piyord]";
+job_cru,24,187,4	script	守护骑士#2	751,{
+	mes "[布利安特·皮约德]";
 	mes "Welcome.";
-	mes "You will take";
-	mes "the last test here.";
-	mes "If you are ready for";
-	mes "the test, enter the";
-	mes "waiting room.";
+	mes "你将在这里";
+	mes "参加最后一项考试。";
+	mes "如果你准备好";
+	mes "参加考试，就进入";
+	mes "等候室吧。";
 	next;
-	mes "[Bliant Piyord]";
-	mes "Only one person can take the test at a time. If someone else is already testing, please wait until the testing area is made available once again.";
+	mes "[布利安特·皮约德]";
+	mes "一次只能有一人参加考试。如果已经有人在考试，请等待考试区域再次开放。";
 	next;
-	mes "[Bliant Piyord]";
-	mes "Each person will get 4 minutes to complete the test. If you wish to leave in the middle of the test, please disconnect from the game.";
+	mes "[布利安特·皮约德]";
+	mes "每人有4分钟完成考试。如果你想在考试中途离开，请断开游戏连接。";
 	close;
 }
 
-job_cru,24,187,2	script	Waiting Room#cr1	700,{
+job_cru,24,187,2	script	等候室#cr1	700,{
 	end;
 
 OnInit:
-	//disablenpc  "Waiting Room#cr1";
-	hideonnpc "Waiting Room#cr1";
+	//disablenpc  "等候室#cr1";
+	hideonnpc "等候室#cr1";
 	waitingroom "Waiting Room",20,"Waiting Room#cr1::OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
 OnStartArena:
 	warpwaitingpc "job_cru",168,21;
-	donpcevent "Monster Summon#cr0::OnStart";
+	donpcevent "怪物召唤#cr0::OnStart";
 	disablewaitingroomevent;
 	end;
 
@@ -1245,54 +1245,54 @@ OnStart:
 	end;
 }
 
-job_cru,168,17,0	script	Zombie Guide	-1,2,2,{
+job_cru,168,17,0	script	僵尸向导	-1,2,2,{
 OnTouch_:
-	mes "[Bliant Piyord]";
-	mes "Go forth and defeat all";
-	mes "the monsters that appear.";
-	mes "You will not pass if any";
-	mes "are remaining.";
+	mes "[布利安特·皮约德]";
+	mes "去吧，击败所有";
+	mes "出现的怪物。";
+	mes "只要还有怪物";
+	mes "残留，你就无法通过。";
 	next;
-	mes "[Bliant Piyord]";
-	mes "You will be given";
-	mes "4 minutes. Go forth";
-	mes "and do your best...";
+	mes "[布利安特·皮约德]";
+	mes "你会有";
+	mes "4分钟。去吧，";
+	mes "尽力而为……";
 	close;
 }
 
-job_cru,2,1,1	script	Monster Summon#cr0	-1,{
+job_cru,2,1,1	script	怪物召唤#cr0	-1,{
 OnInit:
-	disablenpc "Monster Summon#cr0";
+	disablenpc "怪物召唤#cr0";
 	end;
 
 OnStart:
 	set .MyMonsterCount,0;
-	enablenpc "Monster Summon#cr0";
-	donpcevent "Monster Summon#cr1::OnStart";
-	donpcevent "Monster Summon#cr2::OnStart";
-	donpcevent "Monster Summon#cr3::OnStart";
-	donpcevent "Monster Summon#cr4::OnStart";
-	donpcevent "Monster Summon#cr6::OnStart";
+	enablenpc "怪物召唤#cr0";
+	donpcevent "怪物召唤#cr1::OnStart";
+	donpcevent "怪物召唤#cr2::OnStart";
+	donpcevent "怪物召唤#cr3::OnStart";
+	donpcevent "怪物召唤#cr4::OnStart";
+	donpcevent "怪物召唤#cr6::OnStart";
 	end;
 
 OnMonster1:
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,45,"Zombie",1015,1,"Monster Summon#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,45,"Zombie",1015,1,"怪物召唤#cr0::OnDead";
 	end;
 
 OnMonster2:
-	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"Monster Summon#cr0::OnDead";
+	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,80,"Soldier Skeleton",1028,1,"怪物召唤#cr0::OnDead";
 	end;
 
 OnMonster3:
-	monster "job_cru",168,110,"Archer Skeleton",1016,1,"Monster Summon#cr0::OnDead";
-	monster "job_cru",168,115,"Mummy",1041,1,"Monster Summon#cr0::OnDead";
+	monster "job_cru",168,110,"Archer Skeleton",1016,1,"怪物召唤#cr0::OnDead";
+	monster "job_cru",168,115,"Mummy",1041,1,"怪物召唤#cr0::OnDead";
 	end;
 
 OnDead:
@@ -1304,129 +1304,129 @@ OnDead:
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr0";
+	disablenpc "怪物召唤#cr0";
 	end;
 
 OnReset:
-	killmonster "job_cru","Monster Summon#cr0::OnDead";
+	killmonster "job_cru","怪物召唤#cr0::OnDead";
 	end;
 }
 
-job_cru,168,45,0	script	Monster Summon#cr1	-1,15,1,{
+job_cru,168,45,0	script	怪物召唤#cr1	-1,15,1,{
 OnInit:
-	disablenpc "Monster Summon#cr1";
+	disablenpc "怪物召唤#cr1";
 	end;
 
 OnTouch_:
-	donpcevent "Monster Summon#cr0::OnMonster1";
-	donpcevent "Monster Summon#cr1::OnEnd";
+	donpcevent "怪物召唤#cr0::OnMonster1";
+	donpcevent "怪物召唤#cr1::OnEnd";
 	end;
 
 OnStart:
-	enablenpc "Monster Summon#cr1";
+	enablenpc "怪物召唤#cr1";
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr1";
+	disablenpc "怪物召唤#cr1";
 	end;
 }
 
-job_cru,168,80,0	script	Monster Summon#cr2	-1,15,1,{
+job_cru,168,80,0	script	怪物召唤#cr2	-1,15,1,{
 OnInit:
-	disablenpc "Monster Summon#cr2";
+	disablenpc "怪物召唤#cr2";
 	end;
 
 OnTouch_:
-	donpcevent "Monster Summon#cr0::OnMonster2";
-	donpcevent "Monster Summon#cr2::OnEnd";
+	donpcevent "怪物召唤#cr0::OnMonster2";
+	donpcevent "怪物召唤#cr2::OnEnd";
 	end;
 
 OnStart:
-	enablenpc "Monster Summon#cr2";
+	enablenpc "怪物召唤#cr2";
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr2";
+	disablenpc "怪物召唤#cr2";
 	end;
 }
 
-job_cru,165,115,0	script	Monster Summon#cr3	-1,15,1,{
+job_cru,165,115,0	script	怪物召唤#cr3	-1,15,1,{
 OnInit:
-	disablenpc "Monster Summon#cr3";
+	disablenpc "怪物召唤#cr3";
 	end;
 
 OnTouch_:
-	donpcevent "Monster Summon#cr0::OnMonster3";
-	donpcevent "Monster Summon#cr3::OnEnd";
+	donpcevent "怪物召唤#cr0::OnMonster3";
+	donpcevent "怪物召唤#cr3::OnEnd";
 	end;
 
 OnStart:
-	enablenpc "Monster Summon#cr3";
+	enablenpc "怪物召唤#cr3";
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr3";
+	disablenpc "怪物召唤#cr3";
 	end;
 }
 
-job_cru,168,150,0	script	Monster Summon#cr4	-1,15,1,{
+job_cru,168,150,0	script	怪物召唤#cr4	-1,15,1,{
 OnInit:
-	disablenpc "Monster Summon#cr4";
+	disablenpc "怪物召唤#cr4";
 	end;
 
 OnTouch_:
-	monster "job_cru",168,150,strcharinfo(0),1036,1,"Monster Summon#cr4-a::OnDead";
-	donpcevent "Monster Summon#cr4::OnEnd";
+	monster "job_cru",168,150,strcharinfo(0),1036,1,"怪物召唤#cr4-a::OnDead";
+	donpcevent "怪物召唤#cr4::OnEnd";
 	end;
 
 OnDead:
-	donpcevent "Monster Summon#cr5::OnStart";
+	donpcevent "怪物召唤#cr5::OnStart";
 	end;
 
 OnStart:
-	enablenpc "Monster Summon#cr4";
+	enablenpc "怪物召唤#cr4";
 	end;
 
 OnReset:
-	killmonster "job_cru","Monster Summon#cr4-a::OnDead";
+	killmonster "job_cru","怪物召唤#cr4-a::OnDead";
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr4";
+	disablenpc "怪物召唤#cr4";
 	end;
 
 }
 
-job_cru,168,150,0	script	Monster Summon#cr4-a	-1,{
+job_cru,168,150,0	script	怪物召唤#cr4-a	-1,{
 OnDead:
-	donpcevent "Monster Summon#cr5::OnStart";
+	donpcevent "怪物召唤#cr5::OnStart";
 	end;
 }
 
-job_cru,2,2,1	script	Monster Summon#cr6	-1,{
+job_cru,2,2,1	script	怪物召唤#cr6	-1,{
 OnTimer241000:
 	areawarp "job_cru",160,14,175,178,"job_cru",24,169;
-	donpcevent "Monster Summon#cr0::OnReset";
-	donpcevent "Monster Summon#cr4::OnReset";
-	donpcevent "Monster Summon#cr0::OnEnd";
-	donpcevent "Monster Summon#cr4::OnEnd";
-	donpcevent "Monster Summon#cr5::OnEnd";
-	donpcevent "Monster Summon#cr6::OnStop";
-	donpcevent "Monster Summon#cr6::OnEnd";
-	donpcevent "Waiting Room#cr1::OnStart";
+	donpcevent "怪物召唤#cr0::OnReset";
+	donpcevent "怪物召唤#cr4::OnReset";
+	donpcevent "怪物召唤#cr0::OnEnd";
+	donpcevent "怪物召唤#cr4::OnEnd";
+	donpcevent "怪物召唤#cr5::OnEnd";
+	donpcevent "怪物召唤#cr6::OnStop";
+	donpcevent "怪物召唤#cr6::OnEnd";
+	donpcevent "等候室#cr1::OnStart";
 	end;
 
 OnInit:
-	disablenpc "Monster Summon#cr6";
+	disablenpc "怪物召唤#cr6";
 	end;
 
 OnStart:
-	enablenpc "Monster Summon#cr6";
+	enablenpc "怪物召唤#cr6";
 	initnpctimer;
 	end;
 
 OnEnd:
-	disablenpc "Monster Summon#cr6";
+	disablenpc "怪物召唤#cr6";
 	end;
 
 OnStop:

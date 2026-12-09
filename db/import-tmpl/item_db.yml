@@ -545,3 +545,35 @@ Header:
 #    Gender: Female
 #  - Id: 5735
 #    Gender: Female
+
+Body:
+  - Id: 601
+    AegisName: Wing_Of_Fly
+    Name: Fly Wing
+    Type: DelayConsume
+    Buy: 250
+    Weight: 0
+    Flags:
+      BuyingStore: true
+    Script: |
+      itemskill "AL_TELEPORT",1;
+  - Id: 602
+    AegisName: Wing_Of_Butterfly
+    Name: Butterfly Wing
+    Type: DelayConsume
+    Buy: 1000
+    Weight: 0
+    Flags:
+      BuyingStore: true
+    Script: |
+      itemskill "AL_TELEPORT",3;
+  - Id: 50000
+    AegisName: Universal_Job_Book
+    Name: Universal Job Book
+    Type: Usable
+    Buy: 0
+    Weight: 0
+    Flags:
+      NoConsume: true
+    Script: |
+      callfunc "F_UniversalJobChanger";

@@ -26,68 +26,68 @@ function	script	F_Okolnir	{
 	set .@GID, GetCastleData(strnpcinfo(4),1);
 	if (getcharid(2) == .@GID) {
 		if (getd("$siz_"+.@sub$+"_on") == 0) {
-			mes "[Guide]";
-			mes "This castle has a hidden secret.";
-			mes "That is the ^4d4dff'Okolnir'^000000.";
+			mes "[向导]";
+			mes "这座城堡里隐藏着不为人知的秘密。";
+			mes "那就是^4d4dff'奥科尼尔'^000000。";
 			next;
-			switch(select("About Okolnir.:Go to Okolnir.:Cancel.")) {
+			switch(select("关于奥克尔尼尔。:前往奥克尔尼尔。:取消。")) {
 			case 1:
-				mes "[Guide]";
-				mes "Okolnir is a kind of virtual realm...";
-				mes "I don't know how Okolnir exists, but I guess only Valkyrie knows.";
+				mes "[向导]";
+				mes "奥克尔尼尔是一种虚幻的领域......";
+				mes "我不知道奥科尔尼尔是怎么存在的，恐怕只有瓦尔基里才知道吧。";
 				next;
-				mes "[Guide]";
-				mes "As you know this is a place to test the adventurers made by Valkyrie...";
-				mes "...you know the qualifications to enter Okolnir.";
+				mes "[向导]";
+				mes "如你所知，这里是女武神瓦尔基里设立的考验冒险者的地方......";
+				mes "...你知道进入奥科尔尼尔的资格吧。";
 				next;
-				select("Qualifications?");
-				mes "[Guide]";
-				mes "Yes, Valkyrie definitely prefers strong adventurers.";
-				mes "Only the qualified can enter Okolnir and Valhalla.";
+				select("资格吗？");
+				mes "[向导]";
+				mes "是的，瓦尔基里果然更青睐强大的冒险者。";
+				mes "唯有具备资格者方能进入奥克尔尼尔与瓦尔哈拉。";
 				next;
-				mes "[Guide]";
-				mes "It only opens when everyone comes together to work it out.";
-				mes "The key is in the castle.";
+				mes "[向导]";
+				mes "只有大家齐心协力一起破解，它才会打开。";
+				mes "钥匙就在城堡里。";
 				next;
-				mes "[Guide]";
-				mes "If a castle's ^4d4dffeconomy is over 65 and defense also over 30^000000, this will be acceptable to access Okolnir.";
+				mes "[向导]";
+				mes "如果城池的^4d4dff经济值超过65且防御值也超过30^000000，就可以进入奥科尔尼尔。";
 				next;
-				mes "[Guide]";
-				mes "And, if you pass all of the tests given by Valkyrie in Okolnir!";
-				mes "You will also receive a mysterious gift.";
+				mes "[向导]";
+				mes "而且，如果你通过了奥科尔尼尔的瓦尔基里所设下的全部试炼！";
+				mes "你还将收到一份神秘的礼物。";
 				next;
-				mes "[Guide]";
-				mes "Would you like to try to enter here?";
+				mes "[向导]";
+				mes "你想试着进入这里吗？";
 				close;
 			case 2:
 				set .@Defence,GetCastleData(strnpcinfo(4),3);
 				set .@Economy,GetCastleData(strnpcinfo(4),2);
 				if ((.@Economy > 64) && (.@Defence > 29)) {
-					mes "[Guide]";
-					mes "Great! Economy and Defense are OK.";
-					mes "You can enter Okolnir now....";
-					mes "Do you want to go there?";
+					mes "[向导]";
+					mes "太棒了！经济度和防御度都没问题。";
+					mes "现在可以进入奥克尼尔了......";
+					mes "你想去那里吗？";
 					next;
-					switch(select("Sure let's go there.:No.")) {
+					switch(select("好啊，我们去那里吧。:不去。")) {
 					case 1:
 						if (countitem(7839)) delitem 7839,countitem(7839); //Crystal_Key
-						mes "[Guide]";
+						mes "[向导]";
 						mes "Ok......";
-						mes "Please follow me...";
+						mes "请跟我来......";
 						close2;
 						warp "que_q"+.@sub$,346,32;
 						end;
 					case 2:
-						mes "[Guide]";
-						mes "You can try this anytime in the future...";
-						mes "If you are ready to protect this castle.";
+						mes "[向导]";
+						mes "以后随时都可以再来试试......";
+						mes "如果你已经准备好守护这座城池了。";
 						close;
 					}
 				}
 				else {
-					mes "[Guide]";
-					mes "You are not qualified yet.";
-					mes "Please develop your castle more...";
+					mes "[向导]";
+					mes "你目前还不具备资格。";
+					mes "请把你们的城堡建设得更加繁荣吧......";
 					close;
 				}
 			case 3:
@@ -95,46 +95,46 @@ function	script	F_Okolnir	{
 			}
 		}
 		else if (getd("$siz_"+.@sub$+"_on") == 1) {
-			mes "[Guide]";
-			mes "... OK...";
-			mes "Good luck.";
+			mes "[向导]";
+			mes "...好吧...";
+			mes "祝你好运。";
 			next;
-			switch(select("Enter now.:No.")) {
+			switch(select("现在进入。:不了。")) {
 			case 1:
 				if (countitem(7839) > 0) {
 					delitem 7839,countitem(7839); //Crystal_Key
 				}
-				mes "[Guide]";
-				mes "Hope you get everything you want...";
+				mes "[向导]";
+				mes "希望你能如愿以偿......";
 				close2;
 				warp "que_q"+.@sub$,346,32;
 				end;
 			case 2:
-				mes "[Guide]";
-				mes "Really?";
-				mes "Sorry to hear that.";
+				mes "[向导]";
+				mes "真的吗？";
+				mes "听到这事真令人难过。";
 				close;
 			}
 		}
 		else if (getd("$siz_"+.@sub$+"_on") == 2) {
-			mes "[Guide]";
-			mes "Building Okolnir needs quite a long time.";
-			mes "....even though it's only virtual...";
+			mes "[向导]";
+			mes "建造奥科尔尼尔需要相当长的时间。";
+			mes "......虽然只是虚拟的......";
 			next;
-			mes "[Guide]";
-			mes "It takes about 12 - 13 hours to create the virtual realm.";
+			mes "[向导]";
+			mes "创造虚拟领域大约需要12到13个小时。";
 			close;
 		}
 		else {
-			mes "[Guide]";
-			mes "You'll have to wait.";
+			mes "[向导]";
+			mes "你得等一等。";
 			close;
 		}
 	}
 	else {
-		mes "[Guide]";
-		mes "... I've never seen you before.";
-		mes "You are strangers here. You'd better get out of here right now.";
+		mes "[向导]";
+		mes "...我以前从没见过你。";
+		mes "你们是外地人吧。最好立刻离开这里。";
 		close;
 	}
 	end;
@@ -175,10 +175,10 @@ que_qsch05,345,23,0	warp	Gate02#gq_sch05	1,1,schg_cas05,369,306
 	if (getcharid(2) == .@GID) {
 		cutin "wish_maiden31",1;
 		if (is_guild_leader() == true) {
-			mes "[Wish Maiden]";
-			mes "I am... Wish maiden.";
-			mes "Mourning in this virtual realm, Okolnir.";
-			mes "On behalf of the humanbeings who defeated God here.";
+			mes "[许愿少女]";
+			mes "我是......许愿少女。";
+			mes "在这名为奥科尼尔的虚幻领域中哀悼。";
+			mes "代表在此击败神明的人类。";
 			next;
 			if (compare(.@sub$,"aru")) {
 				setarray .@n, 7835,1,7836,1,7837,1,7838,1,2513,1,7291,10,7293,10,7063,100,985,20;
@@ -191,47 +191,47 @@ que_qsch05,345,23,0	warp	Gate02#gq_sch05	1,1,schg_cas05,369,306
 			}
 			if (.@check >= 9) {
 				cutin "wish_maiden11",1;
-				mes "[Wish Maiden]";
-				mes "Are you ready to endure the trials to get the Goddess' glory?";
+				mes "[许愿少女]";
+				mes "你准备好承受试炼以获得女神的荣耀了吗？";
 				next;
-				switch(select("Yes, I am:Sorry, I'll try later")) {
+				switch(select("是的，我准备好了:抱歉，我等会再试")) {
 				case 1:
 					cutin "wish_maiden12",1;
-					mes "[Wish Maiden]";
-					mes "I will test whether or not you deserve the Goddess shine...";
-					mes "Isn't it simple?";
+					mes "[许愿少女]";
+					mes "让我来考验一下，你是否配得上女神的光辉......";
+					mes "这不是很简单的事吗？";
 					next;
-					mes "[Wish Maiden]";
-					mes "Okolnir is a virtual place.";
-					mes "There is no room for error there.";
-					mes "^ff0000You only have one hour.^000000";
+					mes "[许愿少女]";
+					mes "奥克尔尼尔是一个虚幻的场所。";
+					mes "那里容不得半点差错。";
+					mes "^ff0000你只有一个小时的时间。^000000";
 					next;
 					cutin "wish_maiden31",1;
-					mes "[Wish Maiden]";
-					mes "If you have not finished in that time, Okolnir will be destroyed, and I will go to rest.";
-					mes "You will have to wait again...";
+					mes "[许愿少女]";
+					mes "如果在那段时间内未能完成，奥科尔尼尔将会毁灭，而我也会回去安息。";
+					mes "你又得再等一会儿了......";
 					next;
-					mes "[Wish Maiden]";
-					mes "Are you ready to go through?";
-					mes "^4d4dffYou need to have 16 to 20 members present^000000.";
+					mes "[许愿少女]";
+					mes "你准备好通过这里了吗？";
+					mes "^4d4dff在场需要有16到20名成员^000000。";
 					next;
 					cutin "wish_maiden11",1;
-					mes "[Wish Maiden]";
-					mes "I will open the gate of Okolnir if your members are ready.";
+					mes "[许愿少女]";
+					mes "如果你们的成员都准备好了，我就开启奥科尼尔之门。";
 					next;
-					switch(select("We are ready.:We need more time.")) {
+					switch(select("我们已经准备好了。:我们还需要更多时间。")) {
 					case 1:
 						set .@saram,getmapusers("que_q"+.@sub$);
 						if (((.@saram > 15) && (.@saram < 21))) {
 							cutin "wish_maiden12",1;
-							mes "[Wish Maiden]";
-							mes "Now I will open the gate of Okolnir where I am.";
-							mes "I will wait for you on the top of Okolnir...";
+							mes "[许愿少女]";
+							mes "现在我将在此地开启奥克尼尔之门。";
+							mes "我会在奥科尼尔的顶端等着你们......";
 							next;
-							mes "[Wish Maiden]";
-							mes "I hope that you can complete all of the trials before the virtual Okolnir is destroyed...";
-							mes "Good luck.";
-							mapannounce "que_q"+.@sub$,"Wish Maiden: The gate of Okolnir is open! Don't forget you only have one hour.",bc_map,"0x00ff00";
+							mes "[许愿少女]";
+							mes "希望你能在虚拟的奥科尔尼尔毁灭之前，顺利完成所有试炼......";
+							mes "祝你好运。";
+							mapannounce "que_q"+.@sub$,"许愿少女：奥科尔尼尔之门已经开启！别忘了你们只有一个小时的时间。",bc_map,"0x00ff00";
 							close2;
 							setd "$@gqse_"+.@sub$+"_pcc",.@saram;
 							setd "$siz_"+.@sub$+"_on",1;
@@ -243,100 +243,100 @@ que_qsch05,345,23,0	warp	Gate02#gq_sch05	1,1,schg_cas05,369,306
 						}
 						else {
 							cutin "wish_maiden13",1;
-							mes "[Wish Maiden]";
-							mes "You need to have 16 to 20 members present to open the gate of Okolnir.";
-							mes "Come back when you are ready.";
+							mes "[许愿少女]";
+							mes "需要有16到20名成员在场才能开启奥科尔尼尔之门。";
+							mes "准备好了再来。";
 							close2;
 						}
 						break;
 					case 2:
 						cutin "wish_maiden13",1;
-						mes "[Wish Maiden]";
-						mes "Don't hesitate to try.";
-						mes "You should catch the chance when it comes to you.";
-						mes "Just gather your fellow members.";
+						mes "[许愿少女]";
+						mes "别犹豫，尽管试试看。";
+						mes "机会来临时你可得好好抓住。";
+						mes "只要把你的同伴们召集起来就好。";
 						close2;
 					}
 					break;
 				case 2:
 					cutin "wish_maiden32",1;
-					mes "[Wish Maiden]";
-					mes "... Are you afraid of";
-					mes "the trials facing you?";
+					mes "[许愿少女]";
+					mes "...你害怕";
+					mes "你即将面对的试炼吗？";
 					mes "....";
 					next;
 					cutin "wish_maiden13",1;
-					mes "[Wish Maiden]";
-					mes "Do you think that you can defeat the Goddess shine easily?";
-					mes "I feel disappointed by all of you.";
-					mes "Just go away...";
+					mes "[许愿少女]";
+					mes "你以为能轻易击败女神神殿吗？";
+					mes "我对你们所有人感到很失望。";
+					mes "快走开吧......";
 					close2;
 				}
 			}
 			else {
 				cutin "wish_maiden11",1;
-				mes "[Wish Maiden]";
-				mes "Do you wish to enter?";
-				mes "Only those prepared may enter here.";
-				mes "You must bring several items to enter Okolnir.";
+				mes "[许愿少女]";
+				mes "你想进去吗？";
+				mes "唯有做好准备者方能进入此地。";
+				mes "进入奥科尔尼尔必须带上几样物品。";
 				next;
-				mes "[Wish Maiden]";
+				mes "[许愿少女]";
 				if (compare(.@sub$,"aru")) {
-					mes "Dusk Glow";
-					mes "Dawn Essence";
-					mes "Cold Moonlight";
-					mes "Hazy Starlight.";
+					mes "黄昏微光";
+					mes "黎明精华";
+					mes "冰冷月光";
+					mes "朦胧星光。";
 					next;
-					mes "[Wish Maiden]";
-					mes "Please bring those four things, 10 Agate, 10 Rose Quartz, and 20 Elunium,";
-					mes "a Heavenly Maiden's Robe, as well as 100 Soft feathers.";
+					mes "[许愿少女]";
+					mes "请把那四样东西、10个玛瑙、10个玫瑰石英和20个铝带来，";
+					mes "一件天女长袍，以及100根柔软的羽毛。";
 				} else {
-					mes "Goddess Tear";
-					mes "Valkyrie's Token";
-					mes "Brynhild Armor Piece";
-					mes "Hero Remains";
-					mes "Valkyrie Armor";
-					mes "Andvari's Ring.";
+					mes "女神之泪";
+					mes "女武神信物";
+					mes "布伦希尔德铠甲碎片";
+					mes "英雄遗骸";
+					mes "女武神铠甲";
+					mes "安德瓦里的戒指。";
 					next;
-					mes "[Wish Maiden]";
-					mes "You must bring those six things, 10 Gold, and 20 Elunium.";
-					mes "Many Valhala's Flowers are also required as an offering.";				
+					mes "[许愿少女]";
+					mes "你必须带来那六样东西、10个黄金和20个铝。";
+					mes "还需要献上许多瓦尔哈拉之花作为祭品。";				
 				}
 				next;
-				mes "[Wish Maiden]";
-				mes "Once all of those are prepared, the gate will open.";
+				mes "[许愿少女]";
+				mes "等这一切都准备就绪，大门就会开启。";
 				next;
-				mes "[Wish Maiden]";
+				mes "[许愿少女]";
 				mes ".... ";
-				mes "...........The Goddess shines brightly down on you, you should be stronger to deserve it...";
+				mes "...........女神的光辉正照耀着你，你应该变得更强才配得上它...";
 				next;
-				mes "[Wish Maiden]";
+				mes "[许愿少女]";
 				mes "Remember...";
-				mes "You need to collect many soft feathers.";
-				mes "I hope that your dreams come true.";
+				mes "你需要收集很多柔软的羽毛。";
+				mes "祝你梦想成真。";
 				next;
-				mes "[Wish Maiden]";
-				mes "I will answer all your requests if you bring these to me.";
+				mes "[许愿少女]";
+				mes "只要你把这些东西带给我，我就会答应你的所有请求。";
 				close2;
 			}
 		}
 		else {
 			cutin "wish_maiden31",1;
-			mes "[Wish Maiden]";
-			mes "I am... Wish maiden.";
-			mes "Mourning in this virtual realm, Okolnir.";
-			mes "On behalf of the humanbeings who defeated God here.";
+			mes "[许愿少女]";
+			mes "我是......许愿少女。";
+			mes "在这名为奥科尼尔的虚幻领域中哀悼。";
+			mes "代表在此击败神明的人类。";
 			next;
-			mes "[Wish Maiden]";
-			mes "Bring me the one who brought you to this place.";
-			mes ".. Deliver him to my will.";
+			mes "[许愿少女]";
+			mes "把带你来这里的那个人带到我面前。";
+			mes "..按我的意志处置他。";
 			close2;
 		}
 	}
 	else {
 		cutin "wish_maiden13",1;
-		mes "[Wish Maiden]";
-		mes "...You are not qualified.";
+		mes "[许愿少女]";
+		mes "...你没有资格。";
 		close2;
 		percentheal -100,0;
 		cutin "wish_maiden11",255;
@@ -414,7 +414,7 @@ OnTouch_:
 		end;
 	}
 	else {
-		mes "There are too many people, you can't enter.";
+		mes "人数太多了，你无法进入。";
 		close;
 	}
 	
@@ -496,7 +496,7 @@ OnEnable:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: How does it feel to see shadows of the past. This is only the beginning.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：看到过去残影的滋味如何？这仅仅只是开始。",bc_map,"0x00ff00";
 	end;
 
 OnTimer6000:
@@ -522,7 +522,7 @@ OnReset:
 OnMyMobDead:
 	set .@sub$,callfunc("F_Okolnir");
 	if (mobcount("que_q"+.@sub$,"#gq_miromob2_"+.@sub$+"::OnMyMobDead") == 0) {
-		mapannounce "que_qaru05","The Mystic garden exit is now open.",bc_map,"0x00ff00";
+		mapannounce "que_qaru05","神秘庭园的出口现在已经开启。",bc_map,"0x00ff00";
 		setcell "que_q"+.@sub$,58,302,63,302,cell_walkable,1;
 		setcell "que_q"+.@sub$,58,302,63,302,cell_shootable,1;
 		donpcevent "#Maze_Manager_"+.@sub$+"::OnDisable";
@@ -620,47 +620,47 @@ OnTimer1000:
 
 OnTimer1800000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 30 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 30 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer2400000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 20 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 20 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3000000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 10 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 10 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3300000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 5 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 5 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3360000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 4 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 4 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3420000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 3 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 3 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3480000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 2 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 2 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3540000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 1 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔将在 1 分钟后消失。",bc_map,"0xff0000";
 	end;
 
 OnTimer3600000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir has begun to disappear.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"奥克尔尼尔已开始消失。",bc_map,"0x4d4dff";
 	disablenpc "Wish Maiden#gq_"+.@sub$;
 	donpcevent "#gq_miromob2_"+.@sub$+"::OnReset";
 	disablenpc "Piamette#"+.@sub$;
@@ -703,12 +703,12 @@ OnTimer3600000:
 
 OnTimer3605000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: ... You will fall into a deep sleep within Okolnir... ",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：......你们将在奥科尔尼尔陷入沉睡...... ",bc_map,"0x00ff00";
 	end;
 
 OnTimer3608000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: ..Have courage ... and await your chance again... ",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：......鼓起勇气......再次等待机会吧...... ",bc_map,"0x00ff00";
 	end;
 
 OnTimer3610000:
@@ -940,13 +940,13 @@ que_qsch05,2,3,0	duplicate(#miro_yf_main)	#miro_yf_sch05	844
 OnTouch_:
 	set .@sub$,callfunc("F_Okolnir");
 	if (countitem(7839)) {
-		mes "The Warp Gate responds to the Crystal Key.";
+		mes "传送门对水晶钥匙产生了反应。";
 		delitem 7839,1; //Crystal_Key
 		close2;
 		warp "que_q"+.@sub$,114,158;
 		end;
 	}
-	mes "You need the Crystal Key to activate the Warp Gate.";
+	mes "你需要水晶钥匙才能启动传送门。";
 	close;
 }
 que_qaru01,132,172,0	duplicate(windpath01_main)	windpath01_aru01	45,1,1
@@ -1018,12 +1018,12 @@ OnTimer2000:
 
 OnTimer6000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette mumblings : ...Shh.. Teo. The birds have returned..Are they birds that ran away before...? Or breakers who disguises themselves as good adventurers?",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特喃喃自语：......嘘......提奥。小鸟们回来了......是以前逃走的小鸟吗......？还是伪装成善良冒险者的破坏者呢？",bc_map,"0xdb7093";
 	end;
 
 OnTimer10000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette mumblings : Ha! They are caged in.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特喃喃自语：哈！它们被关进笼子里了。",bc_map,"0xdb7093";
 	end;
 
 OnTimer14000:
@@ -1114,7 +1114,7 @@ OnTimer70000:
 OnTimer75000:
 	set .@sub$,callfunc("F_Okolnir");
 	if (getd("$@gqse_"+.@sub$+"_gd") < 6) {
-		mapannounce "que_q"+.@sub$+"","Piamette : Silly birds! Silly Teo! Why can't you put away the cage at once?!",bc_map,"0x00ff00";
+		mapannounce "que_q"+.@sub$+"","皮阿梅特：笨小鸟！笨提奥！为什么不能马上把笼子收起来啊？！",bc_map,"0x00ff00";
 		for (set .@i, 1; .@i <= 6; set .@i, .@i + 1)
 			enablenpc "#"+.@sub$+"_cage0"+.@i;
 		setd "$@gqse_"+.@sub$+"_gd",0;
@@ -1158,17 +1158,17 @@ OnStop:
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : All of them are caught!",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特：全都抓到了！",bc_map,"0xdb7093";
 	end;
 
 OnTimer8000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : Let's call out the keeper of the key not to let the birds go far away.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特：把钥匙守护者叫出来，别让小鸟们跑远了。",bc_map,"0xdb7093";
 	end;
 
 OnTimer12000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : The keeper of the key is protecting my cage.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特：钥匙守护者正在保护我的笼子。",bc_map,"0xdb7093";
 	setarray .@xy, 108,151,109,135,115,116,158,106,163,133,150,154;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Key Stone",1905,1,"#gdtimer02_"+.@sub$+"::OnMyMobDead";
@@ -1235,7 +1235,7 @@ OnTimer1000:
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : I'm pissed off now!",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"皮阿梅特：我现在火大了！",bc_map,"0xdb7093";
 	disablenpc "Piamette#"+.@sub$;
 	monster "que_q"+.@sub$,131,135,"Angry Piamette",1930,1,"#piamette_"+.@sub$+"::OnMyMobDead";
 	stopnpctimer;
@@ -1572,17 +1572,17 @@ OnDisable:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: Did you have a good time with Piamette?",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：和皮亚梅特玩得还开心吗？",bc_map,"0x00ff00";
 	end;
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: But it's the end. There will be summoned monsters coming soon...",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：不过一切到此为止了。很快就会有召唤出的魔物涌来......",bc_map,"0x00ff00";
 	end;
 
 OnTimer9000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: So come here to me safely...",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：所以，平安来到我这里吧......",bc_map,"0x00ff00";
 	end;
 
 OnTimer10000:
@@ -1636,7 +1636,7 @@ OnDisable:
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
 	setarray .@xy, 226,288,227,289,228,290,229,291,230,292,231,293,232,294,233,295,234,296,235,297,228,286,229,287,230,288,231,289,232,290,233,291,234,292,235,293,236,294,237,295,230,284,231,285,232,286,233,287,234,288,235,289,236,290,237,291,238,292,239,293;
-	mapannounce "que_q"+.@sub$,"The Western magic formation is working to summon Guard of Shadow.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"西方的魔法阵正在运转，准备召唤暗影守卫。",bc_map,"0x4d4dff";
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Guard of Shadow",1752,1,"#nmsom"+.@sub$+"_jin01::OnMyMobDead";
 	end;
@@ -1719,7 +1719,7 @@ OnDisable:
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"The Eastern magic formation is working to summon Bloody Hunter.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"东方的魔法阵正在运转，试图召唤血腥猎人。",bc_map,"0x4d4dff";
 	setarray .@xy, 263,292,264,291,265,290,266,289,267,288,268,287,269,286,270,285,271,284,272,283,265,294,266,293,267,292,268,291,269,290,270,289,271,288,272,287,273,286,274,285,267,296,268,295,269,294,270,283,271,282,272,281,273,280,274,279,275,276,276,275;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Bloody Hunter",1753,1,"#nmsom"+.@sub$+"_jin02::OnMyMobDead";
@@ -1803,7 +1803,7 @@ OnDisable:
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"The Northern magic formation is working to summon Keeper of the Temple.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"北方的魔法阵正在运转，准备召唤神殿守护者。",bc_map,"0x4d4dff";
 	setarray .@xy, 247,329,249,329,251,329,253,329,255,329,243,339,245,337,247,335,247,333,254,333,256,335,258,337,260,339;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Keeper Of The Temple",1933,1,"#nmsom"+.@sub$+"_jin03::OnMyMobDead";
@@ -2099,12 +2099,12 @@ OnFight:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : You guys reached here.. Are your guardians dead...?",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：你们竟然来到了这里......你们的守护者已经死了吗......？",bc_map,"0x00ff00";
 	end;
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : I sincerely welcome all your best efforts!",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：我衷心欢迎诸位的全力以赴！",bc_map,"0x00ff00";
 	end;
 
 OnTimer5000:
@@ -2160,24 +2160,24 @@ que_qsch05,251,255,3	duplicate(Wish Maiden#main_boss)	Wish Maiden#sch05_boss	193
 			}
 			if (.@check >= 9) {
 				cutin "wish_maiden12",1;
-				mes "[Wish Maiden]";
-				mes "As I declared, I will give the Goddess' shine to you.";
-				mes "You have the requirements to carry it...";
+				mes "[许愿少女]";
+				mes "正如我所宣告的，我将把女神的光辉赐予你。";
+				mes "你具备携带它的条件......";
 				next;
-				mes "[Wish Maiden]";
-				mes "You will be granted the power of the great Valkyrie...";
+				mes "[许愿少女]";
+				mes "你将获得伟大瓦尔基里的力量......";
 				next;
-				mes "[Wish Maiden]";
-				mes "I will give you some things for fun.";
-				mes "All of you enjoy them together...";
+				mes "[许愿少女]";
+				mes "我给你点好玩的东西吧。";
+				mes "大家一起好好享用吧......";
 				next;
-				mes "[Wish Maiden]";
-				mes "Go to Rachel and Juno to meet the Ravies sisters.";
+				mes "[许愿少女]";
+				mes "前往拉赫和朱诺拜访拉维斯姐妹。";
 				next;
 				cutin "wish_maiden32",1;
-				mes "[Wish Maiden]";
-				mes "I will open the gate for you to come back here.";
-				mes "...Okolnir won't last forever...";
+				mes "[许愿少女]";
+				mes "我会为你打开回到这里的传送门。";
+				mes "...奥科尔尼尔不会永远持续下去的......";
 				for (set .@i, 0; .@i < getarraysize(.@n); set .@i, .@i + 2)
 					delitem .@n[.@i],.@n[.@i+1];
 				getitem .@rwd,1;
@@ -2191,28 +2191,28 @@ que_qsch05,251,255,3	duplicate(Wish Maiden#main_boss)	Wish Maiden#sch05_boss	193
 			}
 			else {
 				cutin "wish_maiden13",1;
-				mes "[Wish Maiden]";
-				mes "As I declared, you are worthy of holding the "+getitemname(.@rwd)+".";
-				mes "However, you do not have the requirements on you...";
+				mes "[许愿少女]";
+				mes "正如我所宣告的，你有资格持有"+getitemname(.@rwd)+".";
+				mes "不过，你身上并没有满足条件的物品......";
 				next;
-				mes "[Wish Maiden]";
-				mes "...Did you forget something?";
+				mes "[许愿少女]";
+				mes "...你是不是忘了什么事？";
 				close2;
 			}
 		}
 		else {
 			cutin "wish_maiden12",1;
-			mes "[Wish Maiden]";
-			mes "All of you worked together as a team...";
-			mes "Humans are strong when they are united, but are easily swayed by lust.";
+			mes "[许愿少女]";
+			mes "你们大家齐心协力、团结合作......";
+			mes "人类团结起来很强大，却也容易被欲望所动摇。";
 			next;
-			mes "[Wish Maiden]";
-			mes "Humans are imperfect, so their chief god is there for them when they need help.";
+			mes "[许愿少女]";
+			mes "人类是不完美的，所以当他们需要帮助时，主神便会守护在侧。";
 			mes "....";
 			next;
-			mes "[Wish Maiden]";
-			mes "Always be real.";
-			mes "Do not regret your actions...";
+			mes "[许愿少女]";
+			mes "永远保持真诚。";
+			mes "可别后悔自己的所作所为......";
 			close2;
 		}
 	}
@@ -2233,7 +2233,7 @@ OnDisable:
 
 OnTimer280000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : ... Okolnir will soon disappear... I will send you back to where you originally came from.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"许愿少女：......奥科尔尼尔很快就要消失了......我会把你们送回原本的地方。",bc_map,"0x00ff00";
 	end;
 
 OnTimer290000:

@@ -14,93 +14,93 @@
 //= 1.4a Fixed a little Typo error in duplicates. (bugreport:749) [Samuray22]
 //============================================================ 
 
--	script	Smile Assistance::SmileHelper	92,{
-	mes "[Smile Girl]";
-	mes "Hi ~ Hi ~";
-	mes "This is Smile Assistance.";
-	mes "How may I help you ?";
+-	script	微笑小姐::SmileHelper	92,{
+	mes "[微笑小姐]";
+	mes "你好～你好～";
+	mes "这里是微笑服务处。";
+	mes "有什么可以帮您？";
 	next;
-	switch(select("^3355FFMr. Smile^000000 ?:Construct ^3355FFMr. Smile^000000 :Quit")) {
+	switch(select("^3355FF笑脸面具^000000 ？:制作 ^3355FF笑脸面具^000000 :退出")) {
 	case 1:
-		mes "[Smile Girl]";
-		mes "National Event held by the command of ^5577FFHis majesty Tristram the 3rd^000000,";
-		mes "that intends to encourage the nation of the Rune-Midgarts Kingdom";
-		mes " to play in more enjoyable atmosphere!";
-		mes "I am ^3355FF' Smile Assistance '^000000,";
-		mes ".. who leads the national event under the name of ";
-		mes "^3355FFSmile throughout the Rune-Midgarts Kingdom~^000000";
+		mes "[微笑小姐]";
+		mes "这是依^5577FF特力斯坦三世陛下^000000之命举办的全国活动，";
+		mes "旨在鼓舞卢恩-米德加尔特王国的国民";
+		mes "在更愉快的氛围中游戏！";
+		mes "我是^3355FF'微笑服务处'^000000，";
+		mes "以这场全国活动的名义，";
+		mes "^3355FF让微笑洒遍卢恩-米德加尔特王国～^000000";
 		next;
-		mes "[Smile Girl]";
-		mes "With simple and easy-to-get items,";
-		mes "I can provide you";
-		mes "^3355FF' Mr. Smile '^000000.";
-		mes "The requirements are followings.";
+		mes "[微笑小姐]";
+		mes "只要用简单易得的道具，";
+		mes "我就能为你提供";
+		mes "^3355FF'笑脸面具'^000000。";
+		mes "所需材料如下。";
 		next;
-		mes "[Smile Girl]";
-		mes "^3355FF10 Jellopy^000000";
-		mes "^3355FF10 Fluff^000000";
-		mes "^3355FF10 Clover^000000";
+		mes "[微笑小姐]";
+		mes "^3355FF10个杰勒比结晶^000000";
+		mes "^3355FF10个毛^000000";
+		mes "^3355FF10个三叶幸运草^000000";
 		next;
-		mes "[Smile Girl]";
-		mes "With this event";
-		mes "Everybody will be happy and smile,";
-		mes "getting together with other people,";
-		mes "And will try to make Ragnarok the most enjoyable game in the world.";
+		mes "[微笑小姐]";
+		mes "通过这个活动";
+		mes "大家都会开心地微笑，";
+		mes "与他人欢聚在一起，";
+		mes "并努力让仙境传说成为世界上最有乐趣的游戏。";
 		close;
 	case 2:
 		if (countitem(909) > 9 && countitem(914) > 9 && countitem(705) > 9) {
-			mes "[Smile Girl]";
-			mes "Congratulations !";
-			mes "Now please take this Mr.Smile.";
+			mes "[微笑小姐]";
+			mes "恭喜！";
+			mes "现在请收下这个笑脸面具。";
 			next;
 			delitem 909,10; //Jellopy
 			delitem 914,10; //Fluff
 			delitem 705,10; //Clover
 			getitem 2278,1; //Mr_Smile
-			mes "[Smile Girl]";
-			mes "His majesty,Tristram the 3rd";
-			mes "has promised to try his best to make Ragnarok better and more enjoyable.";
+			mes "[微笑小姐]";
+			mes "特力斯坦三世陛下";
+			mes "已承诺将尽力让仙境传说变得更好、更有趣。";
 			next;
-			mes "The fact mentioned above";
-			mes "was announced by";
-			mes "the Public Information Bureau of the Rune-Midgarts Kingom.";
+			mes "上述内容";
+			mes "由";
+			mes "卢恩-米德加尔特王国宣传局公布。";
 			close;
 		}
 		else {
-			mes "[Smile Girl]";
-			mes "Oh - unfortunately";
-			mes "You have not brought";
-			mes "enough items for Mr. Smile.";
-			mes "^3355FF10 Jellopy^000000";
-			mes "^3355FF10 Fluff^000000";
-			mes "^3355FF10 Clover^000000";
-			mes "Please check the requirements above.";
+			mes "[微笑小姐]";
+			mes "哦——很遗憾";
+			mes "你还没有带来";
+			mes "制作笑脸面具所需的足够道具。";
+			mes "^3355FF10个杰勒比结晶^000000";
+			mes "^3355FF10个毛^000000";
+			mes "^3355FF10个三叶幸运草^000000";
+			mes "请确认上述所需材料。";
 			close;
 		}
 	case 3:
-		mes "[Smile Girl]";
-		mes "Thank you for visiting us.";
-		mes "We ..";
-		mes "The Rune-Midgarts Kingdom";
-		mes "always try to make Ragnarok";
-		mes "better and more enjoyable game.";
+		mes "[微笑小姐]";
+		mes "感谢您的光临。";
+		mes "我们……";
+		mes "卢恩-米德加尔特王国";
+		mes "一直努力让仙境传说";
+		mes "变得更好、更有趣。";
 		next;
-		mes "[Smile Girl]";
-		mes "We sincerely ask you";
-		mes "to cooperate.";
-		mes "The fact mentioned above";
-		mes "was announced by the Public Information Bureau of the Rune-Midgarts Kingom.";
+		mes "[微笑小姐]";
+		mes "我们诚挚地请求您";
+		mes "给予协助。";
+		mes "上述内容";
+		mes "由卢恩-米德加尔特王国宣传局公布。";
 		close;
 	}
 }
 
-// Additional Smile Assistance staff
-alberta,113,53,4	duplicate(SmileHelper)	Smile Assistance#alb	92
-aldebaran,136,135,4	duplicate(SmileHelper)	Smile Assistance#alde	92
-geffen,119,107,4	duplicate(SmileHelper)	Smile Assistance#gef	92
-moc_ruins,59,154,3	duplicate(SmileHelper)	Smile Assistance#moc	92
-payon,186,104,5	duplicate(SmileHelper)	Smile Assistance#pay	92
-prontera,157,187,4	duplicate(SmileHelper)	Smile Assistance#prt	92
+// Additional 微笑小姐 staff
+alberta,113,53,4	duplicate(SmileHelper)	微笑小姐#alb	92
+aldebaran,136,135,4	duplicate(SmileHelper)	微笑小姐#alde	92
+geffen,119,107,4	duplicate(SmileHelper)	微笑小姐#gef	92
+moc_ruins,59,154,3	duplicate(SmileHelper)	微笑小姐#moc	92
+payon,186,104,5	duplicate(SmileHelper)	微笑小姐#pay	92
+prontera,157,187,4	duplicate(SmileHelper)	微笑小姐#prt	92
 
 //============================================================ 
 // Old changelog

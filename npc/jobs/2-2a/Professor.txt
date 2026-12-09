@@ -15,79 +15,79 @@
 //= 1.3 Now saves/restores all the quest skills [Lupus]
 //============================================================ 
 
-valkyrie,53,47,3	script	Scholar#Valkyrie	743,{
+valkyrie,53,47,3	script	智者#Valkyrie	743,{
 	if (ADVJOB == 0 || Upper != 1) {
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
-			mes "[Scholar]";
+			mes "[智者]";
 			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "荣耀归于战士们！";
 			close;
 		}
-		mes "[Scholar]";
-		mes "It takes a lifetime...";
-		mes "Literally a lifetime";
-		mes "to amass the knowledge";
-		mes "necessary to become";
-		mes "a Scholar...";
+		mes "[智者]";
+		mes "需要一生……";
+		mes "的确是一生";
+		mes "才能积累起";
+		mes "成为智者所必需的";
+		mes "知识……";
 		next;
-		mes "[Scholar]";
-		mes "It's overwhelming.";
-		mes "The more you learn, the";
-		mes "more you discover what";
-		mes "else you don't know.";
-		mes "There's no end to the";
-		mes "process of learning...";
+		mes "[智者]";
+		mes "令人不知所措。";
+		mes "学得越多，";
+		mes "就越会发现";
+		mes "自己还有多少不懂。";
+		mes "学习的历程";
+		mes "永无止境……";
 		close;
 	}
 	else if (ADVJOB == Job_Professor && Class == Job_Mage_High && JobLevel > 39) {
-		mes "[Scholar]";
-		mes "Midgard doesn't";
-		mes "have enough Scholars to";
-		mes "help usher in a new age";
-		mes "of prosperity. The";
-		mes "world needs you...";
+		mes "[智者]";
+		mes "米德加尔特";
+		mes "没有足够的智者";
+		mes "来引领一个";
+		mes "繁荣的新时代。这个";
+		mes "世界需要你……";
 		next;
-		mes "[Scholar]";
-		mes "Will you take this";
-		mes "awesome responsibility?";
-		mes "Will you serve Midgard";
-		mes "as a Scholar?";
+		mes "[智者]";
+		mes "你愿意承担";
+		mes "这份重大的责任吗？";
+		mes "你愿意以智者的身份";
+		mes "为米德加尔特效力吗？";
 		next;
-		if (select("No.:Yes.") == 1) {
-			mes "[Scholar]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+		if (select("否:是") == 1) {
+			mes "[智者]";
+			mes "等你准备好，";
+			mes "随时回来。";
+			mes "荣耀归于战士们！";
 			close;
 		}
 		if (SkillPoint) {
-			mes "[Scholar]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "[智者]";
+			mes "你仍可以学习更多技能。请用完";
+			mes "所有剩余的技能点，再来找我。";
 			close;
 		}
 		jobchange Job_Professor;
 		set ADVJOB,0;
-		mes "[Scholar]";
-		mes "Congratulations!";
-		mes "As a Professor, I hope";
-		mes "that you will take an";
-		mes "active part in bringing";
-		mes "the light of knowledge";
-		mes "where there is darkness.";
+		mes "[智者]";
+		mes "恭喜！";
+		mes "作为智者，我希望";
+		mes "你能积极";
+		mes "参与，将知识";
+		mes "之光带到";
+		mes "黑暗之处。";
 		close;
 	}
-	mes "[Scholar]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "[智者]";
+	mes "欢迎";
+	mes "前往巴哈拉宫，";
+	mes "荣誉殿堂。";
 	next;
-	mes "[Scholar]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "[智者]";
+	mes "请在这里";
+	mes "放松一下";
+	mes "不必拘束。";
+	mes "荣耀归于战士们！";
 	close;
 }
 
