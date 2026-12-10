@@ -1,4 +1,10 @@
-# Pandas 服务端汉化自用版
+# 仙境传说模拟器（Pandas 汉化自用版）
+
+> **版本说明**
+> - **游戏模式**：复兴后版本（**Renewal / RE**），主线任务覆盖至 **EP 18（祈祷的方向）**，完整支持全系四转职业、扩展四转及喵族四转（灵媒师）
+> - **模拟器版本**：**Pandas v1.2.5**（基于 rAthena 复兴后架构）
+> - **封包与客户端版本**：**`PACKETVER 20211117`**（对应 kRO 复兴后 `2021-11-17 Ragexe` 客户端）
+> - **语言与编码**：简体中文（服务端 NPC / 魔物名称统一 **GBK / CP936** 编码）
 
 本项目派生自开源项目 **[PandasWS/Pandas（熊猫模拟器）](https://github.com/PandasWS/Pandas)**（基于 **[rAthena](https://github.com/rathena/rathena)** 构建）。
 
